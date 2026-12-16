@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>럭키볼 로또 번호 뽑기</title>
+<meta name="claude:search" content="재미로 로또 6/45 번호를 무작위로 뽑고, 1회부터 최신 회차까지의 역대 당첨번호 통계를 보는 한국어 웹페이지. 번호 생성기, 토요일 추첨 카운트다운, 번호별 출현 빈도 차트, 내 번호 과거 성적 확인, 회차 조회가 있다. 빨간 띠와 컬러 로또 공으로 꾸민 모바일 친화 디자인.">
+<meta name="description" content="로또 6/45 번호를 재미로 무작위 추첨하고, 1회부터 최신 회차까지 역대 당첨번호 통계(번호별 출현 횟수, 홀짝, 합계)를 무료로 확인하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ec,#141210);--panel:light-dark(#ffffff,#1f1c19);--ink:light-dark(#16130f,#f3efe8);--mute:light-dark(#625b52,#b2a99d);
+--red:#d8232a;--redk:light-dark(#b81c22,#ff5a5f);--line:light-dark(#e3ddd4,#36312b);--chip:light-dark(#f1ece4,#2a2622);--dark:#1a1613}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+p{margin:.4em 0}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+.scroll{overflow-x:auto}
+/* top */
+header{background:var(--red);color:#fff}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
+.brand{font-family:"Black Han Sans",sans-serif;font-size:26px;display:flex;align-items:center;gap:10px}
+.brand i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fbc400 19%);display:inline-block}
+.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px}
+.nav nav a:hover{background:rgba(255,255,255,.16)}
+.hero{background:var(--red);color:#fff;padding-top:8px}
+.hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05}
+.hero .sub{opacity:.92;font-size:17px;margin:10px 0 22px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);color:var(--ink);border-radius:20px;padding:clamp(16px,2.4vw,26px);box-shadow:0 10px 30px rgba(0,0,0,.14)}
+/* machine */
+.games{display:grid;gap:10px;margin:14px 0}
+.game{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--chip);flex-wrap:wrap}
+.game b{width:22px;font-family:"Black Han Sans",sans-serif;color:var(--mute);font-weight:400}
+.balls{display:flex;gap:8px;flex-wrap:wrap}
+.ball{--c:#fbc400;width:var(--s,44px);height:var(--s,44px);border-radius:50%;display:inline-grid;place-items:center;font-weight:900;color:#fff;font-size:calc(var(--s,44px)*.4);
+background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 9%,transparent 10%),radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 75%,#000));
+text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.15);flex:none}
+.ball.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.2) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.ball.pop{animation:none}}
+.plus{color:var(--mute);font-weight:900}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go{background:var(--red);color:#fff;font-size:18px;min-height:52px;padding:0 28px;flex:1 1 200px}
+.go:hover{filter:brightness(1.08)}
+.ghost{background:var(--chip);color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;margin-top:14px;font-size:15px}
+.opts label{display:flex;flex-direction:column;gap:4px;color:var(--mute);font-weight:500}
+.opts input[type=text],.opts select,.chk input[type=text]{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;min-height:44px;padding:0 12px}
+.tog{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:12px;background:var(--chip);margin-top:12px;font-size:15px}
+.tog input{width:22px;height:22px;margin-top:2px;accent-color:var(--red);flex:none}
+.tog small{display:block;color:var(--mute);font-size:13px;line-height:1.45}
+.note{font-size:13px;color:var(--mute)}
+.msg{min-height:1.4em;font-size:14px;color:var(--redk);font-weight:700}
+/* side */
+.side{display:grid;gap:20px;align-content:start}
+.count{background:var(--dark);color:#fff}
+.count .t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 6px;text-align:center}
+.count .t div{background:#2c2622;border-radius:12px;padding:10px 4px}
+.count .t strong{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(28px,4vw,38px);line-height:1}
+.count .t span{font-size:13px;color:#cfc6ba}
+.count p{color:#d9d1c6;font-size:14px}
+.latest .balls{margin:12px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+.kv span{color:var(--mute)}
+/* stats */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;background:var(--chip);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{background:transparent;color:var(--ink);min-height:40px;padding:0 14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--panel);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.freq{display:grid;grid-template-columns:repeat(45,minmax(0,1fr));gap:3px;align-items:end;height:240px;padding-top:24px}
+.freq div{position:relative;border-radius:4px 4px 0 0;background:var(--c)}
+.freq div.hi{outline:2px solid var(--ink)}
+.freq div em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--mute);white-space:nowrap;display:none}
+.freq div:hover em,.freq div.hi em{display:block}
+.axis{display:grid;grid-template-columns:repeat(45,minmax(0,1fr));gap:3px;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+@media(max-width:640px){.freq{grid-template-columns:repeat(15,minmax(0,1fr));height:auto;display:none}.axis{display:none}.freqm{display:grid!important}}
+.freqm{display:none;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.freqm div{display:flex;align-items:center;gap:8px;font-size:14px}
+.freqm .bar{flex:1;height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+.freqm .bar i{display:block;height:100%;background:var(--c)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+.three .card{box-shadow:none;border:1px solid var(--line)}
+.three .balls{margin:10px 0 4px}
+.cap{font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.bars .b{height:14px;background:var(--chip);border-radius:7px;overflow:hidden}
+.bars .b i{display:block;height:100%;background:var(--red);border-radius:7px}
+.bars em{font-style:normal;text-align:right;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.two .card{box-shadow:none;border:1px solid var(--line)}
+/* checker */
+.chk .row input{width:4.2em;text-align:center}
+.res{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.res div{background:var(--chip);border-radius:12px;padding:10px 4px}
+.res strong{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:28px;line-height:1.1}
+.res span{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td .balls{gap:5px}
+/* warn */
+.warn{background:var(--dark);color:#f3efe8}
+.warn h2{color:#fff}
+.odds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center;margin-top:18px}
+@media(max-width:800px){.odds{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:"Black Han Sans",sans-serif;font-size:clamp(40px,7vw,72px);line-height:1;color:#ffcf33}
+.warn ul{margin:0;padding-left:1.2em;color:#dcd4c8}
+.warn li{margin:.35em 0}
+footer{background:#0f0d0b;color:#a79e92;font-size:14px}
+footer p{margin:.3em 0}
+.saved{display:grid;gap:8px;margin-top:10px}
+.saved .game{padding:8px 10px}
+.saved .game button{margin-left:auto;min-height:36px;padding:0 12px;background:transparent;color:var(--mute)}
+@media(max-width:480px){.ball{--s:34px}td .ball{--s:28px}.game{flex-wrap:nowrap;gap:8px}.game b{width:14px}.balls{gap:6px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="band wrap nav" style="padding-block:14px">
+  <div class="brand"><i></i>럭키볼</div>
+  <nav aria-label="바로가기"><a href="#pick">번호 뽑기</a><a href="#stats">당첨 통계</a><a href="#check">내 번호 확인</a><a href="#draws">회차 조회</a></nav>
+ </div>
+</header>
+
+<section class="hero band" id="pick" style="padding-top:8px">
+ <div class="wrap">
+  <h1>이번 주 번호, 재미로 뽑아보세요</h1>
+  <p class="sub">무작위 번호 생성기와 1회부터 최신 회차까지의 실제 당첨 기록을 한곳에서 봅니다. 당첨 확률을 높여주는 방법은 없다는 사실도 숨기지 않습니다.</p>
+  <div class="grid">
+   <div class="card">
+    <div class="row" style="justify-content:space-between">
+     <h3>번호 뽑기</h3>
+     <span class="note">컴퓨터 난수로 공정하게 뽑습니다</span>
+    </div>
+    <div class="games" id="games"></div>
+    <div class="row">
+     <button class="go" id="go">번호 뽑기</button>
+     <button class="ghost" id="copy">복사</button>
+     <button class="ghost" id="save">저장</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="opts">
+     <label>게임 수<select id="n"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+     <label>꼭 넣을 번호 (최대 5개)<input type="text" id="inc" inputmode="numeric" placeholder="예: 7, 23"></label>
+     <label>빼고 싶은 번호<input type="text" id="exc" inputmode="numeric" placeholder="예: 4, 13"></label>
+    </div>
+    <label class="tog"><input type="checkbox" id="avoid" checked><span>사람들이 많이 고르는 조합 피하기<small>1~31만으로 된 생일 조합, 4개 이상 연속, 등차수열, 한 구간 몰림, 과거 1등 번호를 제외합니다. 당첨 확률은 똑같고, 당첨되었을 때 같은 번호를 산 사람과 상금을 나눌 가능성만 줄어듭니다.</small></span></label>
+    <div id="savedBox" hidden>
+     <h3 style="margin-top:18px;font-size:18px">저장한 번호</h3>
+     <div class="saved" id="saved"></div>
+    </div>
+   </div>
+   <div class="side">
+    <div class="card count">
+     <h3 id="cTitle">다음 추첨까지</h3>
+     <div class="t" id="cd"><div><strong>-</strong><span>일</span></div><div><strong>-</strong><span>시간</span></div><div><strong>-</strong><span>분</span></div><div><strong>-</strong><span>초</span></div></div>
+     <p id="cNote">추첨은 매주 토요일 오후 8시 35분, 판매 마감은 오후 8시입니다.</p>
+    </div>
+    <div class="card latest">
+     <h3 id="lTitle">최근 당첨번호</h3>
+     <div class="balls" id="lBalls"></div>
+     <div class="kv"><span>1등 당첨자</span><b id="lWin">-</b></div>
+     <div class="kv"><span>1등 1인당 당첨금</span><b id="lAmt">-</b></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="stats">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h2 id="sTitle">번호별 출현 횟수</h2>
+    <p class="cap" id="sCap"></p>
+   </div>
+   <div class="row">
+    <div class="seg" id="range"><button data-r="0" aria-pressed="true">전체</button><button data-r="100" aria-pressed="false">최근 100회</button><button data-r="52" aria-pressed="false">최근 1년</button></div>
+    <label class="row" style="font-size:15px;gap:6px"><input type="checkbox" id="bonus" style="width:20px;height:20px;accent-color:var(--red)">보너스 포함</label>
+   </div>
+  </div>
+  <div class="card" style="box-shadow:none;border:1px solid var(--line)">
+   <div class="freq" id="freq"></div>
+   <div class="axis" id="axis"></div>
+   <div class="freqm" id="freqm"></div>
+   <p class="note" style="margin-top:12px">공 색깔은 실제 추첨 공과 같은 구간 색입니다 (1~10 노랑, 11~20 파랑, 21~30 빨강, 31~40 회색, 41~45 초록). 과거에 많이 나왔다고 다음에 더 잘 나오지 않습니다. 추첨기는 지난 결과를 기억하지 못합니다.</p>
+  </div>
+  <div class="three">
+   <div class="card"><h3>가장 많이 나온 번호</h3><div class="balls" id="hot"></div><p class="cap" id="hotC"></p></div>
+   <div class="card"><h3>가장 적게 나온 번호</h3><div class="balls" id="cold"></div><p class="cap" id="coldC"></p></div>
+   <div class="card"><h3>오래 안 나온 번호</h3><div class="balls" id="gap"></div><p class="cap" id="gapC"></p></div>
+  </div>
+  <div class="two">
+   <div class="card"><h3>홀짝 비율</h3><p class="cap">당첨번호 6개 중 홀수 개수별 회차 비율</p><div class="bars" id="oe"></div></div>
+   <div class="card"><h3>번호 합계 분포</h3><p class="cap">당첨번호 6개를 더한 값 (이론상 21~255)</p><div class="bars" id="sum"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="check" style="background:var(--panel)">
+ <div class="wrap two" style="margin-top:0;align-items:start">
+  <div class="chk">
+   <h2>내 번호, 과거에 몇 번 맞았을까</h2>
+   <p class="cap">번호 6개를 넣으면 1회부터 지금까지 모든 회차에 대입해 봅니다. 재미로 보는 기록이며 앞으로의 결과와는 무관합니다.</p>
+   <div class="row" id="mine" style="margin:14px 0"></div>
+   <div class="row"><button class="go" id="run" style="flex:0 1 auto">확인하기</button><button class="ghost" id="fill">방금 뽑은 A게임 넣기</button></div>
+   <div class="msg" id="cMsg" role="status"></div>
+  </div>
+  <div>
+   <div class="res" id="res"></div>
+   <p class="note" id="resN" style="margin-top:10px">결과가 여기에 표시됩니다.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="draws">
+ <div class="wrap">
+  <div class="head">
+   <h2>회차별 당첨번호</h2>
+   <div class="row"><input type="text" id="q" inputmode="numeric" placeholder="회차 번호" style="border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;min-height:44px;padding:0 12px;width:9em"><button class="ghost" id="qBtn">조회</button><button class="ghost" id="more">10회 더 보기</button></div>
+  </div>
+  <div class="card scroll" style="box-shadow:none;border:1px solid var(--line)">
+   <table><thead><tr><th>회차</th><th>추첨일</th><th>당첨번호 + 보너스</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<section class="band warn">
+ <div class="wrap">
+  <h2>꼭 알아두세요</h2>
+  <div class="odds">
+   <div>
+    <div class="big">8,145,060분의 1</div>
+    <p style="color:#dcd4c8">어떤 6개 조합이든 1등 확률은 똑같이 이만큼입니다. 생성기도, 통계도, 어떤 유료 분석도 이 숫자를 바꾸지 못합니다.</p>
+   </div>
+   <ul>
+    <li>이 사이트의 번호는 순수한 무작위 추천이며 당첨을 예측하거나 보장하지 않습니다.</li>
+    <li>통계는 과거 기록을 보여줄 뿐, 다음 추첨에 영향을 주지 않습니다.</li>
+    <li>"당첨 확률을 올려준다"는 유료 번호 서비스는 사실이 아니니 주의하세요.</li>
+    <li>복권은 만 19세 이상만 살 수 있습니다. 여윳돈으로 가볍게 즐기세요.</li>
+    <li>도박 문제로 고민된다면 한국도박문제예방치유원 상담전화 1336 (24시간, 무료)에 연락할 수 있습니다.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></p>
+  <p id="src">당첨번호 출처: 동행복권 공식 추첨 결과</p>
+  <p>럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다. 정확한 당첨 확인은 <a href="https://www.dhlottery.co.kr">동행복권 공식 사이트</a>에서 하세요.</p>
+ </div>
+</footer>
+
+<script>
+{
+const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const ENC='__ENC__';
+const PRIZE=__PRIZE__;
+const D=[];for(let i=0;i<ENC.length;i+=7){const r=[...ENC.slice(i,i+7)].map(c=>A.indexOf(c));D.push({n:D.length+1,w:r.slice(0,6),b:r[6]})}
+const DAY=864e5,BASE=Date.UTC(2002,11,7,11,35);// 1회 2002-12-07 20:35 KST
+const drawTime=n=>BASE+(n-1)*7*DAY;
+const kstDate=t=>{const d=new Date(t+9*36e5);return d.getUTCFullYear()+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0')};
+const LAST=D[D.length-1];
+const WON=new Set(D.map(d=>d.w.join(',')));
+const $=id=>document.getElementById(id);
+const col=n=>n<=10?'#f2b600':n<=20?'#3fa9dd':n<=30?'#ec5454':n<=40?'#8f8f8f':'#8fbf2a';
+const ball=(n,s,pop,i)=>`<span class="ball${pop?' pop':''}" style="--c:${col(n)};${s?'--s:'+s+'px;':''}${pop?'animation-delay:'+i*70+'ms':''}">${n}</span>`;
+const fmt=x=>x.toLocaleString('ko-KR');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* generator */
+const rnd=m=>{const a=new Uint32Array(1);const lim=Math.floor(2**32/m)*m;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%m};
+const parse=s=>[...new Set((s.match(/\d+/g)||[]).map(Number).filter(n=>n>=1&&n<=45))];
+const popular=w=>{
+ if(w[5]<=31)return true;
+ let run=1;for(let i=1;i<6;i++){run=w[i]===w[i-1]+1?run+1:1;if(run>=4)return true}
+ const d=w[1]-w[0];if(w.every((x,i)=>!i||x-w[i-1]===d))return true;
+ const dec=w.map(x=>Math.floor((x-1)/10));if(dec.some(k=>dec.filter(z=>z===k).length>=5))return true;
+ if(WON.has(w.join(',')))return true;
+ return false};
+const pick=(inc,exc,avoid)=>{
+ const pool=[];for(let i=1;i<=45;i++)if(!inc.includes(i)&&!exc.includes(i))pool.push(i);
+ for(let t=0;t<500;t++){const p=pool.slice(),w=inc.slice();while(w.length<6){w.push(p.splice(rnd(p.length),1)[0])}w.sort((a,b)=>a-b);if(!avoid||!popular(w)||t===499)return w}
+};
+let cur=[];
+const draw=()=>{
+ const inc=parse($('inc').value).slice(0,5),exc=parse($('exc').value).filter(n=>!inc.includes(n));
+ if(45-exc.length<6){$('msg').textContent='빼는 번호가 너무 많아요.';return}
+ $('msg').textContent='';
+ cur=Array.from({length:+$('n').value},()=>pick(inc,exc,$('avoid').checked));
+ render(true);
+ store.set('lb-opts',{n:$('n').value,inc:$('inc').value,exc:$('exc').value,avoid:$('avoid').checked});
+};
+const render=pop=>{$('games').innerHTML=cur.map((w,g)=>`<div class="game"><b>${'ABCDE'[g]}</b><div class="balls">${w.map((n,i)=>ball(n,0,pop,i+g*2)).join('')}</div></div>`).join('')};
+const text=()=>cur.map((w,g)=>'ABCDE'[g]+': '+w.join(', ')).join('\n');
+$('go').addEventListener('click',draw);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('msg').textContent='번호를 복사했어요.'}catch(e){$('msg').textContent='복사가 막혀 있어요. 번호를 길게 눌러 직접 복사해 주세요.'}});
+let saved=store.get('lb-saved',[]);
+const renderSaved=()=>{$('savedBox').hidden=!saved.length;$('saved').innerHTML=saved.map((s,i)=>`<div class="game"><div class="balls">${s.w.map(n=>ball(n,32)).join('')}</div><button data-i="${i}" aria-label="삭제">삭제</button></div>`).join('')};
+$('save').addEventListener('click',()=>{cur.forEach(w=>saved.unshift({w,t:Date.now()}));saved=saved.slice(0,20);store.set('lb-saved',saved);renderSaved();$('msg').textContent='이 기기에 저장했어요 (최근 20개).'});
+$('saved').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;saved.splice(+b.dataset.i,1);store.set('lb-saved',saved);renderSaved()});
+const o=store.get('lb-opts',null);if(o){$('n').value=o.n;$('inc').value=o.inc;$('exc').value=o.exc;$('avoid').checked=o.avoid}
+cur=Array.from({length:+$('n').value},()=>pick(parse($('inc').value).slice(0,5),parse($('exc').value),$('avoid').checked));render(false);renderSaved();
+
+/* countdown */
+const nextN=()=>{let n=LAST.n+1;while(drawTime(n)<=Date.now())n++;return n};
+const tick=()=>{
+ const n=nextN(),t=drawTime(n),left=Math.max(0,t-Date.now());
+ $('cTitle').textContent=`제${n}회 추첨까지`;
+ const v=[Math.floor(left/DAY),Math.floor(left/36e5)%24,Math.floor(left/6e4)%60,Math.floor(left/1e3)%60];
+ $('cd').querySelectorAll('strong').forEach((s,i)=>s.textContent=v[i]);
+ $('cNote').textContent=`${kstDate(t)} (토) 오후 8시 35분 추첨, 판매 마감은 오후 8시입니다.`+(n>LAST.n+1?' 이 페이지의 기록은 '+LAST.n+'회까지라 최신 결과는 공식 사이트에서 확인하세요.':'');
+};
+tick();setInterval(tick,1000);
+
+/* latest */
+$('lTitle').textContent=`제${LAST.n}회 당첨번호 (${kstDate(drawTime(LAST.n))})`;
+$('lBalls').innerHTML=LAST.w.map(n=>ball(n)).join('')+'<span class="plus">+</span>'+ball(LAST.b);
+const lp=PRIZE.find(p=>p[0]===LAST.n);if(lp){$('lWin').textContent=lp[1]+'명';$('lAmt').textContent=fmt(Math.round(lp[2]/1e6)/100)+'억 원'}
+$('src').textContent=`당첨번호 출처: 동행복권 공식 추첨 결과 (1회 ~ ${LAST.n}회, ${kstDate(drawTime(LAST.n))} 추첨까지)`;
+
+/* stats */
+let R=0;
+const stats=()=>{
+ const set=R?D.slice(-R):D,bon=$('bonus').checked,c=Array(46).fill(0);
+ set.forEach(d=>{d.w.forEach(n=>c[n]++);if(bon)c[d.b]++});
+ const max=Math.max(...c.slice(1)),nums=[...Array(45)].map((_,i)=>i+1);
+ $('sCap').textContent=`${set[0].n}회 ~ ${LAST.n}회, ${fmt(set.length)}번의 추첨${bon?' (보너스 번호 포함)':''}. 막대에 손을 올리면 횟수가 보입니다.`;
+ const top=nums.slice().sort((a,b)=>c[b]-c[a]||a-b);
+ $('freq').innerHTML=nums.map(n=>`<div style="--c:${col(n)};height:${(c[n]/max*100).toFixed(1)}%" class="${n===top[0]?'hi':''}" title="${n}번: ${c[n]}회"><em>${c[n]}</em></div>`).join('');
+ $('axis').innerHTML=nums.map(n=>`<span>${n%5===0||n===1?n:''}</span>`).join('');
+ $('freqm').innerHTML=nums.map(n=>`<div>${ball(n,28)}<span class="bar"><i style="--c:${col(n)};width:${c[n]/max*100}%"></i></span><span>${c[n]}</span></div>`).join('');
+ const h=top.slice(0,6),cl=top.slice(-6).reverse();
+ $('hot').innerHTML=h.map(n=>ball(n,40)).join('');$('hotC').textContent=h.map(n=>n+'번 '+c[n]+'회').join(', ');
+ $('cold').innerHTML=cl.map(n=>ball(n,40)).join('');$('coldC').textContent=cl.map(n=>n+'번 '+c[n]+'회').join(', ');
+ const lastSeen=Array(46).fill(0);D.forEach(d=>{d.w.forEach(n=>lastSeen[n]=d.n);if(bon)lastSeen[d.b]=d.n});
+ const g=nums.slice().sort((a,b)=>lastSeen[a]-lastSeen[b]).slice(0,6);
+ $('gap').innerHTML=g.map(n=>ball(n,40)).join('');$('gapC').textContent=g.map(n=>n+'번 '+(LAST.n-lastSeen[n])+'회째').join(', ');
+ const oe=Array(7).fill(0);set.forEach(d=>oe[d.w.filter(n=>n%2).length]++);const om=Math.max(...oe);
+ $('oe').innerHTML=oe.map((v,k)=>`<div><span>홀 ${k} : 짝 ${6-k}</span><span class="b"><i style="width:${v/om*100}%"></i></span><em>${(v/set.length*100).toFixed(1)}%</em></div>`).join('');
+ const bins=[[21,80],[81,100],[101,120],[121,140],[141,160],[161,180],[181,255]],sc=bins.map(([a,b])=>set.filter(d=>{const s=d.w.reduce((x,y)=>x+y,0);return s>=a&&s<=b}).length),sm=Math.max(...sc);
+ $('sum').innerHTML=bins.map(([a,b],i)=>`<div><span>${i===0?'80 이하':i===bins.length-1?'181 이상':a+'~'+b}</span><span class="b"><i style="width:${sc[i]/sm*100}%"></i></span><em>${(sc[i]/set.length*100).toFixed(1)}%</em></div>`).join('');
+};
+$('range').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R=+b.dataset.r;$('range').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));stats()});
+$('bonus').addEventListener('change',stats);
+stats();
+
+/* checker */
+$('mine').innerHTML=[...Array(6)].map((_,i)=>`<input type="text" inputmode="numeric" maxlength="2" id="m${i}" aria-label="${i+1}번째 번호" style="border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;min-height:48px;width:3.6em;text-align:center;font-weight:700">`).join('');
+$('fill').addEventListener('click',()=>{if(!cur[0])return;cur[0].forEach((n,i)=>$('m'+i).value=n)});
+$('run').addEventListener('click',()=>{
+ const w=[...Array(6)].map((_,i)=>+$('m'+i).value).filter(n=>n>=1&&n<=45);
+ if(new Set(w).size!==6){$('cMsg').textContent='1~45 사이의 서로 다른 번호 6개를 넣어 주세요.';return}
+ $('cMsg').textContent='';
+ const r=[0,0,0,0,0];let best=null;
+ D.forEach(d=>{const m=w.filter(n=>d.w.includes(n)).length,bo=w.includes(d.b);let k=m===6?0:m===5&&bo?1:m===5?2:m===4?3:m===3?4:-1;if(k>=0){r[k]++;if(!best||k<best.k)best={k,n:d.n}}});
+ $('res').innerHTML=['1등','2등','3등','4등','5등'].map((l,i)=>`<div><strong>${r[i]}</strong><span>${l}</span></div>`).join('');
+ const spent=D.length*1000,won=r[3]*50000+r[4]*5000;
+ $('resN').textContent=`${fmt(D.length)}회 동안 매주 이 번호를 1,000원씩 샀다면 ${fmt(spent)}원을 썼을 거예요.`+(best?` 가장 좋은 성적은 제${best.n}회 ${best.k+1}등입니다.`:' 한 번도 5등 이상에 들지 못했어요.')+(r[0]||r[1]||r[2]?'':` 4·5등 고정 당첨금만 합치면 ${fmt(won)}원입니다.`);
+});
+
+/* table */
+let shown=10;
+const row=d=>`<tr><td><b>${d.n}회</b></td><td>${kstDate(drawTime(d.n))}</td><td><div class="balls">${d.w.map(n=>ball(n,34)).join('')}<span class="plus">+</span>${ball(d.b,34)}</div></td></tr>`;
+const table=()=>{$('tb').innerHTML=D.slice(-shown).reverse().map(row).join('')};
+$('more').addEventListener('click',()=>{shown=Math.min(D.length,shown+10);table()});
+const find=()=>{const n=parseInt($('q').value,10);if(n>=1&&n<=D.length){$('tb').innerHTML=row(D[n-1])}else table()};
+$('qBtn').addEventListener('click',find);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')find()});
+table();
+}
+</script>
+</body>
+</html>

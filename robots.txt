@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luckyball645.github.io/luckyball/sitemap.xml
