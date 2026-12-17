@@ -27,7 +27,7 @@ def fetch(epsd):
         },
     )
     last = None
-    for attempt in range(3):
+    for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read().decode("utf-8"))["data"]["list"]
@@ -70,7 +70,7 @@ def main():
         for it in fetch(e):
             got[it["ltEpsd"]] = it
         e -= 8
-        time.sleep(0.3)
+        time.sleep(1)
         if e < -10:
             break
     new = [convert(got[n]) for n in range(have + 1, latest + 1)]
