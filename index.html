@@ -7,6 +7,7 @@
 <title>럭키볼 로또 번호 뽑기</title>
 <meta name="claude:search" content="재미로 로또 6/45 번호를 무작위로 뽑고, 1회부터 최신 회차까지의 역대 당첨번호 통계를 보는 한국어 웹페이지. 번호 생성기, 토요일 추첨 카운트다운, 번호별 출현 빈도 차트, 내 번호 과거 성적 확인, 회차 조회가 있다. 빨간 띠와 컬러 로또 공으로 꾸민 모바일 친화 디자인.">
 <meta name="description" content="로또 6/45 번호를 재미로 무작위 추첨하고, 1회부터 최신 회차까지 역대 당첨번호 통계(번호별 출현 횟수, 홀짝, 합계)를 무료로 확인하세요.">
+<link rel="canonical" href="https://luckyball645.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -191,7 +192,7 @@ footer p{margin:.3em 0}
 <header>
  <div class="band wrap nav" style="padding-block:14px">
   <div class="brand"><i></i>럭키볼</div>
-  <nav aria-label="바로가기"><a href="#mybox">내 번호함</a><a href="#stats">통계</a><a href="#draws">지난 회차</a></nav>
+  <nav aria-label="바로가기"><a href="#mybox">내 번호함</a><a href="stats/">통계</a><a href="draw/">회차별 당첨번호</a></nav>
  </div>
 </header>
 <div class="ticker">
@@ -264,7 +265,7 @@ footer p{margin:.3em 0}
    <div class="card flat"><h3>많이 나온 번호</h3><div class="nbs" id="hot"></div></div>
    <div class="card flat"><h3>적게 나온 번호</h3><div class="nbs" id="cold"></div></div>
   </div>
-  <p class="note" style="margin-top:14px">과거에 많이 나온 번호가 다음에 더 잘 나오지는 않아요. 통계는 재미로만 봐 주세요.</p>
+  <p class="note" style="margin-top:14px">과거에 많이 나온 번호가 다음에 더 잘 나오지는 않아요. 통계는 재미로만 봐 주세요. <a href="stats/">통계 더 보기</a> · <a href="stats/most-drawn.html">많이 나온 번호 순위</a> · <a href="stats/first-prize.html">역대 1등 당첨금</a></p>
  </div>
 </section>
 
@@ -301,7 +302,7 @@ footer p{margin:.3em 0}
 
 <footer class="band">
  <div class="wrap">
-  <p><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></p>
+  <p><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a> · <a href="draw/">회차별 당첨번호</a> · <a href="stats/">통계</a></p>
   <p id="src">당첨번호 출처: 동행복권 공식 추첨 결과</p>
   <p>럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다. 정확한 당첨 확인은 <a href="https://www.dhlottery.co.kr">동행복권 공식 사이트</a>에서 하세요.</p>
  </div>
@@ -456,7 +457,7 @@ $('run').addEventListener('click',()=>{
 
 /* table */
 let shown=10;
-const row=d=>`<tr><td><b>${d.n}회</b></td><td>${kstDate(drawTime(d.n))}</td><td><div class="balls">${d.w.map(n=>ball(n,34)).join('')}<span class="plus">+</span>${ball(d.b,34)}</div></td></tr>`;
+const row=d=>`<tr><td><a href="draw/${d.n}.html"><b>${d.n}회</b></a></td><td>${kstDate(drawTime(d.n))}</td><td><div class="balls">${d.w.map(n=>ball(n,34)).join('')}<span class="plus">+</span>${ball(d.b,34)}</div></td></tr>`;
 const table=()=>{$('tb').innerHTML=D.slice(-shown).reverse().map(row).join('')};
 $('more').addEventListener('click',()=>{shown=Math.min(D.length,shown+10);table()});
 const find=()=>{const n=parseInt($('q').value,10);if(n>=1&&n<=D.length){$('tb').innerHTML=row(D[n-1])}else table()};
