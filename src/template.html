@@ -27,7 +27,7 @@ button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
 .scroll{overflow-x:auto}
 /* top */
-header{background:var(--red);color:#fff}
+header{background:var(--top,#d8232a);color:var(--hink,#fff)}
 .nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
 .brand{font-family:"Black Han Sans",sans-serif;font-size:26px;display:flex;align-items:center;gap:10px}
 .brand i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fbc400 19%);display:inline-block}
@@ -145,7 +145,7 @@ footer p{margin:.3em 0}
 .flat{box-shadow:none;border:1px solid var(--line)}
 .bigline{font-size:18px;color:#fff;margin:0}.bigline .big{display:block;margin-bottom:6px}
 
-.hero{background:linear-gradient(#d8232a 0%,#a8121a 50%,#6e0a10 100%);padding-bottom:clamp(36px,5vw,64px)}
+.hero{color:var(--hink,#fff);background:linear-gradient(var(--top,#d8232a) 0%,var(--mid,#a8121a) 50%,var(--bot,#6e0a10) 100%);padding-bottom:clamp(36px,5vw,64px)}
 .stage{position:relative;display:grid;justify-items:center;margin:8px 0 18px}
 .machine{position:relative;width:min(82vw,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.08),rgba(0,0,0,.25));box-shadow:0 0 0 10px rgba(255,255,255,.08),0 0 80px rgba(255,200,80,.25),inset 0 -20px 40px rgba(0,0,0,.35)}
 .machine canvas{width:100%;height:100%;display:block}
@@ -165,7 +165,25 @@ footer p{margin:.3em 0}
 .badge.win{background:#ffd23f;color:#3a0a0d;font-weight:700}
 .ball.hit{outline:3px solid #ffd23f;outline-offset:1px}
 #saved .game{flex-wrap:wrap}
+
+.ticker{background:var(--tk,linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)) var(--top,#d8232a));color:var(--hink,#fff);border-block:1px solid rgba(255,255,255,.12)}
+.tk{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.tk>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tk .lab{font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:#ffd23f;color:#3a0a0d}
+.tk .ball{--s:30px;font-size:12px}.tk .balls{gap:4px;flex-wrap:nowrap}
+.tk #cd{font-size:15px}.tk #cd strong{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:26px;margin:0 2px;font-variant-numeric:tabular-nums}
+.tk .tiny{opacity:.8}
+.hero{position:relative;overflow:hidden}
+.deco{position:absolute;inset:0;pointer-events:none}
+.deco .ball{position:absolute;filter:saturate(.9)}
+@media(max-width:700px){.deco .ball{--s:40px!important}.deco .ball:nth-child(n+3){display:none}}
+.solo{position:relative}
+.strip.one{grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto}
+.strip.one>div{justify-items:center;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,60px);word-break:keep-all;text-shadow:0 4px 20px rgba(0,0,0,.25)}
+@media(max-width:600px){.tk{padding-block:8px;gap:6px}.tk .tiny{display:none}.tk .ball{--s:26px;font-size:11px}.tk .lab{font-size:12px}.tk #cd strong{font-size:22px}.nav nav a{padding:6px 8px;font-size:15px}.nav{gap:8px}.brand{font-size:22px}}
 .nbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}.nb{display:grid;justify-items:center;gap:6px}.nb small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}@media(max-width:480px){.nb .ball{--s:38px}}
+:root{--top:#22306e;--mid:#161f4d;--bot:#0a0f2a}
 </style>
 </head>
 <body>
@@ -175,8 +193,15 @@ footer p{margin:.3em 0}
   <nav aria-label="바로가기"><a href="#mybox">내 번호함</a><a href="#stats">통계</a><a href="#draws">지난 회차</a></nav>
  </div>
 </header>
+<div class="ticker">
+ <div class="wrap tk">
+  <div class="tkl"><span class="lab" id="lTitle">지난 회차</span><div class="balls" id="lBalls"></div><span class="tiny">1등 <b id="lWin">-</b> · 1인당 <b id="lAmt">-</b></span></div>
+  <div class="tkr"><span class="lab" id="cTitle">다음 추첨까지</span><b id="cd"><strong>-</strong>일 <strong>-</strong>:<strong>-</strong>:<strong>-</strong></b><span class="tiny" id="cNote"></span></div>
+ </div>
+</div>
 
 <section class="hero band" id="pick">
+ <div class="deco" aria-hidden="true"><span class="ball" style="--c:#f2b600;--s:96px;left:4%;top:8%;opacity:0.55">7</span><span class="ball" style="--c:#3fa9dd;--s:64px;left:14%;top:46%;opacity:0.4">19</span><span class="ball" style="--c:#ec5454;--s:120px;left:86%;top:6%;opacity:0.5">27</span><span class="ball" style="--c:#8f8f8f;--s:70px;left:92%;top:48%;opacity:0.35">33</span><span class="ball" style="--c:#8fbf2a;--s:84px;left:6%;top:78%;opacity:0.45">41</span><span class="ball" style="--c:#3fa9dd;--s:56px;left:80%;top:82%;opacity:0.4">12</span><span class="ball" style="--c:#f2b600;--s:48px;left:24%;top:16%;opacity:0.35">3</span><span class="ball" style="--c:#8f8f8f;--s:52px;left:72%;top:26%;opacity:0.3">38</span></div>
  <div class="solo">
   <h1>오늘은 어떤 공이 나올까?</h1>
   <p class="sub">추첨기를 돌려 로또 번호를 뽑아 보세요. 재미로만 즐겨 주세요.</p>
@@ -202,9 +227,7 @@ footer p{margin:.3em 0}
     <label class="tog"><input type="checkbox" id="avoid" checked><span>많이 고르는 조합 피하기<small>확률은 같고, 당첨 시 상금을 나눌 가능성만 줄여요.</small></span></label>
    </details>
   </div>
-  <div class="strip three3">
-   <div><span id="cTitle">다음 추첨까지</span><b id="cd"><strong>-</strong>일 <strong>-</strong>시간 <strong>-</strong>분 <strong>-</strong>초</b><span class="tiny" id="cNote"></span></div>
-   <div><span id="lTitle">지난 회차</span><div class="balls" id="lBalls"></div><span class="tiny">1등 <b id="lWin">-</b> · 1인당 <b id="lAmt">-</b></span></div>
+  <div class="strip one">
    <div><span id="dTitle">오늘의 럭키볼</span><div class="balls" id="daily"></div><span class="tiny">하루 한 번 바뀌는 오늘의 번호. 모두에게 같아요.</span></div>
   </div>
  </div>
@@ -385,14 +408,14 @@ const nextN=()=>{let n=LAST.n+1;while(drawTime(n)<=Date.now())n++;return n};
 const tick=()=>{
  const n=nextN(),t=drawTime(n),left=Math.max(0,t-Date.now());
  $('cTitle').textContent=`제${n}회 추첨까지`;
- const v=[Math.floor(left/DAY),Math.floor(left/36e5)%24,Math.floor(left/6e4)%60,Math.floor(left/1e3)%60];
+ const v=[Math.floor(left/DAY),String(Math.floor(left/36e5)%24).padStart(2,'0'),String(Math.floor(left/6e4)%60).padStart(2,'0'),String(Math.floor(left/1e3)%60).padStart(2,'0')];
  $('cd').querySelectorAll('strong').forEach((s,i)=>s.textContent=v[i]);
- $('cNote').textContent=`${kstDate(t)} (토) 오후 8시 35분 추첨`+(n>LAST.n+1?' 이 페이지의 기록은 '+LAST.n+'회까지라 최신 결과는 공식 사이트에서 확인하세요.':'');
+ $('cNote').textContent=`${kstDate(t).slice(5)} (토) 20:35`+(n>LAST.n+1?' 이 페이지의 기록은 '+LAST.n+'회까지라 최신 결과는 공식 사이트에서 확인하세요.':'');
 };
 tick();setInterval(tick,1000);
 
 /* latest */
-$('lTitle').textContent=`제${LAST.n}회 당첨번호 (${kstDate(drawTime(LAST.n))})`;
+$('lTitle').textContent=`제${LAST.n}회 당첨번호`;
 $('lBalls').innerHTML=LAST.w.map(n=>ball(n)).join('')+'<span class="plus">+</span>'+ball(LAST.b);
 const lp=PRIZE.find(p=>p[0]===LAST.n);if(lp){$('lWin').textContent=lp[1]+'명';$('lAmt').textContent=fmt(Math.round(lp[2]/1e6)/100)+'억 원'}
 $('src').textContent=`당첨번호 출처: 동행복권 공식 추첨 결과 (1회 ~ ${LAST.n}회, ${kstDate(drawTime(LAST.n))} 추첨까지)`;

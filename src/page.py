@@ -9,7 +9,7 @@ head='''<!DOCTYPE html>
 :root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
 *{{box-sizing:border-box;min-width:0}}html,body{{margin:0}}
 body{{background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans KR",system-ui,sans-serif}}
-header{{background:#d8232a;color:#fff}}
+header{{background:#22306e;color:#fff}}
 .in{{max-width:820px;margin:0 auto;padding:0 max(5vw,16px)}}
 .nav{{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-block:14px}}
 .nav a{{color:#fff;text-decoration:none;font-weight:700}}
