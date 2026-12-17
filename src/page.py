@@ -1,6 +1,6 @@
 import sys
 head='''<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="naver-site-verification" content="0d904a69c90e1ae6cebe5a46494e1b781f6d8ecc" /><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="claude:search" content="{search}">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
