@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""src/draws.json으로 사이트 전체 페이지를 만든다.
+
+index.html, draw/(회차별), stats/(통계), 소개·개인정보·문의, sitemap.xml.
+당첨 확률을 높여 준다는 표현은 절대 쓰지 않는다.
+"""
+import datetime as dt
+import html
+import json
+import os
+from math import comb
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "src")
+SITE = "https://luckyball645.com"
+A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+NAVER = '<meta name="naver-site-verification" content="0d904a69c90e1ae6cebe5a46494e1b781f6d8ecc" />'
+
+D = json.load(open(os.path.join(SRC, "draws.json")))
+LAST = D[-1]
+N = len(D)
+urls = []
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def won(x):
+    return f"{x:,}원"
+
+
+def eok(x):
+    if x >= 1e8:
+        return f"{x / 1e8:,.1f}억 원"
+    if x >= 1e4:
+        return f"{x / 1e4:,.0f}만 원"
+    return won(x)
+
+
+def date(d, dot=True):
+    return f"{d[:4]}.{d[4:6]}.{d[6:]}" if dot else f"{d[:4]}년 {int(d[4:6])}월 {int(d[6:])}일"
+
+
+def cls(n):
+    return "y" if n <= 10 else "bl" if n <= 20 else "r" if n <= 30 else "g" if n <= 40 else "gr"
+
+
+def ball(n, small=False):
+    return f'<span class="b {cls(n)}{" s" if small else ""}">{n}</span>'
+
+
+def balls(d, small=False):
+    return '<span class="bs">' + "".join(ball(x, small) for x in d["w"]) + '<i>+</i>' + ball(d["b"], small) + "</span>"
+
+
+CSS = """
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#141210);--panel:light-dark(#fff,#1f1c19);--ink:light-dark(#16130f,#f3efe8);--mute:light-dark(#625b52,#b2a99d);--line:light-dark(#e3ddd4,#36312b);--chip:light-dark(#f1ece4,#2a2622);--navy:#22306e;--acc:#d8232a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--navy);color:#fff}
+.in{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
+.nav{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding-block:14px}
+.nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 8px;border-radius:8px}.nav a:hover{background:rgba(255,255,255,.14)}
+.brand{font-family:"Black Han Sans",sans-serif;font-size:26px;font-weight:400!important;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fbc400 19%)}
+h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;word-break:keep-all}
+h1{font-size:clamp(30px,5vw,44px);margin:32px 0 6px}h2{font-size:24px;margin:36px 0 10px}
+main{padding-bottom:56px}.mute{color:var(--mute)}.small{font-size:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.bs{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.bs i{font-style:normal;color:var(--mute);font-weight:900}
+.b{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#fff;font-weight:900;font-size:19px;text-shadow:0 1px 2px rgba(0,0,0,.4);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.75) 0 7%,transparent 8%),var(--c);box-shadow:inset 0 -3px 6px rgba(0,0,0,.2)}
+.b.s{width:30px;height:30px;font-size:13px}
+.y{--c:#f2b600}.bl{--c:#3fa9dd}.r{--c:#ec5454}.g{--c:#8f8f8f}.gr{--c:#8fbf2a}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:12px;background:var(--chip);border-radius:6px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--navy);border-radius:6px}
+.bar.t i{background:#ffb400}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--chip);text-decoration:none;font-weight:700}
+.btn.p{background:#ffd23f;color:#3a0a0d}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px}
+.facts span{font-size:14px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cards a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none}
+.cards a b{display:block;font-size:18px}.cards a span{color:var(--mute);font-size:14px}
+.warn{background:#1a1613;color:#e9e2d7;border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
+footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
+@media(max-width:600px){.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
+"""
+
+
+def page(path, title, desc, body, h1=None, prio="0.5"):
+    depth = path.count("/")
+    up = "../" * depth
+    url = SITE + "/" + (path[:-10] if path.endswith("index.html") else path)
+    urls.append((url, prio))
+    out = f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">{NAVER}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body>
+<header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/">회차별 당첨번호</a><a href="{up}stats/">통계</a></div></header>
+<main class="in">
+{f'<h1>{esc(h1)}</h1>' if h1 else ''}
+{body}
+<div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
+</main>
+<footer><div class="in"><p><a href="{up}about.html">소개</a> · <a href="{up}privacy.html">개인정보처리방침</a> · <a href="{up}contact.html">문의</a> · <a href="{up}draw/">회차별 당첨번호</a> · <a href="{up}stats/">통계</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~{N}회, {date(LAST['d'])} 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
+</body></html>
+"""
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
+    open(full, "w").write(out)
+
+
+# ---------- 공통 계산 ----------
+def counts(rows, bonus=False):
+    c = [0] * 46
+    for d in rows:
+        for x in d["w"]:
+            c[x] += 1
+        if bonus:
+            c[d["b"]] += 1
+    return c
+
+
+cum = [[0] * 46]  # cum[i][x] = 1~i회까지 x 출현 수
+for d in D:
+    row = cum[-1][:]
+    for x in d["w"]:
+        row[x] += 1
+    cum.append(row)
+
+SECT = [(1, 10), (11, 20), (21, 30), (31, 40), (41, 45)]
+RANKS = ["1등", "2등", "3등", "4등", "5등"]
+COND = ["6개 번호 일치", "5개 + 보너스 번호 일치", "5개 번호 일치", "4개 번호 일치", "3개 번호 일치"]
+
+
+# ---------- 회차별 페이지 ----------
+for i, d in enumerate(D):
+    n = d["n"]
+    w, b = d["w"], d["b"]
+    ds = date(d["d"])
+    r1 = d["r"][0]
+    rows = "".join(
+        f"<tr><td><b>{RANKS[k]}</b></td><td>{COND[k]}</td><td class='num'>{(f'{p[0]:,}명' if p[0] else '없음 (이월)') if k == 0 or p[0] else '-'}</td><td class='num'>{won(p[1]) if p[1] else '-'}</td></tr>"
+        for k, p in enumerate(d["r"])
+    )
+    odd = sum(x % 2 for x in w)
+    sec = [sum(a <= x <= z for x in w) for a, z in SECT]
+    cons = [f"{x}-{x + 1}" for x in w if x + 1 in w]
+    prev = D[i - 1] if i else None
+    carry = sorted(set(w) & set(prev["w"])) if prev else []
+    cumrow = cum[n]
+    facts = f"""<div class="facts">
+<div><span>번호 합계</span><b>{sum(w)}</b></div>
+<div><span>홀수 : 짝수</span><b>{odd} : {6 - odd}</b></div>
+<div><span>연속 번호</span><b>{', '.join(cons) if cons else '없음'}</b></div>
+<div><span>지난 회차와 겹친 번호</span><b>{', '.join(map(str, carry)) if carry else '없음'}</b></div>
+</div>"""
+    sec_t = " · ".join(f"{a}~{z}: {c}개" for (a, z), c in zip(SECT, sec))
+    cum_t = "".join(f"<tr><td>{ball(x, True)}</td><td class='num'>{cumrow[x]}회</td></tr>" for x in w)
+    nav = '<div class="pn">'
+    nav += f'<a class="btn" href="{n - 1}.html">← 제{n - 1}회</a>' if n > 1 else "<span></span>"
+    nav += f'<a class="btn" href="{n + 1}.html">제{n + 1}회 →</a>' if i + 1 < N else '<a class="btn p" href="../">다음 회차 번호 재미로 뽑아보기</a>'
+    nav += "</div>"
+    winners = f"1등 당첨자는 {r1[0]:,}명으로 1인당 {won(r1[1])}({eok(r1[1])})을 받았습니다." if r1[0] else "1등 당첨자가 없어 당첨금이 다음 회차로 이월되었습니다."
+    body = f"""<p class="mute">{date(d['d'], False)} (토) 추첨</p>
+<div class="box">{balls(d)}</div>
+<p>로또 6/45 제{n}회 당첨번호는 <b>{', '.join(map(str, w))}</b>, 보너스 번호는 <b>{b}</b>입니다. {winners}</p>
+<h2>등수별 당첨 결과</h2>
+<div class="box scroll"><table><thead><tr><th>등수</th><th>당첨 조건</th><th class="num">당첨자 수</th><th class="num">1인당 당첨금</th></tr></thead><tbody>{rows}</tbody></table>
+{f'<p class="small mute" style="margin:10px 0 0">이 회차 총 판매금액: {won(d["s"])} ({eok(d["s"])})</p>' if d["s"] else ''}</div>
+<h2>제{n}회 번호 살펴보기</h2>
+{facts}
+<p class="small mute">번호대별 개수: {sec_t}</p>
+<h2>이 번호들이 1회부터 {n}회까지 나온 횟수</h2>
+<div class="box scroll"><table><thead><tr><th>번호</th><th class="num">누적 출현 (보너스 제외)</th></tr></thead><tbody>{cum_t}</tbody></table></div>
+{nav}
+<p class="small mute">당첨 확인은 <a href="https://www.dhlottery.co.kr">동행복권 공식 사이트</a>에서 한 번 더 해 주세요.</p>"""
+    page(
+        f"draw/{n}.html",
+        f"로또 {n}회 당첨번호 ({ds}) 1등 당첨금·당첨자 수 | 럭키볼",
+        f"로또 6/45 제{n}회({ds} 추첨) 당첨번호는 {', '.join(map(str, w))}, 보너스 {b}입니다. " + winners,
+        body,
+        h1=f"로또 제{n}회 당첨번호",
+        prio="0.9" if i + 1 == N else "0.6",
+    )
+
+# 회차 목록
+rows = "".join(
+    f"<tr><td><a href='{d['n']}.html'><b>{d['n']}회</b></a></td><td>{date(d['d'])}</td><td>{balls(d, True)}</td><td class='num'>{(eok(d['r'][0][1]) if d['r'][0][0] else '이월')}</td></tr>"
+    for d in reversed(D)
+)
+page(
+    "draw/index.html",
+    f"로또 회차별 당첨번호 전체 (1회~{N}회) | 럭키볼",
+    f"로또 6/45 1회부터 최신 {N}회까지 모든 회차의 당첨번호, 보너스 번호, 1등 1인당 당첨금을 한 페이지에서 확인하세요.",
+    f"<p>최신 제{N}회({date(LAST['d'])})부터 1회까지 모든 회차입니다. 회차를 누르면 등수별 당첨금과 번호 분석을 볼 수 있어요.</p><div class='box scroll'><table><thead><tr><th>회차</th><th>추첨일</th><th>당첨번호 + 보너스</th><th class='num'>1등 1인당</th></tr></thead><tbody>{rows}</tbody></table></div>",
+    h1="로또 회차별 당첨번호",
+    prio="0.9",
+)
+
+# ---------- 통계 ----------
+TOT = comb(45, 6)
+STATS = []
+
+
+def stat(slug, name, title, desc, body, h1):
+    STATS.append((slug, name, desc))
+    page(f"stats/{slug}.html", title, desc, body, h1=h1, prio="0.8")
+
+
+call = counts(D)
+c100 = counts(D[-100:])
+lastseen = [0] * 46
+for d in D:
+    for x in d["w"]:
+        lastseen[x] = d["n"]
+order = sorted(range(1, 46), key=lambda x: (-call[x], x))
+mx = max(call[1:])
+rows = "".join(
+    f"<tr><td class='num'>{k + 1}</td><td>{ball(x, True)}</td><td class='num'>{call[x]}회</td><td><div class='bar'><i style='width:{call[x] / mx * 100:.1f}%'></i></div></td><td class='num'>{c100[x]}회</td><td class='num'>{N - lastseen[x]}회 전</td></tr>"
+    for k, x in enumerate(order)
+)
+exp = N * 6 / 45
+stat(
+    "most-drawn",
+    "많이 나온 번호 순위",
+    f"로또 많이 나온 번호 순위 (1회~{N}회 전체) | 럭키볼",
+    f"로또 6/45 1회부터 {N}회까지 번호별 출현 횟수 순위. 가장 많이 나온 번호는 {order[0]}번({call[order[0]]}회), 가장 적게 나온 번호는 {order[-1]}번({call[order[-1]]}회)입니다.",
+    f"""<p>1회부터 {N}회까지 당첨번호(보너스 제외) 6개씩, 총 {N * 6:,}개 공의 기록입니다. 가장 많이 나온 번호는 <b>{order[0]}번({call[order[0]]}회)</b>, 가장 적게 나온 번호는 <b>{order[-1]}번({call[order[-1]]}회)</b>입니다.</p>
+<p>모든 번호가 똑같은 확률로 뽑힌다면 번호마다 평균 약 <b>{exp:.0f}회</b> 나오는 게 정상이고, 실제 횟수도 이 근처에 몰려 있습니다. 많이 나온 번호와 적게 나온 번호의 차이는 우연히 생기는 정도의 차이라서, 다음 추첨에서 어떤 번호가 더 잘 나온다는 뜻은 아닙니다.</p>
+<div class="box scroll"><table><thead><tr><th class="num">순위</th><th>번호</th><th class="num">전체</th><th></th><th class="num">최근 100회</th><th class="num">마지막 출현</th></tr></thead><tbody>{rows}</tbody></table></div>""",
+    "로또 많이 나온 번호 순위",
+)
+
+# 홀짝
+oe = [0] * 7
+for d in D:
+    oe[sum(x % 2 for x in d["w"])] += 1
+theo = [comb(23, k) * comb(22, 6 - k) / TOT for k in range(7)]
+m = max(max(oe) / N, max(theo))
+rows = "".join(
+    f"<tr><td>홀 {k} : 짝 {6 - k}</td><td class='num'>{oe[k]}회</td><td><div class='bar'><i style='width:{oe[k] / N / m * 100:.1f}%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:{theo[k] / m * 100:.1f}%'></i></div></td><td class='num'>{oe[k] / N * 100:.1f}%</td><td class='num'>{theo[k] * 100:.1f}%</td></tr>"
+    for k in range(7)
+)
+best = max(range(7), key=lambda k: oe[k])
+stat(
+    "odd-even",
+    "홀짝 비율",
+    f"로또 홀짝 비율 통계 (1회~{N}회) | 럭키볼",
+    f"로또 당첨번호 6개 중 홀수와 짝수가 몇 개씩 나왔는지 1회부터 {N}회까지 집계하고, 수학적으로 기대되는 비율과 비교했습니다.",
+    f"""<p>가장 흔한 조합은 <b>홀 {best} : 짝 {6 - best}</b>로 전체의 {oe[best] / N * 100:.1f}%였습니다. 1~45 중 홀수는 23개, 짝수는 22개라서, 무작위로 뽑아도 3:3이나 4:2가 가장 자주 나오는 게 자연스럽습니다.</p>
+<p>아래 표의 파란 막대는 실제 기록, 노란 막대는 순수한 무작위일 때 기대되는 비율입니다. 두 막대가 거의 같다는 것은 추첨이 고르게 무작위로 이루어지고 있다는 뜻입니다.</p>
+<div class="box scroll"><table><thead><tr><th>홀 : 짝</th><th class="num">횟수</th><th>실제(파랑) · 이론(노랑)</th><th class="num">실제</th><th class="num">이론</th></tr></thead><tbody>{rows}</tbody></table></div>""",
+    "로또 홀짝 비율 통계",
+)
+
+# 번호대
+sc = [sum(call[a:z + 1]) for a, z in SECT]
+tot = sum(sc)
+rows = "".join(
+    f"<tr><td>{a}~{z}번</td><td class='num'>{c:,}회</td><td><div class='bar'><i style='width:{c / max(sc) * 100:.1f}%'></i></div></td><td class='num'>{c / tot * 100:.1f}%</td><td class='num'>{(z - a + 1) / 45 * 100:.1f}%</td></tr>"
+    for (a, z), c in zip(SECT, sc)
+)
+dist = {}
+for d in D:
+    key = max(sum(a <= x <= z for x in d["w"]) for a, z in SECT)
+    dist[key] = dist.get(key, 0) + 1
+rows2 = "".join(f"<tr><td>한 번호대에 최대 {k}개</td><td class='num'>{v}회</td><td class='num'>{v / N * 100:.1f}%</td></tr>" for k, v in sorted(dist.items()))
+stat(
+    "number-range",
+    "번호대(구간)별 출현",
+    f"로또 번호대별 출현 통계 (1~10, 11~20, 21~30, 31~40, 41~45) | 럭키볼",
+    f"로또 1회부터 {N}회까지 당첨번호가 번호대(구간)별로 얼마나 나왔는지, 한 번호대에 몇 개씩 몰렸는지 정리했습니다.",
+    f"""<p>번호대는 추첨 공 색깔과 같습니다(1~10 노랑, 11~20 파랑, 21~30 빨강, 31~40 회색, 41~45 초록). 41~45번대는 번호가 5개뿐이라 다른 번호대의 절반 정도만 나오는 게 정상입니다.</p>
+<div class="box scroll"><table><thead><tr><th>번호대</th><th class="num">출현</th><th></th><th class="num">실제 비율</th><th class="num">기대 비율</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2>한 번호대에 몇 개까지 몰렸을까</h2>
+<p>한 회차의 6개 번호 중 같은 번호대에 들어간 개수의 최댓값입니다.</p>
+<div class="box scroll"><table><thead><tr><th>몰림 정도</th><th class="num">회차 수</th><th class="num">비율</th></tr></thead><tbody>{rows2}</tbody></table></div>""",
+    "로또 번호대별 출현 통계",
+)
+
+# 합계
+# 이론 분포: 1~45 중 6개 합의 경우의 수
+ways = [[0] * 256 for _ in range(7)]
+ways[0][0] = 1
+for x in range(1, 46):
+    for k in range(6, 0, -1):
+        for s in range(255, x - 1, -1):
+            ways[k][s] += ways[k - 1][s - x]
+bins = [(21, 80), (81, 100), (101, 120), (121, 140), (141, 160), (161, 180), (181, 255)]
+sums = [sum(d["w"]) for d in D]
+act = [sum(a <= s <= z for s in sums) for a, z in bins]
+th = [sum(ways[6][a:z + 1]) / TOT for a, z in bins]
+m = max(max(act) / N, max(th))
+lab = lambda a, z, i: "80 이하" if i == 0 else "181 이상" if i == len(bins) - 1 else f"{a}~{z}"
+rows = "".join(
+    f"<tr><td>{lab(a, z, i)}</td><td class='num'>{act[i]}회</td><td><div class='bar'><i style='width:{act[i] / N / m * 100:.1f}%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:{th[i] / m * 100:.1f}%'></i></div></td><td class='num'>{act[i] / N * 100:.1f}%</td><td class='num'>{th[i] * 100:.1f}%</td></tr>"
+    for i, (a, z) in enumerate(bins)
+)
+avg = sum(sums) / N
+stat(
+    "sum",
+    "번호 합계 분포",
+    f"로또 당첨번호 합계 분포 통계 (1회~{N}회) | 럭키볼",
+    f"로또 당첨번호 6개를 더한 값의 분포. 1회부터 {N}회까지 평균 합계는 {avg:.1f}이며, 수학적 기대값 138과 비교했습니다.",
+    f"""<p>당첨번호 6개를 더하면 이론상 21(1+2+3+4+5+6)부터 255(40+41+42+43+44+45)까지 나올 수 있습니다. 1회부터 {N}회까지 실제 평균은 <b>{avg:.1f}</b>로, 무작위일 때의 기대값 <b>138</b>과 거의 같습니다.</p>
+<p>가운데 값(121~160)이 많이 나오는 이유는 그 합을 만드는 조합의 수가 원래 많기 때문입니다. 특정 합계의 조합을 고른다고 당첨 확률이 올라가지는 않습니다.</p>
+<div class="box scroll"><table><thead><tr><th>합계</th><th class="num">회차 수</th><th>실제(파랑) · 이론(노랑)</th><th class="num">실제</th><th class="num">이론</th></tr></thead><tbody>{rows}</tbody></table></div>""",
+    "로또 당첨번호 합계 분포",
+)
+
+# 1등 당첨금
+paid = [d for d in D if d["r"][0][0]]
+hi = sorted(paid, key=lambda d: -d["r"][0][1])[:20]
+lo = sorted(paid, key=lambda d: d["r"][0][1])[:10]
+many = sorted(paid, key=lambda d: (-d["r"][0][0], d["n"]))[:10]
+roll = [d for d in D if not d["r"][0][0]]
+tr = lambda d: f"<tr><td><a href='../draw/{d['n']}.html'>{d['n']}회</a></td><td>{date(d['d'])}</td><td class='num'>{d['r'][0][0]:,}명</td><td class='num'>{eok(d['r'][0][1])}</td></tr>"
+th_ = "<thead><tr><th>회차</th><th>추첨일</th><th class='num'>1등 당첨자</th><th class='num'>1인당 당첨금</th></tr></thead>"
+recent = paid[-52:]
+avg1 = sum(d["r"][0][1] for d in recent) / len(recent)
+stat(
+    "first-prize",
+    "역대 1등 당첨금 순위",
+    f"로또 역대 1등 당첨금 순위·최저 당첨금·최다 당첨자 (1회~{N}회) | 럭키볼",
+    f"로또 1회부터 {N}회까지 1인당 1등 당첨금이 가장 많았던 회차와 가장 적었던 회차, 1등이 가장 많이 나온 회차, 1등 없이 이월된 회차를 정리했습니다.",
+    f"""<p>역대 1인당 1등 당첨금이 가장 컸던 회차는 <b>제{hi[0]['n']}회({eok(hi[0]['r'][0][1])})</b>이고, 가장 적었던 회차는 <b>제{lo[0]['n']}회({eok(lo[0]['r'][0][1])})</b>입니다. 최근 1년(52회) 평균 1인당 1등 당첨금은 약 <b>{eok(avg1)}</b>입니다.</p>
+<p>1등 당첨금은 그 회차 판매액과 1등 당첨자 수로 정해집니다. 같은 번호를 산 사람이 많을수록 1인당 금액이 줄어듭니다.</p>
+<h2>1인당 1등 당첨금이 가장 많았던 회차 (상위 20)</h2><div class="box scroll"><table>{th_}<tbody>{''.join(tr(d) for d in hi)}</tbody></table></div>
+<h2>1인당 1등 당첨금이 가장 적었던 회차</h2><div class="box scroll"><table>{th_}<tbody>{''.join(tr(d) for d in lo)}</tbody></table></div>
+<h2>1등 당첨자가 가장 많았던 회차</h2><div class="box scroll"><table>{th_}<tbody>{''.join(tr(d) for d in many)}</tbody></table></div>
+<h2>1등 없이 이월된 회차 ({len(roll)}번)</h2><p>{', '.join(f"<a href='../draw/{d['n']}.html'>{d['n']}회</a>" for d in roll)}</p>""",
+    "로또 역대 1등 당첨금 순위",
+)
+
+page(
+    "stats/index.html",
+    f"로또 통계 모음 (1회~{N}회) | 럭키볼",
+    "로또 6/45 역대 당첨번호로 만든 통계: 많이 나온 번호 순위, 홀짝 비율, 번호대별 출현, 합계 분포, 역대 1등 당첨금 순위.",
+    "<p>1회부터 최신 회차까지 실제 당첨 기록으로 만든 통계입니다. 매주 토요일 추첨 뒤 자동으로 갱신됩니다.</p><div class='cards'>"
+    + "".join(f"<a href='{s}.html'><b>{esc(nm)}</b><span>{esc(ds)}</span></a>" for s, nm, ds in STATS)
+    + "</div>",
+    h1="로또 통계 모음",
+    prio="0.8",
+)
+
+# ---------- 소개·개인정보·문의 ----------
+for name, title, desc in [
+    ("about", "럭키볼 소개", "럭키볼 로또 번호 뽑기 사이트 소개: 하는 일, 당첨을 예측하지 않는다는 원칙, 데이터 출처."),
+    ("privacy", "개인정보처리방침 | 럭키볼", "럭키볼의 개인정보처리방침: 수집 정보, Google 애널리틱스와 애드센스 쿠키, 맞춤 광고 거부 방법."),
+    ("contact", "문의 | 럭키볼", "럭키볼 문의: 오류 제보와 기능 제안을 받는 이메일 주소."),
+]:
+    page(f"{name}.html", title, desc, open(os.path.join(SRC, f"{name}.body")).read(), prio="0.3")
+
+# ---------- 첫 페이지 ----------
+enc = "".join(A[x] for d in D for x in d["w"] + [d["b"]])
+prize = [[d["n"], d["r"][0][0], d["r"][0][1]] for d in D[-20:]]
+open(os.path.join(SRC, "enc.txt"), "w").write(enc)
+open(os.path.join(SRC, "prize.json"), "w").write(json.dumps(prize, separators=(",", ":")))
+tpl = open(os.path.join(SRC, "template.html")).read()
+open(os.path.join(ROOT, "index.html"), "w").write(tpl.replace("__ENC__", enc).replace("__PRIZE__", json.dumps(prize, separators=(",", ":"))))
+urls.insert(0, (SITE + "/", "1.0"))
+
+# ---------- 사이트맵 ----------
+today = dt.date.today().isoformat()
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+sm += [f"<url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>" for u, p in urls]
+sm.append("</urlset>")
+open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
+print(f"페이지 {len(urls)}개 생성 (최신 {N}회)")
