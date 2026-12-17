@@ -60,7 +60,9 @@ def convert(it):
 def main():
     draws = json.load(open(DRAWS)) if os.path.exists(DRAWS) else []
     have = len(draws)
-    first = fetch(have + 1)
+    # 오늘 날짜로 최신 회차를 어림한 뒤, 그 근처를 받아 실제 최신 회차를 찾는다
+    guess = (dt.date.today() - FIRST).days // 7 + 1
+    first = fetch(guess) + fetch(have + 1)
     latest = max(it["ltEpsd"] for it in first)
     got = {it["ltEpsd"]: it for it in first}
     e = latest
