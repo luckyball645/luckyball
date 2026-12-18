@@ -1,0 +1,18 @@
+name: 1등 판매점 자료 모으기
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 src/shops.py
+      - run: |
+          git config user.name luckyball-bot
+          git config user.email luckyball645@users.noreply.github.com
+          git add src/shops.json
+          git diff --cached --quiet || git commit -m "1등 판매점 자료 갱신"
+          git push
