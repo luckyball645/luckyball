@@ -173,6 +173,9 @@ def area(addr):
     t = addr.replace(",", " ").split()
     if not t or "dhlottery" in addr or "동행복권" in t[0]:
         return ("인터넷", "")
+    if t[0] == "전남광주":  # 2026년 통합 뒤 주소: 구는 옛 광주, 시·군은 옛 전남으로 나눈다
+        sg0 = t[1] if len(t) > 1 else ""
+        t = ["광주" if sg0.endswith("구") else "전남"] + t[1:]
     sd = SIDO_ALIAS.get(t[0], t[0])
     if sd not in SIDO_SLUG:
         return (None, None)
@@ -187,10 +190,29 @@ def area(addr):
 SHOP = {}  # sid -> dict(name, addr, sd, sg, wins=[(n, 자동/수동)])
 for _sid, _s in SH["shops"].items():
     _sd, _sg = area(_s["addr"])
-    SHOP[_sid] = dict(_s, sd=_sd, sg=_sg, wins=[])
+    _approx = False
+    if _sd is None and _s.get("area"):  # 상세주소만 공개된 판매점: 가장 가까운 판매점의 지역(좌표 기준)
+        _sd, _sg = area(" ".join(_s["area"]))
+        _approx = True
+    SHOP[_sid] = dict(_s, sd=_sd, sg=_sg, approx=_approx, wins=[])
 for _n, _sid, _am in SH["wins"]:
     if _sid in SHOP:
         SHOP[_sid]["wins"].append((_n, _am))
+
+
+def shop_addr(s):
+    """화면에 보여줄 주소. 상세주소만 공개된 곳은 좌표로 정한 지역을 앞에 붙인다."""
+    a = (s.get("addr") or "").strip()
+    if s.get("approx"):
+        base = f"{s['sd']} {s['sg']} 부근" if s["sg"] else f"{s['sd']} 부근"
+        return f"{base} · {a}" if a else f"{base} (상세 주소 미공개)"
+    return a or "주소 미공개"
+
+
+def shop_map(s):
+    if s["sd"] == "인터넷" or s.get("approx") or not (s.get("addr") or "").strip():
+        return ""
+    return f" · <a href='https://map.naver.com/p/search/{quote(s['addr'])}' rel='nofollow noopener' target='_blank'>지도</a>"
 
 
 def shop_href(s, up):
@@ -210,7 +232,7 @@ def shop_sec(n):
             continue
         h = shop_href(s, "../")
         nm = f"<a href='{h}'>{esc(s['name'])}</a>" if h else esc(s["name"])
-        rows += f"<tr><td><b>{nm}</b><br><span class='small mute'>{esc(s['addr'])}</span></td><td>{esc(am)}</td><td class='num'>{len(s['wins'])}번</td></tr>"
+        rows += f"<tr><td><b>{nm}</b><br><span class='small mute'>{esc(shop_addr(s))}</span></td><td>{esc(am)}</td><td class='num'>{len(s['wins'])}번</td></tr>"
     return f"""<h2>제{n}회 1등 배출 판매점</h2>
 <div class="box scroll"><table><thead><tr><th>판매점 · 주소</th><th>구매 방식</th><th class="num">역대 1등</th></tr></thead><tbody>{rows}</tbody></table>
 <p class="small mute" style="margin:10px 0 0">출처: 동행복권 당첨 판매점 조회. 판매점이 이전·폐업했을 수 있어요.</p></div>"""
@@ -434,7 +456,7 @@ if SHOP:
     FROM = min(n for n, _, _ in SH["wins"])
     TO = SH["done"]
     MYTH = (f"<p class='small mute'>1등이 자주 나오는 판매점은 대부분 <b>복권이 많이 팔리는 곳</b>입니다. 어느 판매점에서 사든 한 장의 1등 확률은 8,145,060분의 1로 똑같아요. "
-            f"이 자료는 동행복권 '당첨 판매점 조회'의 제{FROM}회~제{TO}회 1등 기록입니다(그 이전 회차는 공개 자료가 없어요).</p>")
+            f"이 자료는 동행복권 '당첨 판매점 조회'의 제{FROM}회~제{TO}회 1등 기록입니다(그 이전 회차는 공개 자료가 없어요). 상세 주소만 공개된 판매점은 위치 좌표로 가장 가까운 지역에 넣었습니다.</p>")
 
     def wins_txt(s, up):
         w = sorted(s["wins"], reverse=True)
@@ -447,10 +469,10 @@ if SHOP:
             h = shop_href(s, up)
             ar = f"<br><span class='small'>{esc(s['sd'])} {esc(s['sg'] or '')}</span>" if show_area and s["sd"] not in ("인터넷", None) else ""
             st = "" if s.get("status") in ("정상", "", None) else f" <span class='small' style='color:var(--acc)'>({esc(s['status'])})</span>"
-            mp = "" if s["sd"] == "인터넷" else f" · <a href='https://map.naver.com/p/search/{quote(s['addr'])}' rel='nofollow noopener' target='_blank'>지도</a>"
+            mp = shop_map(s)
             nm = f"<a href='{h}'>{esc(s['name'])}</a>" if (h and show_area) else esc(s["name"])
             dl = f"<br><span class='small mute'>1등 회차: {wins_txt(s, up)}</span>" if draws else ""
-            rows += (f"<tr><td class='num'>{i}</td><td><b>{nm}</b>{st}{ar}<br><span class='small mute'>{esc(s['addr'])}{mp}</span>{dl}</td>"
+            rows += (f"<tr><td class='num'>{i}</td><td><b>{nm}</b>{st}{ar}<br><span class='small mute'>{esc(shop_addr(s))}{mp}</span>{dl}</td>"
                      f"<td class='num'><b>{len(s['wins'])}번</b><br><span class='small mute'>자동 {auto} · 수동 {len(s['wins']) - auto}</span></td></tr>")
         return f"<div class='box scroll'><table><thead><tr><th class='num'>순위</th><th>판매점</th><th class='num'>1등 배출</th></tr></thead><tbody>{rows}</tbody></table></div>"
 
@@ -500,9 +522,12 @@ if SHOP:
 
     # 전국 페이지
     cards = "".join(f"<a href='{SIDO_SLUG[sd]}.html'><b>{sd}</b><span>1등 {sum(len(s['wins']) for s in by_sd[sd])}번 · 판매점 {len(by_sd[sd])}곳</span></a>" for sd, _, _ in SIDO if sd in by_sd)
-    rec = "".join(f"<li><b>{esc(s['name'])}</b> <span class='small mute'>{esc(s['addr'])}</span></li>" for s in recent)
+    _seen = {}
+    for s in recent:
+        _seen.setdefault(id(s), [s, 0])[1] += 1
+    rec = "".join(f"<li><b>{esc(s['name'])}</b>{f' (1등 {k}장)' if k > 1 else ''} <span class='small mute'>{esc(shop_addr(s))}</span></li>" for s, k in _seen.values())
     nett = sum(len(s["wins"]) for s in net)
-    body = (f"<p>동행복권이 공개한 제{FROM}회~제{TO}회 로또 1등 기록으로 만든 전국 1등 배출 판매점 순위입니다. 지역을 고르면 시·군·구별 명당을 볼 수 있어요. 매주 추첨 뒤 자동으로 갱신됩니다.</p>"
+    body = (f"<p>동행복권이 공개한 제{FROM}회~제{TO}회 로또 1등 기록으로 만든 전국 1등 배출 판매점 순위입니다. 지역을 고르면 시·군·구별 명당을 볼 수 있어요. 새 회차 1등 판매점은 추첨 뒤 확인해 반영합니다.</p>"
             f"<h2>지역별 로또 명당</h2><div class='cards'>{cards}</div>"
             + (f"<h2>최근 제{recent_n}회 1등 판매점</h2><ul>{rec}</ul><p class='small'><a href='../draw/{recent_n}.html'>제{recent_n}회 당첨번호 보기</a></p>" if recent else "")
             + f"<h2>전국 1등 최다 배출 판매점 (상위 50)</h2>" + rank_table(offline, "../", show_area=True, limit=50, draws=False)
