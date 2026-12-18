@@ -17,6 +17,13 @@ A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
 NAVER = '<meta name="naver-site-verification" content="0d904a69c90e1ae6cebe5a46494e1b781f6d8ecc" />'
 
 D = json.load(open(os.path.join(SRC, "draws.json")))
+SHP = os.path.join(SRC, "shops.json")
+SH = json.load(open(SHP)) if os.path.exists(SHP) else {"done": 0, "shops": {}, "wins": []}
+if len(SH["wins"]) < 100:  # 자료가 아직 없으면 명당 페이지는 만들지 않는다
+    SH = {"done": 0, "shops": {}, "wins": []}
+WINS_BY_DRAW = {}
+for _n, _sid, _am in SH["wins"]:
+    WINS_BY_DRAW.setdefault(_n, []).append((_sid, _am))
 LAST = D[-1]
 N = len(D)
 urls = []
@@ -110,13 +117,13 @@ def page(path, title, desc, body, h1=None, prio="0.5"):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/">회차별 당첨번호</a><a href="{up}stats/">통계</a></div></header>
+<header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/">회차별 당첨번호</a><a href="{up}stats/">통계</a><a href="{up}store/">로또 명당</a></div></header>
 <main class="in">
 {f'<h1>{esc(h1)}</h1>' if h1 else ''}
 {body}
 <div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
-<footer><div class="in"><p><a href="{up}about.html">소개</a> · <a href="{up}privacy.html">개인정보처리방침</a> · <a href="{up}contact.html">문의</a> · <a href="{up}draw/">회차별 당첨번호</a> · <a href="{up}stats/">통계</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~{N}회, {date(LAST['d'])} 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
+<footer><div class="in"><p><a href="{up}about.html">소개</a> · <a href="{up}privacy.html">개인정보처리방침</a> · <a href="{up}contact.html">문의</a> · <a href="{up}draw/">회차별 당첨번호</a> · <a href="{up}stats/">통계</a> · <a href="{up}store/">로또 명당</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~{N}회, {date(LAST['d'])} 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
 </body></html>
 """
     full = os.path.join(ROOT, path)
@@ -145,6 +152,68 @@ for d in D:
 SECT = [(1, 10), (11, 20), (21, 30), (31, 40), (41, 45)]
 RANKS = ["1등", "2등", "3등", "4등", "5등"]
 COND = ["6개 번호 일치", "5개 + 보너스 번호 일치", "5개 번호 일치", "4개 번호 일치", "3개 번호 일치"]
+
+
+# ---------- 판매점 공통 ----------
+SIDO = [("서울", "seoul", "서울특별시"), ("부산", "busan", "부산광역시"), ("대구", "daegu", "대구광역시"), ("인천", "incheon", "인천광역시"),
+        ("광주", "gwangju", "광주광역시"), ("대전", "daejeon", "대전광역시"), ("울산", "ulsan", "울산광역시"), ("세종", "sejong", "세종특별자치시"),
+        ("경기", "gyeonggi", "경기도"), ("강원", "gangwon", "강원특별자치도"), ("충북", "chungbuk", "충청북도"), ("충남", "chungnam", "충청남도"),
+        ("전북", "jeonbuk", "전북특별자치도"), ("전남", "jeonnam", "전라남도"), ("경북", "gyeongbuk", "경상북도"), ("경남", "gyeongnam", "경상남도"),
+        ("제주", "jeju", "제주특별자치도")]
+SIDO_ALIAS = {"서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구", "인천광역시": "인천", "광주광역시": "광주", "대전광역시": "대전",
+              "울산광역시": "울산", "세종특별자치시": "세종", "경기도": "경기", "강원도": "강원", "강원특별자치도": "강원", "충청북도": "충북",
+              "충청남도": "충남", "전라북도": "전북", "전북특별자치도": "전북", "전라남도": "전남", "경상북도": "경북", "경상남도": "경남",
+              "제주도": "제주", "제주특별자치도": "제주"}
+SIDO_SLUG = {a: b for a, b, c in SIDO}
+SIDO_FULL = {a: c for a, b, c in SIDO}
+
+
+def area(addr):
+    """주소에서 (시도 약칭, 시군구) 를 뽑는다. 인터넷 판매는 ('인터넷', '')."""
+    t = addr.replace(",", " ").split()
+    if not t or "dhlottery" in addr or "동행복권" in t[0]:
+        return ("인터넷", "")
+    sd = SIDO_ALIAS.get(t[0], t[0])
+    if sd not in SIDO_SLUG:
+        return (None, None)
+    if sd == "세종":
+        return (sd, "세종시")
+    sg = t[1] if len(t) > 1 else ""
+    if not sg.endswith(("시", "군", "구")):
+        return (sd, None)
+    return (sd, sg)
+
+
+SHOP = {}  # sid -> dict(name, addr, sd, sg, wins=[(n, 자동/수동)])
+for _sid, _s in SH["shops"].items():
+    _sd, _sg = area(_s["addr"])
+    SHOP[_sid] = dict(_s, sd=_sd, sg=_sg, wins=[])
+for _n, _sid, _am in SH["wins"]:
+    if _sid in SHOP:
+        SHOP[_sid]["wins"].append((_n, _am))
+
+
+def shop_href(s, up):
+    if s["sd"] in SIDO_SLUG and s["sg"]:
+        return f"{up}store/{SIDO_SLUG[s['sd']]}/{s['sg']}.html"
+    return None
+
+
+def shop_sec(n):
+    lst = WINS_BY_DRAW.get(n)
+    if not lst:
+        return ""
+    rows = ""
+    for sid, am in lst:
+        s = SHOP.get(sid)
+        if not s:
+            continue
+        h = shop_href(s, "../")
+        nm = f"<a href='{h}'>{esc(s['name'])}</a>" if h else esc(s["name"])
+        rows += f"<tr><td><b>{nm}</b><br><span class='small mute'>{esc(s['addr'])}</span></td><td>{esc(am)}</td><td class='num'>{len(s['wins'])}번</td></tr>"
+    return f"""<h2>제{n}회 1등 배출 판매점</h2>
+<div class="box scroll"><table><thead><tr><th>판매점 · 주소</th><th>구매 방식</th><th class="num">역대 1등</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="small mute" style="margin:10px 0 0">출처: 동행복권 당첨 판매점 조회. 판매점이 이전·폐업했을 수 있어요.</p></div>"""
 
 
 # ---------- 회차별 페이지 ----------
@@ -187,6 +256,7 @@ for i, d in enumerate(D):
 <p class="small mute">번호대별 개수: {sec_t}</p>
 <h2>이 번호들이 1회부터 {n}회까지 나온 횟수</h2>
 <div class="box scroll"><table><thead><tr><th>번호</th><th class="num">누적 출현 (보너스 제외)</th></tr></thead><tbody>{cum_t}</tbody></table></div>
+{shop_sec(n)}
 {nav}
 <p class="small mute">당첨 확인은 <a href="https://www.dhlottery.co.kr">동행복권 공식 사이트</a>에서 한 번 더 해 주세요.</p>"""
     page(
@@ -357,6 +427,90 @@ page(
     h1="로또 통계 모음",
     prio="0.8",
 )
+
+# ---------- 로또 명당(1등 배출 판매점) ----------
+if SHOP:
+    from urllib.parse import quote
+    FROM = min(n for n, _, _ in SH["wins"])
+    TO = SH["done"]
+    MYTH = (f"<p class='small mute'>1등이 자주 나오는 판매점은 대부분 <b>복권이 많이 팔리는 곳</b>입니다. 어느 판매점에서 사든 한 장의 1등 확률은 8,145,060분의 1로 똑같아요. "
+            f"이 자료는 동행복권 '당첨 판매점 조회'의 제{FROM}회~제{TO}회 1등 기록입니다(그 이전 회차는 공개 자료가 없어요).</p>")
+
+    def wins_txt(s, up):
+        w = sorted(s["wins"], reverse=True)
+        return ", ".join(f"<a href='{up}draw/{n}.html'>{n}회</a>" for n, _ in w)
+
+    def rank_table(shops, up, show_area=False, limit=None, draws=True):
+        rows = ""
+        for i, s in enumerate(shops[:limit] if limit else shops, 1):
+            auto = sum(am == "자동" for _, am in s["wins"])
+            h = shop_href(s, up)
+            ar = f"<br><span class='small'>{esc(s['sd'])} {esc(s['sg'] or '')}</span>" if show_area and s["sd"] not in ("인터넷", None) else ""
+            st = "" if s.get("status") in ("정상", "", None) else f" <span class='small' style='color:var(--acc)'>({esc(s['status'])})</span>"
+            mp = "" if s["sd"] == "인터넷" else f" · <a href='https://map.naver.com/p/search/{quote(s['addr'])}' rel='nofollow noopener' target='_blank'>지도</a>"
+            nm = f"<a href='{h}'>{esc(s['name'])}</a>" if (h and show_area) else esc(s["name"])
+            dl = f"<br><span class='small mute'>1등 회차: {wins_txt(s, up)}</span>" if draws else ""
+            rows += (f"<tr><td class='num'>{i}</td><td><b>{nm}</b>{st}{ar}<br><span class='small mute'>{esc(s['addr'])}{mp}</span>{dl}</td>"
+                     f"<td class='num'><b>{len(s['wins'])}번</b><br><span class='small mute'>자동 {auto} · 수동 {len(s['wins']) - auto}</span></td></tr>")
+        return f"<div class='box scroll'><table><thead><tr><th class='num'>순위</th><th>판매점</th><th class='num'>1등 배출</th></tr></thead><tbody>{rows}</tbody></table></div>"
+
+    key = lambda s: (-len(s["wins"]), -max(n for n, _ in s["wins"]), s["name"])
+    allshops = sorted([s for s in SHOP.values() if s["wins"]], key=key)
+    offline = [s for s in allshops if s["sd"] in SIDO_SLUG]
+    net = [s for s in allshops if s["sd"] == "인터넷"]
+    by_sd = {}
+    for s in offline:
+        by_sd.setdefault(s["sd"], []).append(s)
+    recent_n = TO
+    recent = [SHOP[sid] for sid, _ in WINS_BY_DRAW.get(recent_n, []) if sid in SHOP]
+
+    # 시군구 페이지
+    sg_list = {}
+    for sd, lst in by_sd.items():
+        by_sg = {}
+        for s in lst:
+            if s["sg"]:
+                by_sg.setdefault(s["sg"], []).append(s)
+        sg_list[sd] = sorted(by_sg.items(), key=lambda kv: -sum(len(s["wins"]) for s in kv[1]))
+        for sg, shops in by_sg.items():
+            short = sg[:-1] if len(sg) > 2 else sg
+            tot = sum(len(s["wins"]) for s in shops)
+            top = shops[0]
+            body = (f"<p class='mute'>{SIDO_FULL[sd]} {sg} · 제{FROM}회~제{TO}회 1등 기록</p>"
+                    f"<p>{sd} {sg}에서는 지금까지 판매점 <b>{len(shops)}곳</b>에서 로또 1등이 <b>{tot}번</b> 나왔습니다. "
+                    f"가장 많이 나온 곳은 <b>{esc(top['name'])}</b>({len(top['wins'])}번)입니다.</p>"
+                    + rank_table(shops, "../../") + MYTH
+                    + f"<div class='pn'><a class='btn' href='../{SIDO_SLUG[sd]}.html'>← {SIDO_FULL[sd]} 전체 명당</a><a class='btn p' href='../../'>재미로 번호 뽑아보기</a></div>")
+            page(f"store/{SIDO_SLUG[sd]}/{sg}.html",
+                 f"{short} 로또 명당 · {sd} {sg} 1등 판매점 순위 | 럭키볼",
+                 f"{sd} {sg} 로또 1등 배출 판매점 {len(shops)}곳, 1등 {tot}번. {top['name']} {len(top['wins'])}번 등 판매점별 1등 횟수와 당첨 회차, 자동·수동 구분.",
+                 body, h1=f"{short} 로또 명당 (1등 판매점)", prio="0.7")
+
+    # 시도 페이지
+    for sd, lst in by_sd.items():
+        tot = sum(len(s["wins"]) for s in lst)
+        cards = "".join(f"<a href='{SIDO_SLUG[sd]}/{sg}.html'><b>{esc(sg)}</b><span>1등 {sum(len(s['wins']) for s in sh)}번 · 판매점 {len(sh)}곳</span></a>" for sg, sh in sg_list[sd])
+        body = (f"<p>{SIDO_FULL[sd]}에서는 제{FROM}회부터 제{TO}회까지 판매점 <b>{len(lst)}곳</b>에서 로또 1등이 <b>{tot}번</b> 나왔습니다.</p>"
+                f"<h2>시·군·구별 로또 명당</h2><div class='cards'>{cards}</div>"
+                f"<h2>{sd} 1등 최다 배출 판매점 (상위 30)</h2>" + rank_table(lst, "../", show_area=True, limit=30, draws=False) + MYTH
+                + "<div class='pn'><a class='btn' href='./'>← 전국 로또 명당</a><a class='btn p' href='../'>재미로 번호 뽑아보기</a></div>")
+        page(f"store/{SIDO_SLUG[sd]}.html", f"{sd} 로또 명당 1등 판매점 순위 ({SIDO_FULL[sd]}) | 럭키볼",
+             f"{SIDO_FULL[sd]} 로또 1등 배출 판매점 {len(lst)}곳, 1등 {tot}번. 시·군·구별 명당과 1등 최다 배출 판매점 순위.",
+             body, h1=f"{sd} 로또 명당", prio="0.8")
+
+    # 전국 페이지
+    cards = "".join(f"<a href='{SIDO_SLUG[sd]}.html'><b>{sd}</b><span>1등 {sum(len(s['wins']) for s in by_sd[sd])}번 · 판매점 {len(by_sd[sd])}곳</span></a>" for sd, _, _ in SIDO if sd in by_sd)
+    rec = "".join(f"<li><b>{esc(s['name'])}</b> <span class='small mute'>{esc(s['addr'])}</span></li>" for s in recent)
+    nett = sum(len(s["wins"]) for s in net)
+    body = (f"<p>동행복권이 공개한 제{FROM}회~제{TO}회 로또 1등 기록으로 만든 전국 1등 배출 판매점 순위입니다. 지역을 고르면 시·군·구별 명당을 볼 수 있어요. 매주 추첨 뒤 자동으로 갱신됩니다.</p>"
+            f"<h2>지역별 로또 명당</h2><div class='cards'>{cards}</div>"
+            + (f"<h2>최근 제{recent_n}회 1등 판매점</h2><ul>{rec}</ul><p class='small'><a href='../draw/{recent_n}.html'>제{recent_n}회 당첨번호 보기</a></p>" if recent else "")
+            + f"<h2>전국 1등 최다 배출 판매점 (상위 50)</h2>" + rank_table(offline, "../", show_area=True, limit=50, draws=False)
+            + (f"<p class='small mute'>참고: 동행복권 인터넷 판매로 나온 1등은 {nett}번입니다.</p>" if nett else "") + MYTH)
+    page("store/index.html", f"로또 명당 순위 · 전국 1등 판매점 (제{FROM}회~제{TO}회) | 럭키볼",
+         f"전국 로또 1등 배출 판매점 순위와 시·도, 시·군·구별 로또 명당. 동행복권 공개 자료 제{FROM}회~제{TO}회 기준.",
+         body, h1="로또 명당 · 1등 판매점 순위", prio="0.9")
+
 
 # ---------- 소개·개인정보·문의 ----------
 for name, title, desc in [
