@@ -16,9 +16,9 @@ SITE = "https://luckyball645.com"
 A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
 NAVER = '<meta name="naver-site-verification" content="0d904a69c90e1ae6cebe5a46494e1b781f6d8ecc" />'
 
-D = json.load(open(os.path.join(SRC, "draws.json")))
+D = json.load(open(os.path.join(SRC, "draws.json"), encoding="utf-8"))
 SHP = os.path.join(SRC, "shops.json")
-SH = json.load(open(SHP)) if os.path.exists(SHP) else {"done": 0, "shops": {}, "wins": []}
+SH = json.load(open(SHP, encoding="utf-8")) if os.path.exists(SHP) else {"done": 0, "shops": {}, "wins": []}
 if len(SH["wins"]) < 100:  # 자료가 아직 없으면 명당 페이지는 만들지 않는다
     SH = {"done": 0, "shops": {}, "wins": []}
 WINS_BY_DRAW = {}
@@ -62,25 +62,28 @@ def balls(d, small=False):
 
 
 CSS = """
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#141210);--panel:light-dark(#fff,#1f1c19);--ink:light-dark(#16130f,#f3efe8);--mute:light-dark(#625b52,#b2a99d);--line:light-dark(#e3ddd4,#36312b);--chip:light-dark(#f1ece4,#2a2622);--navy:#22306e;--acc:#d8232a}
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#101218);--panel:light-dark(#fff,#181c26);--ink:light-dark(#141824,#f3f5fa);--mute:light-dark(#5c6375,#9fa8bd);--line:light-dark(#e4e2dc,#2a3040);--chip:light-dark(#f1efe9,#232838);--navy:#111b48;--acc:#d8232a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-header{background:var(--navy);color:#fff}
+header{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
 .in{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
 .nav{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding-block:14px}
-.nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 8px;border-radius:8px}.nav a:hover{background:rgba(255,255,255,.14)}
-.brand{font-family:"Black Han Sans",sans-serif;font-size:26px;font-weight:400!important;margin-right:auto;display:flex;align-items:center;gap:8px}
+.nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:999px}.nav a:hover{background:rgba(255,255,255,.14)}
+.theme-btn{cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:13px;font-weight:700}
+.theme-btn:hover{background:rgba(255,255,255,.18)}
+.brand{font-family:"Black Han Sans",sans-serif;font-size:26px;font-weight:400!important;margin-right:auto;display:flex;align-items:center;gap:8px;padding-left:0!important}
 .brand i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fbc400 19%)}
 h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;word-break:keep-all}
 h1{font-size:clamp(30px,5vw,44px);margin:32px 0 6px}h2{font-size:24px;margin:36px 0 10px}
 main{padding-bottom:56px}.mute{color:var(--mute)}.small{font-size:14px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
 .bs{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.bs i{font-style:normal;color:var(--mute);font-weight:900}
-.b{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#fff;font-weight:900;font-size:19px;text-shadow:0 1px 2px rgba(0,0,0,.4);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.75) 0 7%,transparent 8%),var(--c);box-shadow:inset 0 -3px 6px rgba(0,0,0,.2)}
+.b{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#fff;font-weight:900;font-size:19px;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.35);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.75) 0 7%,transparent 8%),var(--c);box-shadow:inset 0 -3px 6px rgba(0,0,0,.2)}
 .b.s{width:30px;height:30px;font-size:13px}
-.y{--c:#f2b600}.bl{--c:#3fa9dd}.r{--c:#ec5454}.g{--c:#8f8f8f}.gr{--c:#8fbf2a}
+/* 동행복권 로또 6/45 공식 공 색상 */
+.y{--c:#fbc400}.bl{--c:#69c8f2}.r{--c:#ff7272}.g{--c:#aaaaaa}.gr{--c:#b0d840}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
@@ -117,18 +120,19 @@ def page(path, title, desc, body, h1=None, prio="0.5"):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/">회차별 당첨번호</a><a href="{up}stats/">통계</a><a href="{up}store/">로또 명당</a></div></header>
+<header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/">회차별 당첨번호</a><a href="{up}stats/">통계</a><a href="{up}store/">로또 명당</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
 <main class="in">
 {f'<h1>{esc(h1)}</h1>' if h1 else ''}
 {body}
 <div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
 <footer><div class="in"><p><a href="{up}about.html">소개</a> · <a href="{up}privacy.html">개인정보처리방침</a> · <a href="{up}contact.html">문의</a> · <a href="{up}draw/">회차별 당첨번호</a> · <a href="{up}stats/">통계</a> · <a href="{up}store/">로또 명당</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~{N}회, {date(LAST['d'])} 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
+<script>{{const r=document.documentElement,b=document.getElementById('themeBtn'),a=t=>{{if(t)r.dataset.theme=t;else delete r.dataset.theme;const d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(b)b.textContent=d?'☀ 라이트':'☾ 다크'}};try{{a(localStorage.getItem('lb-theme'))}}catch(e){{a(null)}}if(b)b.onclick=()=>{{const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),n=d?'light':'dark';try{{localStorage.setItem('lb-theme',n)}}catch(e){{}}a(n)}}}}</script>
 </body></html>
 """
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
-    open(full, "w").write(out)
+    open(full, "w", encoding="utf-8").write(out)
 
 
 # ---------- 공통 계산 ----------
@@ -439,11 +443,48 @@ stat(
     "로또 역대 1등 당첨금 순위",
 )
 
+# 연속번호 · 이월수 통계 (6번째 통계 페이지)
+cons_yes = sum(any(w[k] + 1 == w[k + 1] for k in range(5)) for w in (d["w"] for d in D))
+cons_no = N - cons_yes
+th_cons_no = comb(40, 6) / TOT  # 1~45 중 연속번호 없이 6개를 뽑을 이론 확률
+th_cons_yes = 1 - th_cons_no
+cons_rows = (
+    f"<tr><td>연속번호 있음 (1쌍 이상)</td><td class='num'>{cons_yes:,}회</td><td><div class='bar'><i style='width:{cons_yes / N * 100:.1f}%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:{th_cons_yes * 100:.1f}%'></i></div></td><td class='num'>{cons_yes / N * 100:.1f}%</td><td class='num'>{th_cons_yes * 100:.1f}%</td></tr>"
+    f"<tr><td>연속번호 없음</td><td class='num'>{cons_no:,}회</td><td><div class='bar'><i style='width:{cons_no / N * 100:.1f}%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:{th_cons_no * 100:.1f}%'></i></div></td><td class='num'>{cons_no / N * 100:.1f}%</td><td class='num'>{th_cons_no * 100:.1f}%</td></tr>"
+)
+# 직전 회차 이월수(보너스 제외 6개 중 직전 회차 6개와 겹친 개수)
+carry_cnt = [0] * 5  # 0, 1, 2, 3, 4개 이상
+for i in range(1, N):
+    k = len(set(D[i]["w"]) & set(D[i - 1]["w"]))
+    carry_cnt[min(k, 4)] += 1
+carry_tot = N - 1
+th_carry = [comb(6, k) * comb(39, 6 - k) / TOT for k in range(4)]
+th_carry.append(1 - sum(th_carry))
+mc = max(max(carry_cnt) / carry_tot, max(th_carry))
+carry_rows = "".join(
+    f"<tr><td>{'4개 이상' if k == 4 else f'{k}개'}</td><td class='num'>{carry_cnt[k]:,}회</td><td><div class='bar'><i style='width:{carry_cnt[k] / carry_tot / mc * 100:.1f}%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:{th_carry[k] / mc * 100:.1f}%'></i></div></td><td class='num'>{carry_cnt[k] / carry_tot * 100:.1f}%</td><td class='num'>{th_carry[k] * 100:.1f}%</td></tr>"
+    for k in range(5)
+)
+carry_yes = carry_tot - carry_cnt[0]
+stat(
+    "consecutive",
+    "연속번호 · 이월수 통계",
+    f"로또 연속번호·이월수 출현 통계 (1회~{N}회) | 럭키볼",
+    f"로또 1회부터 {N}회까지 연속번호(예: 12-13)가 나온 비율과 지난 회차 번호가 그대로 다시 나온 이월수 통계를 수학적 이론값과 비교했습니다.",
+    f"""<p>로또 6개 번호를 무작위로 뽑으면 의외로 <b>연속번호</b>(예: 12와 13)가 절반 이상에서 자연스럽게 나옵니다. 1회부터 {N}회까지 실제 연속번호가 나온 회차는 <b>{cons_yes:,}회({cons_yes / N * 100:.1f}%)</b>로, 순수 무작위 이론 확률 <b>{th_cons_yes * 100:.1f}%</b>와 거의 같습니다.</p>
+<div class="box scroll"><table><thead><tr><th>구분</th><th class="num">회차 수</th><th>실제(파랑) · 이론(노랑)</th><th class="num">실제</th><th class="num">이론</th></tr></thead><tbody>{cons_rows}</tbody></table></div>
+<h2>지난 회차 번호가 다시 나온 횟수 (이월수)</h2>
+<p>직전 회차 당첨번호 6개(보너스 제외) 중 다음 회차에 그대로 다시 나온 번호 개수입니다. 2회부터 {N}회까지 {carry_tot:,}번 중 <b>{carry_yes:,}회({carry_yes / carry_tot * 100:.1f}%)</b>에서 1개 이상 겹쳤습니다.</p>
+<div class="box scroll"><table><thead><tr><th>겹친 번호 개수</th><th class="num">회차 수</th><th>실제(파랑) · 이론(노랑)</th><th class="num">실제</th><th class="num">이론</th></tr></thead><tbody>{carry_rows}</tbody></table></div>
+<p class="small mute">연속번호나 이월수가 자주 나오는 것은 수학적으로 원래 그런 비율이기 때문이며, 특정 패턴을 고른다고 다음 회차 당첨 확률이 달라지지는 않습니다.</p>""",
+    "로또 연속번호 · 이월수 통계",
+)
+
 page(
     "stats/index.html",
     f"로또 통계 모음 (1회~{N}회) | 럭키볼",
-    "로또 6/45 역대 당첨번호로 만든 통계: 많이 나온 번호 순위, 홀짝 비율, 번호대별 출현, 합계 분포, 역대 1등 당첨금 순위.",
-    "<p>1회부터 최신 회차까지 실제 당첨 기록으로 만든 통계입니다. 매주 토요일 추첨 뒤 자동으로 갱신됩니다.</p><div class='cards'>"
+    "로또 6/45 역대 당첨번호로 만든 통계 6종: 많이 나온 번호 순위, 홀짝 비율, 번호대별 출현, 합계 분포, 역대 1등 당첨금 순위, 연속번호·이월수 통계.",
+    "<p>1회부터 최신 회차까지 실제 당첨 기록으로 만든 통계 6종입니다. 매주 토요일 추첨 뒤 자동으로 갱신됩니다.</p><div class='cards'>"
     + "".join(f"<a href='{s}.html'><b>{esc(nm)}</b><span>{esc(ds)}</span></a>" for s, nm, ds in STATS)
     + "</div>",
     h1="로또 통계 모음",
@@ -451,6 +492,7 @@ page(
 )
 
 # ---------- 로또 명당(1등 배출 판매점) ----------
+SG_COUNT = 0
 if SHOP:
     from urllib.parse import quote
     FROM = min(n for n, _, _ in SH["wins"])
@@ -495,6 +537,7 @@ if SHOP:
                 by_sg.setdefault(s["sg"], []).append(s)
         sg_list[sd] = sorted(by_sg.items(), key=lambda kv: -sum(len(s["wins"]) for s in kv[1]))
         for sg, shops in by_sg.items():
+            SG_COUNT += 1
             short = sg[:-1] if len(sg) > 2 else sg
             tot = sum(len(s["wins"]) for s in shops)
             top = shops[0]
@@ -543,15 +586,19 @@ for name, title, desc in [
     ("privacy", "개인정보처리방침 | 럭키볼", "럭키볼의 개인정보처리방침: 수집 정보, Google 애널리틱스와 애드센스 쿠키, 맞춤 광고 거부 방법."),
     ("contact", "문의 | 럭키볼", "럭키볼 문의: 오류 제보와 기능 제안을 받는 이메일 주소."),
 ]:
-    page(f"{name}.html", title, desc, open(os.path.join(SRC, f"{name}.body")).read(), prio="0.3")
+    page(f"{name}.html", title, desc, open(os.path.join(SRC, f"{name}.body"), encoding="utf-8").read(), prio="0.3")
 
 # ---------- 첫 페이지 ----------
 enc = "".join(A[x] for d in D for x in d["w"] + [d["b"]])
 prize = [[d["n"], d["r"][0][0], d["r"][0][1]] for d in D[-20:]]
-open(os.path.join(SRC, "enc.txt"), "w").write(enc)
-open(os.path.join(SRC, "prize.json"), "w").write(json.dumps(prize, separators=(",", ":")))
-tpl = open(os.path.join(SRC, "template.html")).read()
-open(os.path.join(ROOT, "index.html"), "w").write(tpl.replace("__ENC__", enc).replace("__PRIZE__", json.dumps(prize, separators=(",", ":"))))
+open(os.path.join(SRC, "enc.txt"), "w", encoding="utf-8").write(enc)
+open(os.path.join(SRC, "prize.json"), "w", encoding="utf-8").write(json.dumps(prize, separators=(",", ":")))
+tpl = open(os.path.join(SRC, "template.html"), encoding="utf-8").read()
+open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
+    tpl.replace("__ENC__", enc)
+    .replace("__PRIZE__", json.dumps(prize, separators=(",", ":")))
+    .replace("__SG_COUNT__", str(SG_COUNT))
+)
 urls.insert(0, (SITE + "/", "1.0"))
 
 # ---------- 사이트맵 ----------
@@ -559,5 +606,5 @@ today = dt.date.today().isoformat()
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 sm += [f"<url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>" for u, p in urls]
 sm.append("</urlset>")
-open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
+open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
 print(f"페이지 {len(urls)}개 생성 (최신 {N}회)")

@@ -8,48 +8,59 @@
 <meta name="claude:search" content="재미로 로또 6/45 번호를 무작위로 뽑고, 1회부터 최신 회차까지의 역대 당첨번호 통계를 보는 한국어 웹페이지. 번호 생성기, 토요일 추첨 카운트다운, 번호별 출현 빈도 차트, 내 번호 과거 성적 확인, 회차 조회가 있다. 빨간 띠와 컬러 로또 공으로 꾸민 모바일 친화 디자인.">
 <meta name="description" content="로또 6/45 번호를 재미로 무작위 추첨하고, 1회부터 최신 회차까지 역대 당첨번호 통계(번호별 출현 횟수, 홀짝, 합계)를 무료로 확인하세요.">
 <link rel="canonical" href="https://luckyball645.com/">
+<meta property="og:title" content="럭키볼 로또 번호 뽑기">
+<meta property="og:description" content="로또 6/45 번호를 재미로 무작위 추첨하고, 1회부터 최신 회차까지 역대 당첨번호 통계와 전국 로또 명당을 무료로 확인하세요.">
+<meta property="og:url" content="https://luckyball645.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="럭키볼">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f4f1ec,#141210);--panel:light-dark(#ffffff,#1f1c19);--ink:light-dark(#16130f,#f3efe8);--mute:light-dark(#625b52,#b2a99d);
---red:#d8232a;--redk:light-dark(#b81c22,#ff5a5f);--line:light-dark(#e3ddd4,#36312b);--chip:light-dark(#f1ece4,#2a2622);--dark:#1a1613}
+--bg:light-dark(#f6f5f2,#101218);--panel:light-dark(#ffffff,#181c26);--ink:light-dark(#141824,#f3f5fa);--mute:light-dark(#5c6375,#9fa8bd);
+--red:#d8232a;--redk:light-dark(#b81c22,#ff6b70);--line:light-dark(#e4e2dc,#2a3040);--chip:light-dark(#f1efe9,#232838);--dark:#0d1122;
+--top:#111b48;--mid:#162463;--bot:#0b1230;--gold:#ffd23f;--sh:light-dark(0 2px 10px rgba(17,27,72,.06),0 2px 12px rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
-h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(32px,4.5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.12;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.8vw,38px)}h3{font-size:21px}
 p{margin:.4em 0}
 a{color:inherit}
 button,input,select{font:inherit;font-size:16px}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700;transition:transform .12s ease,filter .15s ease,background .15s ease}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
 .scroll{overflow-x:auto}
 /* top */
-header{background:var(--top,#d8232a);color:var(--hink,#fff)}
-.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
-.brand{font-family:"Black Han Sans",sans-serif;font-size:26px;display:flex;align-items:center;gap:10px}
-.brand i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fbc400 19%);display:inline-block}
-.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.nav nav a{text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px}
-.nav nav a:hover{background:rgba(255,255,255,.16)}
-.hero{background:var(--red);color:#fff;padding-top:8px}
-.hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05}
-.hero .sub{opacity:.92;font-size:17px;margin:10px 0 22px}
+header{position:sticky;top:0;z-index:40;background:rgba(15,23,60,.92);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:13px}
+.brand{font-family:"Black Han Sans",sans-serif;font-size:26px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fbc400 20%,#e09b00 100%);display:inline-block;box-shadow:0 0 14px rgba(255,210,63,.55)}
+.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav nav a{text-decoration:none;font-weight:700;font-size:14.5px;padding:7px 13px;border-radius:999px;color:rgba(255,255,255,.88);transition:background .15s,color .15s}
+.nav nav a:hover{background:rgba(255,255,255,.15);color:#fff}
+.theme-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:700}
+.theme-btn:hover{background:rgba(255,255,255,.18)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:50%;background:var(--c);display:inline-block;box-shadow:inset 0 -1px 2px rgba(0,0,0,.22)}
+.hero{color:#fff;padding-top:12px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.06}
+.hero .sub{opacity:.9;font-size:16.5px;margin:10px 0 22px}
 .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:stretch}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);color:var(--ink);border-radius:20px;padding:clamp(16px,2.4vw,26px);box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.card{background:var(--panel);color:var(--ink);border-radius:20px;padding:clamp(18px,2.4vw,26px);box-shadow:var(--sh);border:1px solid var(--line)}
 /* machine */
 .games{display:grid;gap:10px;margin:14px 0}
 .game{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--chip);flex-wrap:wrap}
 .game b{width:22px;font-family:"Black Han Sans",sans-serif;color:var(--mute);font-weight:400}
 .balls{display:flex;gap:8px;flex-wrap:wrap}
 .ball{--c:#fbc400;width:var(--s,44px);height:var(--s,44px);border-radius:50%;display:inline-grid;place-items:center;font-weight:900;color:#fff;font-size:calc(var(--s,44px)*.4);
-background:radial-gradient(circle at 27% 20%,rgba(255,255,255,.8) 0 6%,transparent 7%),radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 75%,#000));
-text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.15);flex:none}
+background:radial-gradient(circle at 27% 20%,rgba(255,255,255,.78) 0 6%,transparent 7%),radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--c) 80%,#fff),var(--c) 62%,color-mix(in srgb,var(--c) 82%,#000));
+text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.35);box-shadow:inset 0 -3px 6px rgba(0,0,0,.2),0 3px 6px rgba(0,0,0,.15);flex:none}
 .ball.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{transform:scale(.2) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.ball.pop{animation:none}}
@@ -147,20 +158,30 @@ footer p{margin:.3em 0}
 .flat{box-shadow:none;border:1px solid var(--line)}
 .bigline{font-size:18px;color:#fff;margin:0}.bigline .big{display:block;margin-bottom:6px}
 
-.hero{color:var(--hink,#fff);background:linear-gradient(var(--top,#d8232a) 0%,var(--mid,#a8121a) 50%,var(--bot,#6e0a10) 100%);padding-bottom:clamp(36px,5vw,64px)}
-.stage{position:relative;display:grid;justify-items:center;margin:8px 0 18px}
-.machine{position:relative;width:min(82vw,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.08),rgba(0,0,0,.25));box-shadow:0 0 0 10px rgba(255,255,255,.08),0 0 80px rgba(255,200,80,.25),inset 0 -20px 40px rgba(0,0,0,.35)}
+.hero{color:#fff;background:radial-gradient(ellipse 80% 55% at 50% 24%,rgba(86,125,255,.28),transparent 70%),linear-gradient(180deg,var(--top) 0%,var(--mid) 52%,var(--bot) 100%);padding-bottom:clamp(40px,5.5vw,68px)}
+.stage{position:relative;display:grid;justify-items:center;margin:10px 0 20px}
+.machine{position:relative;width:min(82vw,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.14),rgba(0,0,0,.28));box-shadow:0 0 0 10px rgba(255,255,255,.07),0 0 90px rgba(255,210,63,.26),inset 0 -20px 44px rgba(0,0,0,.4)}
 .machine canvas{width:100%;height:100%;display:block}
-.chute{position:absolute;left:50%;bottom:-26px;width:46px;height:30px;transform:translateX(-50%);background:linear-gradient(#d9d2c6,#9d958a);border-radius:0 0 12px 12px;box-shadow:inset 0 4px 6px rgba(0,0,0,.3)}
-.tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px;padding:14px 18px;border-radius:999px;background:rgba(0,0,0,.28);box-shadow:inset 0 3px 10px rgba(0,0,0,.4);min-height:76px;align-items:center}
+.chute{position:absolute;left:50%;bottom:-26px;width:46px;height:30px;transform:translateX(-50%);background:linear-gradient(#e5dfd4,#9c9488);border-radius:0 0 12px 12px;box-shadow:inset 0 4px 6px rgba(0,0,0,.3)}
+.tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px;padding:14px 20px;border-radius:999px;background:rgba(8,12,32,.48);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);box-shadow:inset 0 3px 12px rgba(0,0,0,.4);min-height:76px;align-items:center}
 .tray .ball{--s:clamp(38px,9vw,50px)}
-.slot{width:clamp(38px,9vw,50px);height:clamp(38px,9vw,50px);border-radius:50%;border:2px dashed rgba(255,255,255,.35)}
-.gobig{background:#ffd23f!important;color:#3a0a0d!important;box-shadow:0 6px 0 #c79a00,0 12px 30px rgba(0,0,0,.3);transition:transform .08s}
-.gobig:active{transform:translateY(4px);box-shadow:0 2px 0 #c79a00}
+.slot{width:clamp(38px,9vw,50px);height:clamp(38px,9vw,50px);border-radius:50%;border:2px dashed rgba(255,255,255,.32)}
+.gobig{background:linear-gradient(180deg,#ffe066 0%,#ffd23f 100%)!important;color:#2c1204!important;box-shadow:0 6px 0 #c79600,0 14px 32px rgba(0,0,0,.35);transition:transform .08s,filter .15s}
+.gobig:hover{filter:brightness(1.05)}
+.gobig:active{transform:translateY(4px);box-shadow:0 2px 0 #c79600}
 .gobig:disabled{opacity:.7;cursor:wait}
-.lite{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.lite{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.16);color:#fff!important}
+.lite:hover{background:rgba(255,255,255,.22)!important}
 .lightmsg{color:#ffe08a;text-align:center}
-.card.list{margin-top:6px}
+.card.list{margin-top:8px;box-shadow:0 14px 36px rgba(0,0,0,.28)}
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.hub{grid-template-columns:minmax(0,1fr)}}
+.hub a{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;text-decoration:none;box-shadow:var(--sh);transition:transform .16s,border-color .16s,box-shadow .16s}
+.hub a:hover{transform:translateY(-2px);border-color:var(--mid);box-shadow:0 12px 28px rgba(17,27,72,.12)}
+.hub a em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mid);background:var(--chip);align-self:flex-start;padding:3px 10px;border-radius:999px}
+.hub a b{font-size:19px;letter-spacing:-.02em}
+.hub a span{font-size:14px;color:var(--mute)}
+.hub a i{font-style:normal;margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700;color:var(--redk)}
 .three3{grid-template-columns:repeat(3,minmax(0,1fr));width:min(1040px,92vw);margin-left:50%;transform:translateX(-50%)}
 @media(max-width:760px){.three3{grid-template-columns:minmax(0,1fr)}}
 .badge{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--mute);white-space:nowrap}
@@ -185,14 +206,13 @@ footer p{margin:.3em 0}
 .hero h1{font-size:clamp(30px,6vw,60px);word-break:keep-all;text-shadow:0 4px 20px rgba(0,0,0,.25)}
 @media(max-width:600px){.tk{padding-block:8px;gap:6px}.tk .tiny{display:none}.tk .ball{--s:26px;font-size:11px}.tk .lab{font-size:12px}.tk #cd strong{font-size:22px}.nav nav a{padding:6px 8px;font-size:15px}.nav{gap:8px}.brand{font-size:22px}}
 .nbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}.nb{display:grid;justify-items:center;gap:6px}.nb small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}@media(max-width:480px){.nb .ball{--s:38px}}
-:root{--top:#22306e;--mid:#161f4d;--bot:#0a0f2a}
 </style>
 </head>
 <body>
 <header>
  <div class="band wrap nav" style="padding-block:14px">
-  <div class="brand"><i></i>럭키볼</div>
-  <nav aria-label="바로가기"><a href="#mybox">내 번호함</a><a href="stats/">통계</a><a href="draw/">회차별 당첨번호</a><a href="store/">로또 명당</a></nav>
+  <a class="brand" href="./"><i></i>럭키볼</a>
+  <nav aria-label="바로가기"><a href="#mybox">내 번호함</a><a href="stats/">통계</a><a href="draw/">회차별 당첨번호</a><a href="store/">로또 명당</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></nav>
  </div>
 </header>
 <div class="ticker">
@@ -203,7 +223,7 @@ footer p{margin:.3em 0}
 </div>
 
 <section class="hero band" id="pick">
- <div class="deco" aria-hidden="true"><span class="ball" style="--c:#f2b600;--s:96px;left:4%;top:8%;opacity:0.55">7</span><span class="ball" style="--c:#3fa9dd;--s:64px;left:14%;top:46%;opacity:0.4">19</span><span class="ball" style="--c:#ec5454;--s:120px;left:86%;top:6%;opacity:0.5">27</span><span class="ball" style="--c:#8f8f8f;--s:70px;left:92%;top:48%;opacity:0.35">33</span><span class="ball" style="--c:#8fbf2a;--s:84px;left:6%;top:78%;opacity:0.45">41</span><span class="ball" style="--c:#3fa9dd;--s:56px;left:80%;top:82%;opacity:0.4">12</span><span class="ball" style="--c:#f2b600;--s:48px;left:24%;top:16%;opacity:0.35">3</span><span class="ball" style="--c:#8f8f8f;--s:52px;left:72%;top:26%;opacity:0.3">38</span></div>
+ <div class="deco" aria-hidden="true"><span class="ball" style="--c:#fbc400;--s:96px;left:4%;top:8%;opacity:0.55">7</span><span class="ball" style="--c:#69c8f2;--s:64px;left:14%;top:46%;opacity:0.4">19</span><span class="ball" style="--c:#ff7272;--s:120px;left:86%;top:6%;opacity:0.5">27</span><span class="ball" style="--c:#aaaaaa;--s:70px;left:92%;top:48%;opacity:0.35">33</span><span class="ball" style="--c:#b0d840;--s:84px;left:6%;top:78%;opacity:0.45">41</span><span class="ball" style="--c:#69c8f2;--s:56px;left:80%;top:82%;opacity:0.4">12</span><span class="ball" style="--c:#fbc400;--s:48px;left:24%;top:16%;opacity:0.35">3</span><span class="ball" style="--c:#aaaaaa;--s:52px;left:72%;top:26%;opacity:0.3">38</span></div>
  <div class="solo">
   <h1>오늘은 어떤 공이 나올까?</h1>
   <p class="sub">추첨기를 돌려 로또 번호를 뽑아 보세요. 재미로만 즐겨 주세요.</p>
@@ -235,6 +255,16 @@ footer p{margin:.3em 0}
  </div>
 </section>
 
+<section class="band" style="padding-block:clamp(22px,3vw,34px)">
+ <div class="wrap">
+  <div class="hub">
+   <a href="draw/"><em>1회 ~ 최신 회차</em><b>회차별 당첨번호 · 당첨금</b><span>등수별 당첨자 수와 1등 배출 판매점까지 한 번에</span><i>회차 보러 가기 →</i></a>
+   <a href="stats/"><em>역대 전체 데이터</em><b>로또 통계 모음 6종</b><span>최다 출현 번호, 홀짝·연속번호, 구간·합계 분포, 1등 당첨금 순위</span><i>통계 보러 가기 →</i></a>
+   <a href="store/"><em>전국 17개 시·도 · 223개 시·군·구</em><b>전국 로또 명당 순위</b><span>시·도 및 시·군·구별 1등 배출 판매점과 자동·수동 기록</span><i>우리 동네 명당 →</i></a>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="mybox" style="background:var(--panel)">
  <div class="wrap">
   <h2>내 번호함</h2>
@@ -260,12 +290,19 @@ footer p{margin:.3em 0}
    <div class="freq" id="freq"></div>
    <div class="axis" id="axis"></div>
    <div class="freqm" id="freqm"></div>
+   <div class="legend" aria-label="번호대별 공 색상 안내">
+    <span><i style="--c:#fbc400"></i>1~10번</span>
+    <span><i style="--c:#69c8f2"></i>11~20번</span>
+    <span><i style="--c:#ff7272"></i>21~30번</span>
+    <span><i style="--c:#aaaaaa"></i>31~40번</span>
+    <span><i style="--c:#b0d840"></i>41~45번</span>
+   </div>
   </div>
   <div class="two">
    <div class="card flat"><h3>많이 나온 번호</h3><div class="nbs" id="hot"></div></div>
    <div class="card flat"><h3>적게 나온 번호</h3><div class="nbs" id="cold"></div></div>
   </div>
-  <p class="note" style="margin-top:14px">과거에 많이 나온 번호가 다음에 더 잘 나오지는 않아요. 통계는 재미로만 봐 주세요. <a href="stats/">통계 더 보기</a> · <a href="stats/most-drawn.html">많이 나온 번호 순위</a> · <a href="stats/first-prize.html">역대 1등 당첨금</a></p>
+  <p class="note" style="margin-top:14px">과거에 많이 나온 번호가 다음에 더 잘 나오지는 않아요. 통계는 재미로만 봐 주세요. <a href="stats/">통계 더 보기</a> · <a href="stats/most-drawn.html">많이 나온 번호 순위</a> · <a href="stats/consecutive.html">연속번호·이월수</a> · <a href="stats/first-prize.html">역대 1등 당첨금</a></p>
  </div>
 </section>
 
@@ -274,7 +311,7 @@ footer p{margin:.3em 0}
   <h2>내 번호, 과거엔 몇 등?</h2>
   <p class="cap">번호 6개를 넣으면 1회부터 모든 회차에 대입해 봐요.</p>
   <div class="row" id="mine" style="margin:14px 0"></div>
-  <div class="row"><button class="go" id="run" style="flex:0 1 auto">확인하기</button><button class="ghost" id="fill">뽑은 번호 넣기</button></div>
+  <div class="row"><button class="go" id="run" style="flex:0 1 auto">확인하기</button><button class="ghost" id="fill">뽑은 번호 넣기</button><button class="ghost" id="clr">초기화</button></div>
   <div class="msg" id="cMsg" role="status"></div>
   <div class="res" id="res"></div>
   <p class="note" id="resN" style="margin-top:10px"></p>
@@ -320,7 +357,13 @@ const kstDate=t=>{const d=new Date(t+9*36e5);return d.getUTCFullYear()+'.'+Strin
 const LAST=D[D.length-1];
 const WON=new Set(D.map(d=>d.w.join(',')));
 const $=id=>document.getElementById(id);
-const col=n=>n<=10?'#f2b600':n<=20?'#3fa9dd':n<=30?'#ec5454':n<=40?'#8f8f8f':'#8fbf2a';
+// 동행복권 로또 6/45 공식 공 색상 (1~10 노랑, 11~20 파랑, 21~30 빨강, 31~40 회색, 41~45 초록)
+const col=n=>n<=10?'#fbc400':n<=20?'#69c8f2':n<=30?'#ff7272':n<=40?'#aaaaaa':'#b0d840';
+// 라이트/다크 테마 전환
+{const root=document.documentElement,tb=$('themeBtn');
+ const apply=t=>{if(t)root.dataset.theme=t;else delete root.dataset.theme;const dk=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(tb)tb.textContent=dk?'☀ 라이트':'☾ 다크'};
+ try{apply(localStorage.getItem('lb-theme'))}catch(e){apply(null)}
+ if(tb)tb.addEventListener('click',()=>{const dk=root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);const nx=dk?'light':'dark';try{localStorage.setItem('lb-theme',nx)}catch(e){}apply(nx)})}
 const ball=(n,s,pop,i,hit)=>`<span class="ball${pop?' pop':''}${hit?' hit':''}" style="--c:${col(n)};${s?'--s:'+s+'px;':''}${pop?'animation-delay:'+i*70+'ms':''}">${n}</span>`;
 const fmt=x=>x.toLocaleString('ko-KR');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -362,7 +405,8 @@ const paint=()=>{const c=W/2,r=br();cx.clearRect(0,0,W,W);
  for(const b of B){if(!inDrum.has(b.n))continue;
   const bg=cx.createRadialGradient(b.x-r*.35,b.y-r*.4,r*.1,b.x,b.y,r);bg.addColorStop(0,'#fff');bg.addColorStop(.25,col(b.n));bg.addColorStop(1,col(b.n));
   cx.fillStyle=bg;cx.beginPath();cx.arc(b.x,b.y,r,0,6.283);cx.fill();
-  cx.fillStyle='#fff';cx.font=`900 ${r*.95}px "Noto Sans KR",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(b.n,b.x,b.y+1)}
+  cx.save();cx.shadowColor='rgba(0,0,0,.45)';cx.shadowBlur=2;cx.shadowOffsetY=1;
+  cx.fillStyle='#fff';cx.font=`900 ${r*.95}px "Noto Sans KR",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(b.n,b.x,b.y+1);cx.restore()}
  cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=3;cx.beginPath();cx.arc(c,c,DR,0,6.283);cx.stroke();
  cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=2;cx.beginPath();cx.arc(c,c,DR*.86,3.6,4.6);cx.stroke();
 };
@@ -443,7 +487,14 @@ stats();
 
 /* checker */
 $('mine').innerHTML=[...Array(6)].map((_,i)=>`<input type="text" inputmode="numeric" maxlength="2" id="m${i}" aria-label="${i+1}번째 번호" style="border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;min-height:48px;width:3.6em;text-align:center;font-weight:700">`).join('');
-$('fill').addEventListener('click',()=>{if(!cur[0])return;cur[0].forEach((n,i)=>$('m'+i).value=n)});
+// 2자리 입력 시 다음 칸 자동 이동 및 Enter 조회 지원
+[...Array(6)].forEach((_,i)=>{
+ const el=$('m'+i);
+ el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'');if(el.value.length===2&&i<5)$('m'+(i+1)).focus()});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter')$('run').click();if(e.key==='Backspace'&&!el.value&&i>0)$('m'+(i-1)).focus()});
+});
+$('fill').addEventListener('click',()=>{if(!cur[0]){$('cMsg').textContent='먼저 위에서 추첨기를 돌려 번호를 뽑아 주세요.';return}$('cMsg').textContent='';cur[0].forEach((n,i)=>$('m'+i).value=n)});
+$('clr').addEventListener('click',()=>{[...Array(6)].forEach((_,i)=>$('m'+i).value='');$('cMsg').textContent='';$('res').innerHTML='';$('resN').textContent='';$('m0').focus()});
 $('run').addEventListener('click',()=>{
  const w=[...Array(6)].map((_,i)=>+$('m'+i).value).filter(n=>n>=1&&n<=45);
  if(new Set(w).size!==6){$('cMsg').textContent='1~45 사이의 서로 다른 번호 6개를 넣어 주세요.';return}
