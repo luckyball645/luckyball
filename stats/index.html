@@ -54,17 +54,28 @@ th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:rig
 .faq-item summary::after{content:"+";font-size:18px;font-weight:700;color:var(--mute);flex:none}
 .faq-item[open] summary::after{content:"−";color:var(--acc)}
 .faq-item p{margin:10px 0 0;font-size:14.5px;color:var(--mute);line-height:1.65}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.sp-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.sp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sp-badge{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--mute)}
+.sp-badge.live{background:#e6f6f4;color:#0f766e}
+:root[data-theme=dark] .sp-badge.live{background:#132c29;color:#2dd4bf}
+.sp-card h3{margin:2px 0 0;font-size:21px;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+.sp-meter{display:flex;align-items:center;gap:10px;font-size:14px}
+.sp-meter .bar{flex:1;height:10px}
+.sp-kv{display:flex;justify-content:space-between;font-size:14.5px;border-top:1px solid var(--line);padding-top:7px}
+.sp-kv span{color:var(--mute)}.sp-kv b{font-variant-numeric:tabular-nums}
 .warn{background:#1a1613;color:#e9e2d7;border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
 @media(max-width:600px){.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
 </style></head><body>
-<header><div class="in nav"><a class="brand" href="../"><i></i>럭키볼</a><a href="../">번호 뽑기</a><a href="../draw/">회차별 당첨번호</a><a href="../stats/">통계</a><a href="../store/">로또 명당</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
+<header><div class="in nav"><a class="brand" href="../"><i></i>럭키볼</a><a href="../">번호 뽑기</a><a href="../draw/">회차별 당첨번호</a><a href="../stats/">통계</a><a href="../store/">로또 명당</a><a href="../speetto/">스피또 현황</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
 <main class="in">
 <h1>로또 통계 모음</h1>
 <p>1회부터 최신 회차까지 실제 당첨 기록으로 만든 통계 6종입니다. 매주 토요일 추첨 뒤 자동으로 갱신됩니다.</p><div class='cards'><a href='most-drawn.html'><b>많이 나온 번호 순위</b><span>로또 6/45 1회부터 1254회까지 번호별 출현 횟수 순위. 가장 많이 나온 번호는 34번(188회), 가장 적게 나온 번호는 9번(138회)입니다.</span></a><a href='odd-even.html'><b>홀짝 비율</b><span>로또 당첨번호 6개 중 홀수와 짝수가 몇 개씩 나왔는지 1회부터 1254회까지 집계하고, 수학적으로 기대되는 비율과 비교했습니다.</span></a><a href='number-range.html'><b>번호대(구간)별 출현</b><span>로또 1회부터 1254회까지 당첨번호가 번호대(구간)별로 얼마나 나왔는지, 한 번호대에 몇 개씩 몰렸는지 정리했습니다.</span></a><a href='sum.html'><b>번호 합계 분포</b><span>로또 당첨번호 6개를 더한 값의 분포. 1회부터 1254회까지 평균 합계는 138.4이며, 수학적 기대값 138과 비교했습니다.</span></a><a href='first-prize.html'><b>역대 1등 당첨금 순위</b><span>로또 1회부터 1254회까지 1인당 1등 당첨금이 가장 많았던 회차와 가장 적었던 회차, 1등이 가장 많이 나온 회차, 1등 없이 이월된 회차를 정리했습니다.</span></a><a href='consecutive.html'><b>연속번호 · 이월수 통계</b><span>로또 1회부터 1254회까지 연속번호(예: 12-13)가 나온 비율과 지난 회차 번호가 그대로 다시 나온 이월수 통계를 수학적 이론값과 비교했습니다.</span></a></div>
 <h2>자주 묻는 질문</h2><div class='faq-list'><details class='faq-item' open><summary>과거에 많이 나온 번호가 다음 회차에도 더 잘 나오나요?</summary><p>아니요. 매주 추첨은 이전 회차와 무관한 독립 시행이므로 모든 번호와 조합의 당첨 확률은 항상 동일합니다. 과거 통계는 재미와 참고용으로만 봐 주세요.</p></details><details class='faq-item'><summary>연속번호나 직전 회차 번호(이월수)가 나오는 건 드문 일인가요?</summary><p>생각보다 매우 흔합니다. 수학적으로 1~45 중 6개를 무작위로 뽑을 때 연속번호가 1쌍 이상 나올 확률은 약 50.5%이고, 직전 회차 번호와 1개 이상 겹칠 확률도 약 60%에 가깝습니다.</p></details><details class='faq-item'><summary>통계 자료는 언제 갱신되나요?</summary><p>매주 토요일 추첨이 끝난 뒤 동행복권 공식 추첨 결과를 반영해 자동으로 갱신됩니다.</p></details></div>
 <div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
-<footer><div class="in"><p><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a> · <a href="../draw/">회차별 당첨번호</a> · <a href="../stats/">통계</a> · <a href="../store/">로또 명당</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~1254회, 2026.12.12 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
+<footer><div class="in"><p><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a> · <a href="../draw/">회차별 당첨번호</a> · <a href="../stats/">통계</a> · <a href="../store/">로또 명당</a> · <a href="../speetto/">스피또 현황</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~1254회, 2026.12.12 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
 <script>{const r=document.documentElement,b=document.getElementById('themeBtn'),a=t=>{if(t)r.dataset.theme=t;else delete r.dataset.theme;const d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(b)b.textContent=d?'☀ 라이트':'☾ 다크'};try{a(localStorage.getItem('lb-theme'))}catch(e){a(null)}if(b)b.onclick=()=>{const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),n=d?'light':'dark';try{localStorage.setItem('lb-theme',n)}catch(e){}a(n)}}</script>
 </body></html>

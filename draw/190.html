@@ -53,11 +53,22 @@ th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:rig
 .faq-item summary::after{content:"+";font-size:18px;font-weight:700;color:var(--mute);flex:none}
 .faq-item[open] summary::after{content:"−";color:var(--acc)}
 .faq-item p{margin:10px 0 0;font-size:14.5px;color:var(--mute);line-height:1.65}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.sp-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.sp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sp-badge{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--mute)}
+.sp-badge.live{background:#e6f6f4;color:#0f766e}
+:root[data-theme=dark] .sp-badge.live{background:#132c29;color:#2dd4bf}
+.sp-card h3{margin:2px 0 0;font-size:21px;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+.sp-meter{display:flex;align-items:center;gap:10px;font-size:14px}
+.sp-meter .bar{flex:1;height:10px}
+.sp-kv{display:flex;justify-content:space-between;font-size:14.5px;border-top:1px solid var(--line);padding-top:7px}
+.sp-kv span{color:var(--mute)}.sp-kv b{font-variant-numeric:tabular-nums}
 .warn{background:#1a1613;color:#e9e2d7;border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
 @media(max-width:600px){.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
 </style></head><body>
-<header><div class="in nav"><a class="brand" href="../"><i></i>럭키볼</a><a href="../">번호 뽑기</a><a href="../draw/">회차별 당첨번호</a><a href="../stats/">통계</a><a href="../store/">로또 명당</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
+<header><div class="in nav"><a class="brand" href="../"><i></i>럭키볼</a><a href="../">번호 뽑기</a><a href="../draw/">회차별 당첨번호</a><a href="../stats/">통계</a><a href="../store/">로또 명당</a><a href="../speetto/">스피또 현황</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
 <main class="in">
 <h1>로또 제190회 당첨번호</h1>
 <p class="mute">2006년 7월 22일 (토) 추첨</p>
@@ -82,6 +93,6 @@ footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{c
 
 <div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
-<footer><div class="in"><p><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a> · <a href="../draw/">회차별 당첨번호</a> · <a href="../stats/">통계</a> · <a href="../store/">로또 명당</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~1254회, 2026.12.12 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
+<footer><div class="in"><p><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a> · <a href="../draw/">회차별 당첨번호</a> · <a href="../stats/">통계</a> · <a href="../store/">로또 명당</a> · <a href="../speetto/">스피또 현황</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~1254회, 2026.12.12 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
 <script>{const r=document.documentElement,b=document.getElementById('themeBtn'),a=t=>{if(t)r.dataset.theme=t;else delete r.dataset.theme;const d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(b)b.textContent=d?'☀ 라이트':'☾ 다크'};try{a(localStorage.getItem('lb-theme'))}catch(e){a(null)}if(b)b.onclick=()=>{const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),n=d?'light':'dark';try{localStorage.setItem('lb-theme',n)}catch(e){}a(n)}}</script>
 </body></html>

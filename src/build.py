@@ -19,6 +19,8 @@ NAVER = '<meta name="naver-site-verification" content="0d904a69c90e1ae6cebe5a464
 D = json.load(open(os.path.join(SRC, "draws.json"), encoding="utf-8"))
 SHP = os.path.join(SRC, "shops.json")
 SH = json.load(open(SHP, encoding="utf-8")) if os.path.exists(SHP) else {"done": 0, "shops": {}, "wins": []}
+SPP = os.path.join(SRC, "speetto.json")
+SP = json.load(open(SPP, encoding="utf-8")) if os.path.exists(SPP) else {"updated": "", "items": {}, "rnkDates": []}
 if len(SH["wins"]) < 100:  # 자료가 아직 없으면 명당 페이지는 만들지 않는다
     SH = {"done": 0, "shops": {}, "wins": []}
 WINS_BY_DRAW = {}
@@ -107,6 +109,17 @@ th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:rig
 .faq-item summary::after{content:"+";font-size:18px;font-weight:700;color:var(--mute);flex:none}
 .faq-item[open] summary::after{content:"−";color:var(--acc)}
 .faq-item p{margin:10px 0 0;font-size:14.5px;color:var(--mute);line-height:1.65}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.sp-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.sp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sp-badge{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--mute)}
+.sp-badge.live{background:#e6f6f4;color:#0f766e}
+:root[data-theme=dark] .sp-badge.live{background:#132c29;color:#2dd4bf}
+.sp-card h3{margin:2px 0 0;font-size:21px;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+.sp-meter{display:flex;align-items:center;gap:10px;font-size:14px}
+.sp-meter .bar{flex:1;height:10px}
+.sp-kv{display:flex;justify-content:space-between;font-size:14.5px;border-top:1px solid var(--line);padding-top:7px}
+.sp-kv span{color:var(--mute)}.sp-kv b{font-variant-numeric:tabular-nums}
 .warn{background:#1a1613;color:#e9e2d7;border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
 @media(max-width:600px){.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
@@ -142,6 +155,10 @@ def build_ld(path, url, title, h1, faq=None):
             crumbs.append({"@type": "ListItem", "position": 4, "name": leaf, "item": url})
         elif path != "store/index.html":
             crumbs.append({"@type": "ListItem", "position": 3, "name": leaf, "item": url})
+    elif path.startswith("speetto/"):
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "스피또 현황", "item": SITE + "/speetto/"})
+        if path != "speetto/index.html":
+            crumbs.append({"@type": "ListItem", "position": 3, "name": leaf, "item": url})
     else:
         crumbs.append({"@type": "ListItem", "position": 2, "name": leaf, "item": url})
     blocks = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}]
@@ -165,14 +182,14 @@ def page(path, title, desc, body, h1=None, prio="0.5", faq=None):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼">{ld}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/">회차별 당첨번호</a><a href="{up}stats/">통계</a><a href="{up}store/">로또 명당</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
+<header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/">회차별 당첨번호</a><a href="{up}stats/">통계</a><a href="{up}store/">로또 명당</a><a href="{up}speetto/">스피또 현황</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
 <main class="in">
 {f'<h1>{esc(h1)}</h1>' if h1 else ''}
 {body}
 {faq_html(faq) if faq else ''}
-<div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
+<div class="warn">{"이 페이지는 동행복권 공식 발행내역을 바탕으로 한 참고용 현황 정리이며, 복권 구매를 권유하거나 당첨을 예측하지 않습니다." if path.startswith("speetto/") else "로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다."} 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
-<footer><div class="in"><p><a href="{up}about.html">소개</a> · <a href="{up}privacy.html">개인정보처리방침</a> · <a href="{up}contact.html">문의</a> · <a href="{up}draw/">회차별 당첨번호</a> · <a href="{up}stats/">통계</a> · <a href="{up}store/">로또 명당</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~{N}회, {date(LAST['d'])} 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
+<footer><div class="in"><p><a href="{up}about.html">소개</a> · <a href="{up}privacy.html">개인정보처리방침</a> · <a href="{up}contact.html">문의</a> · <a href="{up}draw/">회차별 당첨번호</a> · <a href="{up}stats/">통계</a> · <a href="{up}store/">로또 명당</a> · <a href="{up}speetto/">스피또 현황</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~{N}회, {date(LAST['d'])} 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
 <script>{{const r=document.documentElement,b=document.getElementById('themeBtn'),a=t=>{{if(t)r.dataset.theme=t;else delete r.dataset.theme;const d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(b)b.textContent=d?'☀ 라이트':'☾ 다크'}};try{{a(localStorage.getItem('lb-theme'))}}catch(e){{a(null)}}if(b)b.onclick=()=>{{const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),n=d?'light':'dark';try{{localStorage.setItem('lb-theme',n)}}catch(e){{}}a(n)}}}}</script>
 </body></html>
 """
@@ -635,6 +652,108 @@ if SHOP:
     page("store/index.html", f"로또 명당 순위 · 전국 1등 판매점 (제{FROM}회~제{TO}회) | 럭키볼",
          f"전국 로또 1등 배출 판매점 순위와 시·도, 시·군·구별 로또 명당. 동행복권 공개 자료 제{FROM}회~제{TO}회 기준.",
          body, h1="로또 명당 · 1등 판매점 순위", prio="0.9", faq=STORE_FAQ)
+
+
+# ---------- 스피또 출고율·잔여 당첨 현황 ----------
+SP_META = [
+    ("SP2000", "2000", "스피또 2000", "1등 10억 원 (2장 세트 20억) · 1장 2,000원"),
+    ("SP1000", "1000", "스피또 1000", "1등 5억 원 · 1장 1,000원"),
+    ("SP500", "500", "스피또 500", "1등 2억 원 · 1장 500원"),
+]
+SP_FAQ = [
+    ("판매점 입고율(출고율)은 무엇을 뜻하나요?", "동행복권에서 전국 복권 판매점으로 공급(출고)된 비율입니다. 판매점에 남아 있는 재고까지 포함되므로 실제 소비자 판매 완료율과는 차이가 있을 수 있습니다."),
+    ("1등 잔여 수량은 실시간으로 줄어드나요?", "당첨자가 당첨금을 실제로 수령(지급 완료)한 뒤 집계되어 반영됩니다. 이미 팔린 복권이라도 아직 당첨금을 찾아가지 않았다면 잔여 수량에 남아 있을 수 있습니다."),
+    ("입고율과 남은 1등 매수를 보고 사면 당첨 확률이 올라가나요?", "아니요. 즉석복권은 인쇄 시 무작위로 배분되며 미수령·지역별 재고 분포를 알 수 없습니다. 이 자료는 동행복권 공식 발표 현황을 한눈에 확인하는 참고용이며 구매를 권유하지 않습니다."),
+]
+if SP.get("items"):
+    sp_updated = SP.get("updated") or ""
+
+    def sp_card(it, link_href=None):
+        st = it.get("ntslStatus", "")
+        live = st == "판매중"
+        rt = int(it.get("stSpmtRt") or 0)
+        chg = it.get("dataChgDt") or sp_updated
+        head = f"<a href='{link_href}' style='text-decoration:none'>{esc(it.get('stGmTypeNm', ''))} 제{it.get('stEpsd')}회</a>" if link_href else f"{esc(it.get('stGmTypeNm', ''))} 제{it.get('stEpsd')}회"
+        return (
+            f"<div class='sp-card'>"
+            f"<div class='sp-top'><span class='sp-badge{' live' if live else ''}'>{esc(st)}</span><span class='small mute'>기준 {esc(chg)}</span></div>"
+            f"<h3>{head}</h3>"
+            f"<div class='sp-meter'><span>입고율</span><div class='bar'><i style='width:{min(max(rt, 0), 100)}%'></i></div><b>{rt}%</b></div>"
+            f"<div class='sp-kv'><span>1등 ({esc(it.get('rnk1Atm', ''))}) 잔여</span><b>{esc(it.get('stRnk1Rt', '-'))}</b></div>"
+            f"<div class='sp-kv'><span>2등 잔여</span><b>{esc(it.get('stRnk2Rt', '-'))}</b></div>"
+            f"<div class='sp-kv'><span>3등 잔여</span><b>{esc(it.get('stRnk3Rt', '-'))}</b></div>"
+            f"<div class='sp-kv'><span>판매 / 지급 기한</span><b>{esc(it.get('stNtslEndDt', '-'))} / {esc(it.get('stGiveEndDt', '-'))}</b></div>"
+            f"</div>"
+        )
+
+    def sp_table(lst):
+        rows = ""
+        for it in lst:
+            st = it.get("ntslStatus", "")
+            live = st == "판매중"
+            rt = int(it.get("stSpmtRt") or 0)
+            rows += (
+                f"<tr><td><span class='sp-badge{' live' if live else ''}'>{esc(st)}</span></td>"
+                f"<td><b>제{it.get('stEpsd')}회</b></td>"
+                f"<td><div style='display:flex;align-items:center;gap:8px'><div class='bar' style='min-width:70px'><i style='width:{min(max(rt, 0), 100)}%'></i></div><b>{rt}%</b></div></td>"
+                f"<td class='num'><b>{esc(it.get('stRnk1Rt', '-'))}</b></td>"
+                f"<td class='num'>{esc(it.get('stRnk2Rt', '-'))}</td>"
+                f"<td class='num'>{esc(it.get('stRnk3Rt', '-'))}</td>"
+                f"<td class='small mute'>{esc(it.get('stNtslEndDt', '-'))}<br>지급 ~{esc(it.get('stGiveEndDt', '-'))}</td></tr>"
+            )
+        return (
+            "<div class='box scroll'><table><thead><tr>"
+            "<th>상태</th><th>회차</th><th>판매점 입고율</th><th class='num'>1등 잔여</th><th class='num'>2등 잔여</th><th class='num'>3등 잔여</th><th>판매·지급 기한</th>"
+            f"</tr></thead><tbody>{rows}</tbody></table></div>"
+        )
+
+    live_cards = []
+    type_cards = []
+    for code, slug, name, sub in SP_META:
+        lst = SP["items"].get(code) or []
+        if not lst:
+            continue
+        lives = [x for x in lst if x.get("ntslStatus") == "판매중"]
+        for it in lives:
+            live_cards.append(sp_card(it, f"{slug}.html"))
+        top = lives[0] if lives else lst[0]
+        type_cards.append(
+            f"<a href='{slug}.html'><b>{esc(name)} 전체 현황</b>"
+            f"<span>최근 제{top.get('stEpsd')}회 · 입고율 {top.get('stSpmtRt')}% · 1등 잔여 {esc(top.get('stRnk1Rt', '-'))}</span></a>"
+        )
+        other_links = "".join(f"<a class='btn' href='{s}.html'>{esc(nm)} 현황</a>" for c, s, nm, _ in SP_META if c != code)
+        body = (
+            f"<p class='mute'>{esc(sub)} · 동행복권 공식 발행내역 기준 ({esc(top.get('dataChgDt') or sp_updated)} 확인)</p>"
+            + (f"<h2>현재 판매 중인 {esc(name)}</h2><div class='sp-grid'>{''.join(sp_card(x) for x in lives)}</div>" if lives else "<p class='mute'>현재 판매 중인 회차 자료가 없습니다.</p>")
+            + f"<h2>{esc(name)} 회차별 출고율 · 잔여 수량 표</h2>"
+            + sp_table(lst)
+            + "<p class='small mute'>출처: 동행복권 공식 즉석식 복권 발행내역. 잔여 수량은 당첨금 지급 완료 기준이며, 실제 판매점 재고·미수령 현황과 다를 수 있습니다.</p>"
+            + f"<div class='pn'><a class='btn' href='./'>← 스피또 전체 현황</a>{other_links}</div>"
+        )
+        page(
+            f"speetto/{slug}.html",
+            f"{name} 출고율 · 제{top.get('stEpsd')}회 1등 잔여수량 현황 | 럭키볼",
+            f"{name} 판매점 입고율(출고율)과 1등·2등·3등 잔여수량, 판매·지급 기한을 동행복권 공식 발행내역 기준으로 정리했습니다.",
+            body,
+            h1=f"{name} 출고율 · 당첨 현황",
+            prio="0.8",
+        )
+
+    sp_idx_body = (
+        f"<p>동행복권이 공개한 즉석식 복권 발행내역을 바탕으로 <b>스피또 2000 · 스피또 1000 · 스피또 500</b>의 판매점 입고율(출고율)과 남은 1·2·3등 당첨 매수를 정리했습니다. ({esc(sp_updated)} 확인)</p>"
+        f"<h2>현재 판매 중인 스피또 현황</h2><div class='sp-grid'>{''.join(live_cards)}</div>"
+        f"<h2>상품별 회차 전체 보기</h2><div class='cards'>{''.join(type_cards)}</div>"
+        "<p class='small mute' style='margin-top:14px'>출처: 동행복권 공식 즉석식 복권 발행내역. 입고율과 잔여 수량은 참고용 현황 정보이며 당첨 확률을 예측하거나 구매를 권유하지 않습니다.</p>"
+    )
+    page(
+        "speetto/index.html",
+        "스피또 출고율 · 2000·1000·500 1등 잔여수량 현황 | 럭키볼",
+        "스피또 2000, 스피또 1000, 스피또 500 현재 판매 중인 회차의 판매점 입고율(출고율)과 남은 1·2·3등 당첨 매수 공식 현황 정리.",
+        sp_idx_body,
+        h1="스피또 출고율 · 남은 1등 현황",
+        prio="0.9",
+        faq=SP_FAQ,
+    )
 
 
 # ---------- 소개·개인정보·문의 ----------
