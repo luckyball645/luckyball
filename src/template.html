@@ -8,6 +8,8 @@
 <meta name="claude:search" content="재미로 로또 6/45 번호를 무작위로 뽑고, 1회부터 최신 회차까지의 역대 당첨번호 통계를 보는 한국어 웹페이지. 번호 생성기, 토요일 추첨 카운트다운, 번호별 출현 빈도 차트, 내 번호 과거 성적 확인, 회차 조회가 있다. 빨간 띠와 컬러 로또 공으로 꾸민 모바일 친화 디자인.">
 <meta name="description" content="로또 6/45 번호를 재미로 무작위 추첨하고, 1회부터 최신 회차까지 역대 당첨번호 통계(번호별 출현 횟수, 홀짝, 합계)를 무료로 확인하세요.">
 <link rel="canonical" href="https://luckyball645.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"럭키볼","url":"https://luckyball645.com/","description":"로또 6/45 번호를 재미로 무작위 추첨하고, 1회부터 최신 회차까지 역대 당첨번호 통계와 전국 1등 판매점을 무료로 확인하는 정보 사이트","inLanguage":"ko"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"로또 6/45 당첨금 세금은 얼마를 떼나요?","acceptedAnswer":{"@type":"Answer","text":"소득세법에 따라 당첨금 200만 원 이하는 비과세(세금 없음)입니다. 200만 원 초과~3억 원 이하 구간은 22%(소득세 20% + 지방소득세 2%), 3억 원 초과분에는 33%(소득세 30% + 지방소득세 3%)가 원천징수됩니다."}},{"@type":"Question","name":"당첨금은 언제까지, 어디서 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"지급 개시일로부터 1년 이내에 수령해야 합니다. 1등은 NH농협은행 본점, 2·3등은 NH농협은행 각 지점, 4·5등은 일반 로또 판매점이나 농협은행에서 받을 수 있습니다."}},{"@type":"Question","name":"추첨은 매주 언제 하며, 판매 마감 시간은 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"로또 6/45 추첨은 매주 토요일 오후 8시 35분경에 진행되며, 해당 회차 판매는 토요일 오후 8시에 마감됩니다."}},{"@type":"Question","name":"럭키볼 번호 생성기나 통계를 보면 당첨 확률이 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 완전히 동일합니다. 럭키볼의 번호 뽑기와 과거 통계는 오직 재미와 참고용이며 다음 추첨 결과를 예측하지 않습니다."}}]}</script>
 <meta property="og:title" content="럭키볼 로또 번호 뽑기">
 <meta property="og:description" content="로또 6/45 번호를 재미로 무작위 추첨하고, 1회부터 최신 회차까지 역대 당첨번호 통계와 전국 로또 명당을 무료로 확인하세요.">
 <meta property="og:url" content="https://luckyball645.com/">
@@ -182,6 +184,13 @@ footer p{margin:.3em 0}
 .hub a b{font-size:19px;letter-spacing:-.02em}
 .hub a span{font-size:14px;color:var(--mute)}
 .hub a i{font-style:normal;margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700;color:var(--redk)}
+.faq-list{display:grid;gap:10px;margin-top:16px}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 18px}
+.faq-item summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:20px;font-weight:700;color:var(--mute);flex:none}
+.faq-item[open] summary::after{content:"−";color:var(--redk)}
+.faq-item p{margin:10px 0 0;font-size:14.5px;color:var(--mute);line-height:1.65}
 .three3{grid-template-columns:repeat(3,minmax(0,1fr));width:min(1040px,92vw);margin-left:50%;transform:translateX(-50%)}
 @media(max-width:760px){.three3{grid-template-columns:minmax(0,1fr)}}
 .badge{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--mute);white-space:nowrap}
@@ -326,6 +335,31 @@ footer p{margin:.3em 0}
   </div>
   <div class="card flat scroll">
    <table><thead><tr><th>회차</th><th>추첨일</th><th>당첨번호 + 보너스</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>자주 묻는 질문</h2>
+  <p class="cap">로또 6/45 세금, 수령 기한, 확률에 대해 자주 궁금해하는 내용을 정리했어요.</p>
+  <div class="faq-list">
+   <details class="faq-item" open>
+    <summary>로또 6/45 당첨금 세금은 얼마를 떼나요?</summary>
+    <p>소득세법에 따라 당첨금 <b>200만 원 이하는 비과세(세금 없음)</b>입니다. 200만 원 초과~3억 원 이하 구간은 <b>22%</b>(소득세 20% + 지방소득세 2%), 3억 원 초과분에는 <b>33%</b>(소득세 30% + 지방소득세 3%)가 원천징수됩니다.</p>
+   </details>
+   <details class="faq-item">
+    <summary>당첨금은 언제까지, 어디서 받을 수 있나요?</summary>
+    <p>지급 개시일로부터 <b>1년 이내</b>에 수령해야 하며, 기한이 지나면 복권기금으로 귀속됩니다. 1등은 NH농협은행 본점, 2·3등은 NH농협은행 각 지점, 4·5등은 일반 로또 판매점이나 농협은행에서 받을 수 있습니다.</p>
+   </details>
+   <details class="faq-item">
+    <summary>추첨은 매주 언제 하며, 판매 마감 시간은 언제인가요?</summary>
+    <p>로또 6/45 추첨은 매주 <b>토요일 오후 8시 35분경</b>에 진행되며, 해당 회차 판매는 토요일 오후 8시에 마감됩니다.</p>
+   </details>
+   <details class="faq-item">
+    <summary>럭키볼 번호 생성기나 통계를 보면 당첨 확률이 올라가나요?</summary>
+    <p>아니요. 로또 6/45의 모든 번호 조합은 1등 확률이 <b>8,145,060분의 1</b>로 완전히 동일합니다. 럭키볼의 번호 뽑기와 과거 통계는 오직 재미와 참고용이며, 다음 추첨 결과를 예측하지 않습니다.</p>
+   </details>
   </div>
  </div>
 </section>

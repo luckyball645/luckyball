@@ -5,6 +5,7 @@
 <meta name="description" content="로또 1회부터 1254회까지 당첨번호가 번호대(구간)별로 얼마나 나왔는지, 한 번호대에 몇 개씩 몰렸는지 정리했습니다.">
 <link rel="canonical" href="https://luckyball645.com/stats/number-range.html">
 <meta property="og:title" content="로또 번호대별 출현 통계 (1~10, 11~20, 21~30, 31~40, 41~45) | 럭키볼"><meta property="og:description" content="로또 1회부터 1254회까지 당첨번호가 번호대(구간)별로 얼마나 나왔는지, 한 번호대에 몇 개씩 몰렸는지 정리했습니다."><meta property="og:url" content="https://luckyball645.com/stats/number-range.html"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"럭키볼","item":"https://luckyball645.com/"},{"@type":"ListItem","position":2,"name":"로또 통계","item":"https://luckyball645.com/stats/"},{"@type":"ListItem","position":3,"name":"로또 번호대별 출현 통계","item":"https://luckyball645.com/stats/number-range.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#101218);--panel:light-dark(#fff,#181c26);--ink:light-dark(#141824,#f3f5fa);--mute:light-dark(#5c6375,#9fa8bd);--line:light-dark(#e4e2dc,#2a3040);--chip:light-dark(#f1efe9,#232838);--navy:#111b48;--acc:#d8232a}
@@ -45,6 +46,13 @@ th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:rig
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .cards a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none}
 .cards a b{display:block;font-size:18px}.cards a span{color:var(--mute);font-size:14px}
+.faq-list{display:grid;gap:10px;margin-top:12px}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.faq-item summary{font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:18px;font-weight:700;color:var(--mute);flex:none}
+.faq-item[open] summary::after{content:"−";color:var(--acc)}
+.faq-item p{margin:10px 0 0;font-size:14.5px;color:var(--mute);line-height:1.65}
 .warn{background:#1a1613;color:#e9e2d7;border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
 @media(max-width:600px){.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
@@ -57,6 +65,7 @@ footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{c
 <h2>한 번호대에 몇 개까지 몰렸을까</h2>
 <p>한 회차의 6개 번호 중 같은 번호대에 들어간 개수의 최댓값입니다.</p>
 <div class="box scroll"><table><thead><tr><th>몰림 정도</th><th class="num">회차 수</th><th class="num">비율</th></tr></thead><tbody><tr><td>한 번호대에 최대 2개</td><td class='num'>706회</td><td class='num'>56.3%</td></tr><tr><td>한 번호대에 최대 3개</td><td class='num'>475회</td><td class='num'>37.9%</td></tr><tr><td>한 번호대에 최대 4개</td><td class='num'>64회</td><td class='num'>5.1%</td></tr><tr><td>한 번호대에 최대 5개</td><td class='num'>9회</td><td class='num'>0.7%</td></tr></tbody></table></div>
+
 <div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
 <footer><div class="in"><p><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a> · <a href="../draw/">회차별 당첨번호</a> · <a href="../stats/">통계</a> · <a href="../store/">로또 명당</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~1254회, 2026.12.12 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>

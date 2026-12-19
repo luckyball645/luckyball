@@ -100,30 +100,76 @@ th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:rig
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .cards a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none}
 .cards a b{display:block;font-size:18px}.cards a span{color:var(--mute);font-size:14px}
+.faq-list{display:grid;gap:10px;margin-top:12px}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.faq-item summary{font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:18px;font-weight:700;color:var(--mute);flex:none}
+.faq-item[open] summary::after{content:"−";color:var(--acc)}
+.faq-item p{margin:10px 0 0;font-size:14.5px;color:var(--mute);line-height:1.65}
 .warn{background:#1a1613;color:#e9e2d7;border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
 @media(max-width:600px){.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
 """
 
 
-def page(path, title, desc, body, h1=None, prio="0.5"):
+def faq_html(items):
+    return (
+        "<h2>자주 묻는 질문</h2><div class='faq-list'>"
+        + "".join(f"<details class='faq-item'{' open' if i == 0 else ''}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for i, (q, a) in enumerate(items))
+        + "</div>"
+    )
+
+
+def build_ld(path, url, title, h1, faq=None):
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "럭키볼", "item": SITE + "/"}]
+    leaf = h1 or title.split(" | ")[0]
+    if path.startswith("draw/"):
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "회차별 당첨번호", "item": SITE + "/draw/"})
+        if path != "draw/index.html":
+            crumbs.append({"@type": "ListItem", "position": 3, "name": leaf, "item": url})
+    elif path.startswith("stats/"):
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "로또 통계", "item": SITE + "/stats/"})
+        if path != "stats/index.html":
+            crumbs.append({"@type": "ListItem", "position": 3, "name": leaf, "item": url})
+    elif path.startswith("store/"):
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "로또 명당", "item": SITE + "/store/"})
+        parts = path.split("/")
+        if len(parts) == 3:
+            sd_slug = parts[1]
+            sd_nm = next((a for a, b, _ in SIDO if b == sd_slug), sd_slug)
+            crumbs.append({"@type": "ListItem", "position": 3, "name": f"{sd_nm} 로또 명당", "item": f"{SITE}/store/{sd_slug}.html"})
+            crumbs.append({"@type": "ListItem", "position": 4, "name": leaf, "item": url})
+        elif path != "store/index.html":
+            crumbs.append({"@type": "ListItem", "position": 3, "name": leaf, "item": url})
+    else:
+        crumbs.append({"@type": "ListItem", "position": 2, "name": leaf, "item": url})
+    blocks = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}]
+    if faq:
+        blocks.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    return "".join(f'\n<script type="application/ld+json">{json.dumps(b, ensure_ascii=False, separators=(",", ":"))}</script>' for b in blocks)
+
+
+def page(path, title, desc, body, h1=None, prio="0.5", faq=None):
     depth = path.count("/")
     up = "../" * depth
     url = SITE + "/" + (path[:-10] if path.endswith("index.html") else path)
     urls.append((url, prio))
+    ld = build_ld(path, url, title, h1, faq)
     out = f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">{NAVER}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼">{ld}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/">회차별 당첨번호</a><a href="{up}stats/">통계</a><a href="{up}store/">로또 명당</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
 <main class="in">
 {f'<h1>{esc(h1)}</h1>' if h1 else ''}
 {body}
+{faq_html(faq) if faq else ''}
 <div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
 <footer><div class="in"><p><a href="{up}about.html">소개</a> · <a href="{up}privacy.html">개인정보처리방침</a> · <a href="{up}contact.html">문의</a> · <a href="{up}draw/">회차별 당첨번호</a> · <a href="{up}stats/">통계</a> · <a href="{up}store/">로또 명당</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~{N}회, {date(LAST['d'])} 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
@@ -480,6 +526,11 @@ stat(
     "로또 연속번호 · 이월수 통계",
 )
 
+STATS_FAQ = [
+    ("과거에 많이 나온 번호가 다음 회차에도 더 잘 나오나요?", "아니요. 매주 추첨은 이전 회차와 무관한 독립 시행이므로 모든 번호와 조합의 당첨 확률은 항상 동일합니다. 과거 통계는 재미와 참고용으로만 봐 주세요."),
+    ("연속번호나 직전 회차 번호(이월수)가 나오는 건 드문 일인가요?", "생각보다 매우 흔합니다. 수학적으로 1~45 중 6개를 무작위로 뽑을 때 연속번호가 1쌍 이상 나올 확률은 약 50.5%이고, 직전 회차 번호와 1개 이상 겹칠 확률도 약 60%에 가깝습니다."),
+    ("통계 자료는 언제 갱신되나요?", "매주 토요일 추첨이 끝난 뒤 동행복권 공식 추첨 결과를 반영해 자동으로 갱신됩니다."),
+]
 page(
     "stats/index.html",
     f"로또 통계 모음 (1회~{N}회) | 럭키볼",
@@ -489,6 +540,7 @@ page(
     + "</div>",
     h1="로또 통계 모음",
     prio="0.8",
+    faq=STATS_FAQ,
 )
 
 # ---------- 로또 명당(1등 배출 판매점) ----------
@@ -575,9 +627,14 @@ if SHOP:
             + (f"<h2>최근 제{recent_n}회 1등 판매점</h2><ul>{rec}</ul><p class='small'><a href='../draw/{recent_n}.html'>제{recent_n}회 당첨번호 보기</a></p>" if recent else "")
             + f"<h2>전국 1등 최다 배출 판매점 (상위 50)</h2>" + rank_table(offline, "../", show_area=True, limit=50, draws=False)
             + (f"<p class='small mute'>참고: 동행복권 인터넷 판매로 나온 1등은 {nett}번입니다.</p>" if nett else "") + MYTH)
+    STORE_FAQ = [
+        ("로또 명당에서 사면 당첨 확률이 더 높은가요?", "아니요. 어느 판매점에서 구매하든 로또 한 장의 1등 확률은 8,145,060분의 1로 똑같습니다. 명당에서 1등이 자주 나오는 주된 이유는 방문객과 판매량이 압도적으로 많기 때문입니다."),
+        ("1등 판매점 순위는 왜 262회부터 집계되어 있나요?", "동행복권 공식 '당첨 판매점 조회' 공개 데이터가 제262회부터 제공되기 때문입니다. 그 이전 회차는 공식 공개 자료가 없어 포함하지 않았습니다."),
+        ("명당 목록의 판매점이 현재는 없거나 주소가 다를 수 있나요?", "네. 역대 1등 배출 당시의 공개 기록을 기준으로 정리했기 때문에 현재는 이전·폐업·상호 변경이 있었을 수 있습니다."),
+    ]
     page("store/index.html", f"로또 명당 순위 · 전국 1등 판매점 (제{FROM}회~제{TO}회) | 럭키볼",
          f"전국 로또 1등 배출 판매점 순위와 시·도, 시·군·구별 로또 명당. 동행복권 공개 자료 제{FROM}회~제{TO}회 기준.",
-         body, h1="로또 명당 · 1등 판매점 순위", prio="0.9")
+         body, h1="로또 명당 · 1등 판매점 순위", prio="0.9", faq=STORE_FAQ)
 
 
 # ---------- 소개·개인정보·문의 ----------

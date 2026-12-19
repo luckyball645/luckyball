@@ -5,6 +5,7 @@
 <meta name="description" content="로또 당첨번호 6개를 더한 값의 분포. 1회부터 1254회까지 평균 합계는 138.4이며, 수학적 기대값 138과 비교했습니다.">
 <link rel="canonical" href="https://luckyball645.com/stats/sum.html">
 <meta property="og:title" content="로또 당첨번호 합계 분포 통계 (1회~1254회) | 럭키볼"><meta property="og:description" content="로또 당첨번호 6개를 더한 값의 분포. 1회부터 1254회까지 평균 합계는 138.4이며, 수학적 기대값 138과 비교했습니다."><meta property="og:url" content="https://luckyball645.com/stats/sum.html"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"럭키볼","item":"https://luckyball645.com/"},{"@type":"ListItem","position":2,"name":"로또 통계","item":"https://luckyball645.com/stats/"},{"@type":"ListItem","position":3,"name":"로또 당첨번호 합계 분포","item":"https://luckyball645.com/stats/sum.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#101218);--panel:light-dark(#fff,#181c26);--ink:light-dark(#141824,#f3f5fa);--mute:light-dark(#5c6375,#9fa8bd);--line:light-dark(#e4e2dc,#2a3040);--chip:light-dark(#f1efe9,#232838);--navy:#111b48;--acc:#d8232a}
@@ -45,6 +46,13 @@ th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:rig
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .cards a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none}
 .cards a b{display:block;font-size:18px}.cards a span{color:var(--mute);font-size:14px}
+.faq-list{display:grid;gap:10px;margin-top:12px}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.faq-item summary{font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:18px;font-weight:700;color:var(--mute);flex:none}
+.faq-item[open] summary::after{content:"−";color:var(--acc)}
+.faq-item p{margin:10px 0 0;font-size:14.5px;color:var(--mute);line-height:1.65}
 .warn{background:#1a1613;color:#e9e2d7;border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
 @media(max-width:600px){.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
@@ -55,6 +63,7 @@ footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{c
 <p>당첨번호 6개를 더하면 이론상 21(1+2+3+4+5+6)부터 255(40+41+42+43+44+45)까지 나올 수 있습니다. 1회부터 1254회까지 실제 평균은 <b>138.4</b>로, 무작위일 때의 기대값 <b>138</b>과 거의 같습니다.</p>
 <p>가운데 값(121~160)이 많이 나오는 이유는 그 합을 만드는 조합의 수가 원래 많기 때문입니다. 특정 합계의 조합을 고른다고 당첨 확률이 올라가지는 않습니다.</p>
 <div class="box scroll"><table><thead><tr><th>합계</th><th class="num">회차 수</th><th>실제(파랑) · 이론(노랑)</th><th class="num">실제</th><th class="num">이론</th></tr></thead><tbody><tr><td>80 이하</td><td class='num'>37회</td><td><div class='bar'><i style='width:11.5%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:10.4%'></i></div></td><td class='num'>3.0%</td><td class='num'>2.7%</td></tr><tr><td>81~100</td><td class='num'>109회</td><td><div class='bar'><i style='width:34.0%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:31.9%'></i></div></td><td class='num'>8.7%</td><td class='num'>8.2%</td></tr><tr><td>101~120</td><td class='num'>205회</td><td><div class='bar'><i style='width:63.9%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:68.7%'></i></div></td><td class='num'>16.3%</td><td class='num'>17.6%</td></tr><tr><td>121~140</td><td class='num'>321회</td><td><div class='bar'><i style='width:100.0%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:97.0%'></i></div></td><td class='num'>25.6%</td><td class='num'>24.8%</td></tr><tr><td>141~160</td><td class='num'>269회</td><td><div class='bar'><i style='width:83.8%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:92.4%'></i></div></td><td class='num'>21.5%</td><td class='num'>23.6%</td></tr><tr><td>161~180</td><td class='num'>206회</td><td><div class='bar'><i style='width:64.2%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:59.1%'></i></div></td><td class='num'>16.4%</td><td class='num'>15.1%</td></tr><tr><td>181 이상</td><td class='num'>107회</td><td><div class='bar'><i style='width:33.3%'></i></div><div class='bar t' style='margin-top:4px'><i style='width:31.2%'></i></div></td><td class='num'>8.5%</td><td class='num'>8.0%</td></tr></tbody></table></div>
+
 <div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
 <footer><div class="in"><p><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a> · <a href="../draw/">회차별 당첨번호</a> · <a href="../stats/">통계</a> · <a href="../store/">로또 명당</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~1254회, 2026.12.12 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
