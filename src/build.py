@@ -181,6 +181,7 @@ def page(path, title, desc, body, h1=None, prio="0.5", faq=None):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼">{ld}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1072332630095582" crossorigin="anonymous"></script>
 <style>{CSS}</style></head><body>
 <header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/">회차별 당첨번호</a><a href="{up}stats/">통계</a><a href="{up}store/">로또 명당</a><a href="{up}speetto/">스피또 현황</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
 <main class="in">
@@ -783,4 +784,5 @@ sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitem
 sm += [f"<url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>" for u, p in urls]
 sm.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
+open(os.path.join(ROOT, "ads.txt"), "w", encoding="utf-8").write("google.com, pub-1072332630095582, DIRECT, f08c47fec0942fa0\n")
 print(f"페이지 {len(urls)}개 생성 (최신 {N}회)")
