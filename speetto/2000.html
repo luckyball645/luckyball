@@ -30,6 +30,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(17,27,72,.94);backdrop-f
 h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;word-break:keep-all}
 h1{font-size:clamp(30px,5vw,44px);margin:10px 0 8px}h2{font-size:24px;margin:36px 0 10px}
 main{padding-bottom:56px}.mute{color:var(--mute)}.small{font-size:14px}
+.in p{word-break:keep-all}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
 .bs{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.bs i{font-style:normal;color:var(--mute);font-weight:900}
 .b{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#fff;font-weight:900;font-size:19px;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.35);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.75) 0 7%,transparent 8%),var(--c);box-shadow:inset 0 -3px 6px rgba(0,0,0,.2)}
@@ -46,8 +47,13 @@ tbody tr:hover{background:light-dark(rgba(17,27,72,.025),rgba(255,255,255,.03))}
 .bar{height:12px;background:var(--chip);border-radius:6px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:light-dark(#162463,#60a5fa);border-radius:6px}
 .bar.t i{background:#ffb400}
 .pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--chip);text-decoration:none;font-weight:700}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--chip);text-decoration:none;font-weight:700;transition:transform .1s,filter .15s,background .15s}
+button.btn{border:0;cursor:pointer;font:inherit;color:var(--ink)}
+.btn:hover{filter:brightness(.96)}
 .btn.p{background:#ffd23f;color:#3a0a0d}
+.btn.p:hover{filter:brightness(1.04)}
+button.btn:active{transform:translateY(1px)}
+#playResult{margin-top:14px}#rndResult{color:var(--acc)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .facts div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .facts b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px}
@@ -76,7 +82,7 @@ tbody tr:hover{background:light-dark(rgba(17,27,72,.025),rgba(255,255,255,.03))}
 .sp-kv span{color:var(--mute)}.sp-kv b{font-variant-numeric:tabular-nums}
 .warn{background:#111b48;color:#e9e2d7;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
-@media(max-width:600px){.nav{gap:4px 6px;padding-block:10px}.nav a:not(.brand){font-size:13.5px;padding:5px 8px;white-space:nowrap}.brand{font-size:22px}.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
+@media(max-width:600px){.nav{gap:4px 6px;padding-block:10px}.nav a:not(.brand){font-size:13.5px;padding:5px 8px;white-space:nowrap}.brand{font-size:22px}.box{padding:15px 14px}.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
 .ad-slot{margin:24px 0;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:center}.ad-slot:empty{display:none!important}</style></head><body>
 <header><div class="in nav"><a class="brand" href="../"><i></i>럭키볼</a><a href="../">번호 뽑기</a><a href="../draw/">회차별 당첨번호</a><a href="../stats/">통계</a><a href="../store/">로또 명당</a><a href="../speetto/" class="on">스피또 현황</a><a href="../play/">돌림판</a><a href="../guide/">안내 글</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
 <main class="in">
