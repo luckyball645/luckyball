@@ -69,16 +69,19 @@ CSS = """
 *{box-sizing:border-box;min-width:0}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-header{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+header{position:sticky;top:0;z-index:40;background:rgba(17,27,72,.94);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
 .in{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
 .nav{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding-block:14px}
-.nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:999px}.nav a:hover{background:rgba(255,255,255,.14)}
+.nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:999px;transition:background .15s,color .15s}.nav a:hover{background:rgba(255,255,255,.14)}
+.nav a.on{background:rgba(255,210,63,.2);color:#ffd23f}
 .theme-btn{cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:13px;font-weight:700}
 .theme-btn:hover{background:rgba(255,255,255,.18)}
 .brand{font-family:"Black Han Sans",sans-serif;font-size:26px;font-weight:400!important;margin-right:auto;display:flex;align-items:center;gap:8px;padding-left:0!important}
 .brand i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fbc400 19%)}
+.crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin:18px 0 4px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--acc);text-decoration:underline}
 h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;word-break:keep-all}
-h1{font-size:clamp(30px,5vw,44px);margin:32px 0 6px}h2{font-size:24px;margin:36px 0 10px}
+h1{font-size:clamp(30px,5vw,44px);margin:10px 0 8px}h2{font-size:24px;margin:36px 0 10px}
 main{padding-bottom:56px}.mute{color:var(--mute)}.small{font-size:14px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
 .bs{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.bs i{font-style:normal;color:var(--mute);font-weight:900}
@@ -90,7 +93,8 @@ main{padding-bottom:56px}.mute{color:var(--mute)}.small{font-size:14px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.bar{height:12px;background:var(--chip);border-radius:6px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--navy);border-radius:6px}
+tbody tr:hover{background:light-dark(rgba(17,27,72,.025),rgba(255,255,255,.03))}
+.bar{height:12px;background:var(--chip);border-radius:6px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:light-dark(#162463,#60a5fa);border-radius:6px}
 .bar.t i{background:#ffb400}
 .pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--chip);text-decoration:none;font-weight:700}
@@ -100,7 +104,8 @@ th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:rig
 .facts b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px}
 .facts span{font-size:14px;color:var(--mute)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.cards a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none}
+.cards a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;box-shadow:light-dark(0 1px 4px rgba(17,27,72,.05),none);transition:transform .15s,border-color .15s,box-shadow .15s}
+.cards a:hover{transform:translateY(-2px);border-color:light-dark(#162463,#60a5fa);box-shadow:light-dark(0 8px 20px rgba(17,27,72,.08),none)}
 .cards a b{display:block;font-size:18px}.cards a span{color:var(--mute);font-size:14px}
 .faq-list{display:grid;gap:10px;margin-top:12px}
 .faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -120,9 +125,11 @@ th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:rig
 .sp-meter .bar{flex:1;height:10px}
 .sp-kv{display:flex;justify-content:space-between;font-size:14.5px;border-top:1px solid var(--line);padding-top:7px}
 .sp-kv span{color:var(--mute)}.sp-kv b{font-variant-numeric:tabular-nums}
-.warn{background:#1a1613;color:#e9e2d7;border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
+.ad-slot{margin:24px 0;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:center}
+.ad-slot:empty{display:none!important}
+.warn{background:#111b48;color:#e9e2d7;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
-@media(max-width:600px){.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
+@media(max-width:600px){.nav{gap:4px 8px;padding-block:10px}.nav a:not(.brand){font-size:13.5px;padding:5px 9px;white-space:nowrap}.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
 """
 
 
@@ -134,7 +141,7 @@ def faq_html(items):
     )
 
 
-def build_ld(path, url, title, h1, faq=None):
+def build_crumbs(path, url, title, h1):
     crumbs = [{"@type": "ListItem", "position": 1, "name": "럭키볼", "item": SITE + "/"}]
     leaf = h1 or title.split(" | ")[0]
     if path.startswith("draw/"):
@@ -161,6 +168,22 @@ def build_ld(path, url, title, h1, faq=None):
             crumbs.append({"@type": "ListItem", "position": 3, "name": leaf, "item": url})
     else:
         crumbs.append({"@type": "ListItem", "position": 2, "name": leaf, "item": url})
+    return crumbs
+
+
+def crumb_html(crumbs):
+    parts = []
+    last_i = len(crumbs) - 1
+    for i, c in enumerate(crumbs):
+        nm = esc(c["name"])
+        if i < last_i:
+            parts.append(f'<a href="{esc(c["item"])}">{nm}</a>')
+        else:
+            parts.append(f'<span>{nm}</span>')
+    return '<nav class="crumb" aria-label="현재 위치">' + ' › '.join(parts) + '</nav>'
+
+
+def build_ld(crumbs, faq=None):
     blocks = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}]
     if faq:
         blocks.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
@@ -172,7 +195,9 @@ def page(path, title, desc, body, h1=None, prio="0.5", faq=None):
     up = "../" * depth
     url = SITE + "/" + (path[:-10] if path.endswith("index.html") else path)
     urls.append((url, prio))
-    ld = build_ld(path, url, title, h1, faq)
+    crumbs = build_crumbs(path, url, title, h1)
+    ld = build_ld(crumbs, faq)
+    on_cls = lambda p: ' class="on"' if path.startswith(p) else ""
     out = f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">{NAVER}
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -183,15 +208,17 @@ def page(path, title, desc, body, h1=None, prio="0.5", faq=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1072332630095582" crossorigin="anonymous"></script>
 <style>{CSS}</style></head><body>
-<header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/">회차별 당첨번호</a><a href="{up}stats/">통계</a><a href="{up}store/">로또 명당</a><a href="{up}speetto/">스피또 현황</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
+<header><div class="in nav"><a class="brand" href="{up or './'}"><i></i>럭키볼</a><a href="{up}">번호 뽑기</a><a href="{up}draw/"{on_cls("draw/")}>회차별 당첨번호</a><a href="{up}stats/"{on_cls("stats/")}>통계</a><a href="{up}store/"{on_cls("store/")}>로또 명당</a><a href="{up}speetto/"{on_cls("speetto/")}>스피또 현황</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
 <main class="in">
+{crumb_html(crumbs)}
 {f'<h1>{esc(h1)}</h1>' if h1 else ''}
 {body}
+<div class="ad-slot" data-slot="lb-sub-mid" aria-label="광고 영역"></div>
 {faq_html(faq) if faq else ''}
 <div class="warn">{"이 페이지는 동행복권 공식 발행내역을 바탕으로 한 참고용 현황 정리이며, 복권 구매를 권유하거나 당첨을 예측하지 않습니다." if path.startswith("speetto/") else "로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다."} 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
 <footer><div class="in"><p><a href="{up}about.html">소개</a> · <a href="{up}privacy.html">개인정보처리방침</a> · <a href="{up}contact.html">문의</a> · <a href="{up}draw/">회차별 당첨번호</a> · <a href="{up}stats/">통계</a> · <a href="{up}store/">로또 명당</a> · <a href="{up}speetto/">스피또 현황</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~{N}회, {date(LAST['d'])} 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
-<script>{{const r=document.documentElement,b=document.getElementById('themeBtn'),a=t=>{{if(t)r.dataset.theme=t;else delete r.dataset.theme;const d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(b)b.textContent=d?'☀ 라이트':'☾ 다크'}};try{{a(localStorage.getItem('lb-theme'))}}catch(e){{a(null)}}if(b)b.onclick=()=>{{const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),n=d?'light':'dark';try{{localStorage.setItem('lb-theme',n)}}catch(e){{}}a(n)}}}}</script>
+<script>{{const r=document.documentElement,b=document.getElementById('themeBtn'),a=t=>{{if(t)r.dataset.theme=t;else delete r.dataset.theme;const d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(b)b.textContent=d?'☀ 밝게':'☾ 어둡게'}};try{{a(localStorage.getItem('lb-theme'))}}catch(e){{a(null)}}if(b)b.onclick=()=>{{const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),n=d?'light':'dark';try{{localStorage.setItem('lb-theme',n)}}catch(e){{}}a(n)}}}}</script>
 </body></html>
 """
     full = os.path.join(ROOT, path)

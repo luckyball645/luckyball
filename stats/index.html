@@ -15,16 +15,19 @@
 *{box-sizing:border-box;min-width:0}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-header{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+header{position:sticky;top:0;z-index:40;background:rgba(17,27,72,.94);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
 .in{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
 .nav{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding-block:14px}
-.nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:999px}.nav a:hover{background:rgba(255,255,255,.14)}
+.nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:999px;transition:background .15s,color .15s}.nav a:hover{background:rgba(255,255,255,.14)}
+.nav a.on{background:rgba(255,210,63,.2);color:#ffd23f}
 .theme-btn{cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:13px;font-weight:700}
 .theme-btn:hover{background:rgba(255,255,255,.18)}
 .brand{font-family:"Black Han Sans",sans-serif;font-size:26px;font-weight:400!important;margin-right:auto;display:flex;align-items:center;gap:8px;padding-left:0!important}
 .brand i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fbc400 19%)}
+.crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin:18px 0 4px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--acc);text-decoration:underline}
 h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;word-break:keep-all}
-h1{font-size:clamp(30px,5vw,44px);margin:32px 0 6px}h2{font-size:24px;margin:36px 0 10px}
+h1{font-size:clamp(30px,5vw,44px);margin:10px 0 8px}h2{font-size:24px;margin:36px 0 10px}
 main{padding-bottom:56px}.mute{color:var(--mute)}.small{font-size:14px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
 .bs{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.bs i{font-style:normal;color:var(--mute);font-weight:900}
@@ -36,7 +39,8 @@ main{padding-bottom:56px}.mute{color:var(--mute)}.small{font-size:14px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.bar{height:12px;background:var(--chip);border-radius:6px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--navy);border-radius:6px}
+tbody tr:hover{background:light-dark(rgba(17,27,72,.025),rgba(255,255,255,.03))}
+.bar{height:12px;background:var(--chip);border-radius:6px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:light-dark(#162463,#60a5fa);border-radius:6px}
 .bar.t i{background:#ffb400}
 .pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--chip);text-decoration:none;font-weight:700}
@@ -46,7 +50,8 @@ th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:rig
 .facts b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px}
 .facts span{font-size:14px;color:var(--mute)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.cards a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none}
+.cards a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;box-shadow:light-dark(0 1px 4px rgba(17,27,72,.05),none);transition:transform .15s,border-color .15s,box-shadow .15s}
+.cards a:hover{transform:translateY(-2px);border-color:light-dark(#162463,#60a5fa);box-shadow:light-dark(0 8px 20px rgba(17,27,72,.08),none)}
 .cards a b{display:block;font-size:18px}.cards a span{color:var(--mute);font-size:14px}
 .faq-list{display:grid;gap:10px;margin-top:12px}
 .faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -66,17 +71,21 @@ th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:rig
 .sp-meter .bar{flex:1;height:10px}
 .sp-kv{display:flex;justify-content:space-between;font-size:14.5px;border-top:1px solid var(--line);padding-top:7px}
 .sp-kv span{color:var(--mute)}.sp-kv b{font-variant-numeric:tabular-nums}
-.warn{background:#1a1613;color:#e9e2d7;border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
+.ad-slot{margin:24px 0;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:center}
+.ad-slot:empty{display:none!important}
+.warn{background:#111b48;color:#e9e2d7;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
-@media(max-width:600px){.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
+@media(max-width:600px){.nav{gap:4px 8px;padding-block:10px}.nav a:not(.brand){font-size:13.5px;padding:5px 9px;white-space:nowrap}.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
 </style></head><body>
-<header><div class="in nav"><a class="brand" href="../"><i></i>럭키볼</a><a href="../">번호 뽑기</a><a href="../draw/">회차별 당첨번호</a><a href="../stats/">통계</a><a href="../store/">로또 명당</a><a href="../speetto/">스피또 현황</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
+<header><div class="in nav"><a class="brand" href="../"><i></i>럭키볼</a><a href="../">번호 뽑기</a><a href="../draw/">회차별 당첨번호</a><a href="../stats/" class="on">통계</a><a href="../store/">로또 명당</a><a href="../speetto/">스피또 현황</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
 <main class="in">
+<nav class="crumb" aria-label="현재 위치"><a href="https://luckyball645.com/">럭키볼</a> › <span>로또 통계</span></nav>
 <h1>로또 통계 모음</h1>
 <p>1회부터 최신 회차까지 실제 당첨 기록으로 만든 통계 6종입니다. 매주 토요일 추첨 뒤 자동으로 갱신됩니다.</p><div class='cards'><a href='most-drawn.html'><b>많이 나온 번호 순위</b><span>로또 6/45 1회부터 1256회까지 번호별 출현 횟수 순위. 가장 많이 나온 번호는 34번(188회), 가장 적게 나온 번호는 9번(139회)입니다.</span></a><a href='odd-even.html'><b>홀짝 비율</b><span>로또 당첨번호 6개 중 홀수와 짝수가 몇 개씩 나왔는지 1회부터 1256회까지 집계하고, 수학적으로 기대되는 비율과 비교했습니다.</span></a><a href='number-range.html'><b>번호대(구간)별 출현</b><span>로또 1회부터 1256회까지 당첨번호가 번호대(구간)별로 얼마나 나왔는지, 한 번호대에 몇 개씩 몰렸는지 정리했습니다.</span></a><a href='sum.html'><b>번호 합계 분포</b><span>로또 당첨번호 6개를 더한 값의 분포. 1회부터 1256회까지 평균 합계는 138.3이며, 수학적 기대값 138과 비교했습니다.</span></a><a href='first-prize.html'><b>역대 1등 당첨금 순위</b><span>로또 1회부터 1256회까지 1인당 1등 당첨금이 가장 많았던 회차와 가장 적었던 회차, 1등이 가장 많이 나온 회차, 1등 없이 이월된 회차를 정리했습니다.</span></a><a href='consecutive.html'><b>연속번호 · 이월수 통계</b><span>로또 1회부터 1256회까지 연속번호(예: 12-13)가 나온 비율과 지난 회차 번호가 그대로 다시 나온 이월수 통계를 수학적 이론값과 비교했습니다.</span></a></div>
+<div class="ad-slot" data-slot="lb-sub-mid" aria-label="광고 영역"></div>
 <h2>자주 묻는 질문</h2><div class='faq-list'><details class='faq-item' open><summary>과거에 많이 나온 번호가 다음 회차에도 더 잘 나오나요?</summary><p>아니요. 매주 추첨은 이전 회차와 무관한 독립 시행이므로 모든 번호와 조합의 당첨 확률은 항상 동일합니다. 과거 통계는 재미와 참고용으로만 봐 주세요.</p></details><details class='faq-item'><summary>연속번호나 직전 회차 번호(이월수)가 나오는 건 드문 일인가요?</summary><p>생각보다 매우 흔합니다. 수학적으로 1~45 중 6개를 무작위로 뽑을 때 연속번호가 1쌍 이상 나올 확률은 약 50.5%이고, 직전 회차 번호와 1개 이상 겹칠 확률도 약 60%에 가깝습니다.</p></details><details class='faq-item'><summary>통계 자료는 언제 갱신되나요?</summary><p>매주 토요일 추첨이 끝난 뒤 동행복권 공식 추첨 결과를 반영해 자동으로 갱신됩니다.</p></details></div>
 <div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
 <footer><div class="in"><p><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a> · <a href="../draw/">회차별 당첨번호</a> · <a href="../stats/">통계</a> · <a href="../store/">로또 명당</a> · <a href="../speetto/">스피또 현황</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~1256회, 2026.12.26 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
-<script>{const r=document.documentElement,b=document.getElementById('themeBtn'),a=t=>{if(t)r.dataset.theme=t;else delete r.dataset.theme;const d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(b)b.textContent=d?'☀ 라이트':'☾ 다크'};try{a(localStorage.getItem('lb-theme'))}catch(e){a(null)}if(b)b.onclick=()=>{const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),n=d?'light':'dark';try{localStorage.setItem('lb-theme',n)}catch(e){}a(n)}}</script>
+<script>{const r=document.documentElement,b=document.getElementById('themeBtn'),a=t=>{if(t)r.dataset.theme=t;else delete r.dataset.theme;const d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(b)b.textContent=d?'☀ 밝게':'☾ 어둡게'};try{a(localStorage.getItem('lb-theme'))}catch(e){a(null)}if(b)b.onclick=()=>{const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),n=d?'light':'dark';try{localStorage.setItem('lb-theme',n)}catch(e){}a(n)}}</script>
 </body></html>
