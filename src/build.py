@@ -492,7 +492,7 @@ for pi in range(npages):
         "draw/index.html" if pi == 0 else f"draw/list-{pi + 1}.html",
         f"로또 회차별 당첨번호 ({lo}회~{hi}회) | 럭키볼",
         f"로또 6/45 제{lo}회부터 제{hi}회까지 당첨번호, 보너스 번호, 1등 1인당 당첨금 목록입니다.",
-        f"<p>제{hi}회부터 제{lo}회까지 {len(chunk)}개 회차입니다 (전체 {N}회 중 {pi + 1}/{npages}쪽). 회차를 누르면 등수별 당첨금과 번호 분석을 볼 수 있어요.</p><div class='box scroll'><table><thead><tr><th>회차</th><th>추첨일</th><th>당첨번호 + 보너스</th><th class='num'>1등 1인당</th></tr></thead><tbody>{rows}</tbody></table></div>{nav}",
+        f"<p>제{hi}회부터 제{lo}회까지 {len(chunk)}개 회차입니다 (전체 {N}회 중 {pi + 1}/{npages}쪽). 회차를 누르면 등수별 당첨금과 번호 분석을 볼 수 있어요.</p>" + ("<p>내 복권과 맞춰 보는 순서는 <a href='../guide/check-howto/'>로또 번호 확인법 안내 글</a>, 추첨과 판매 마감 시간은 <a href='../guide/draw-time/'>추첨 시간 안내 글</a>을 보세요.</p>" if pi == 0 else "") + f"<div class='box scroll'><table><thead><tr><th>회차</th><th>추첨일</th><th>당첨번호 + 보너스</th><th class='num'>1등 1인당</th></tr></thead><tbody>{rows}</tbody></table></div>{nav}",
         h1="로또 회차별 당첨번호",
         prio="0.9" if pi == 0 else "0.5",
     )
@@ -680,7 +680,7 @@ page(
     "로또 6/45 역대 당첨번호로 만든 통계 6종: 많이 나온 번호 순위, 홀짝 비율, 번호대별 출현, 합계 분포, 역대 1등 당첨금 순위, 연속번호·이월수 통계.",
     "<p>1회부터 최신 회차까지 실제 당첨 기록으로 만든 통계 6종입니다. 매주 토요일 추첨 뒤 자동으로 갱신됩니다.</p><div class='cards'>"
     + "".join(f"<a href='{s}.html'><b>{esc(nm)}</b><span>{esc(ds)}</span></a>" for s, nm, ds in STATS)
-    + "</div>",
+    + "</div><p>통계 숫자를 어떻게 읽어야 하는지, 왜 예측이 될 수 없는지는 <a href='../guide/stats-howto/'>로또 통계 보는 법 안내 글</a>에 정리했어요. 확률 자체가 궁금하면 <a href='../guide/probability/'>로또 1등 확률 안내 글</a>도 함께 보세요.</p>",
     h1="로또 통계 모음",
     prio="0.8",
     faq=STATS_FAQ,
@@ -777,7 +777,7 @@ if SHOP:
     ]
     page("store/index.html", f"로또 명당 순위 · 전국 1등 판매점 (제{FROM}회~제{TO}회) | 럭키볼",
          f"전국 로또 1등 배출 판매점 순위와 시·도, 시·군·구별 로또 명당. 동행복권 공개 자료 제{FROM}회~제{TO}회 기준.",
-         body, h1="로또 명당 · 1등 판매점 순위", prio="0.9", faq=STORE_FAQ)
+         body + "<p>순위를 어떻게 읽어야 하는지, 명당에서 사도 확률이 같은 이유는 <a href='../guide/store-howto/'>로또 명당 보는 법 안내 글</a>에 정리했어요.</p>", h1="로또 명당 · 1등 판매점 순위", prio="0.9", faq=STORE_FAQ)
 
 
 # ---------- 스피또 출고율·잔여 당첨 현황 ----------
@@ -870,6 +870,7 @@ if SP.get("items"):
         f"<h2>현재 판매 중인 스피또 현황</h2><div class='sp-grid'>{''.join(live_cards)}</div>"
         f"<h2>상품별 회차 전체 보기</h2><div class='cards'>{''.join(type_cards)}</div>"
         "<p class='small mute' style='margin-top:14px'>출처: 동행복권 공식 즉석식 복권 발행내역. 입고율과 잔여 수량은 참고용 현황 정보이며 당첨 확률을 예측하거나 구매를 권유하지 않습니다.</p>"
+        "<p>출고율과 남은 당첨 수량이 뜻하는 것과 뜻하지 않는 것은 <a href='../guide/speetto-howto/'>스피또 출고율 안내 글</a>에 정리했어요.</p>"
     )
     page(
         "speetto/index.html",
@@ -898,9 +899,13 @@ page("guide/index.html", "럭키볼 안내 글 | 럭키볼",
      + "".join(f"<a href='{s}/'><b>{esc(t)}</b><span>{esc(d)}</span></a>" for s, t, d, _b in GUIDES)
      + "</div>",
      h1="럭키볼 안내 글", prio="0.7")
+GUIDE_RELATED = {
+    "bonus-number": "<p>회차별 당첨번호와 보너스 번호는 <a href='../../draw/'>회차별 당첨번호</a>에서, 맞춰 보는 순서는 <a href='../check-howto/'>로또 번호 확인법 안내 글</a>에서 확인하세요.</p>",
+    "probability": "<p>과거 기록을 어떻게 읽어야 하는지는 <a href='../stats-howto/'>로또 통계 보는 법 안내 글</a>과 <a href='../../stats/'>통계 페이지</a>를 함께 보세요.</p>",
+}
 for _slug, _title, _desc, _body in GUIDES:
     page(f"guide/{_slug}/index.html", f"{_title} | 럭키볼", _desc,
-         _body + "<p><a href='../'>안내 글 목록</a> · <a href='../../play/'>돌림판·사다리·제비뽑기</a></p>",
+         _body + GUIDE_RELATED.get(_slug, "") + "<p><a href='../'>안내 글 목록</a> · <a href='../../play/'>돌림판·사다리·제비뽑기</a></p>",
          h1=_title, prio="0.6")
 
 # ---------- 소개·개인정보·문의 ----------
