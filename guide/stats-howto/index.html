@@ -2,12 +2,14 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="naver-site-verification" content="0d904a69c90e1ae6cebe5a46494e1b781f6d8ecc" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>로또 통계 보는 법, 숫자가 말해 주지 않는 것 | 럭키볼</title>
-<meta name="description" content="로또 통계 보는 법, 숫자가 말해 주지 않는 것 — 럭키볼 안내 글입니다.">
+<meta name="description" content="출현 횟수, 홀짝, 합계 통계를 읽는 방법과 통계가 예측이 될 수 없는 이유입니다.">
 <link rel="canonical" href="https://luckyball645.com/guide/stats-howto/">
-<meta property="og:title" content="로또 통계 보는 법, 숫자가 말해 주지 않는 것 | 럭키볼"><meta property="og:description" content="로또 통계 보는 법, 숫자가 말해 주지 않는 것 — 럭키볼 안내 글입니다."><meta property="og:url" content="https://luckyball645.com/guide/stats-howto/"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼">
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="로또 통계 보는 법, 숫자가 말해 주지 않는 것 | 럭키볼"><meta property="og:description" content="출현 횟수, 홀짝, 합계 통계를 읽는 방법과 통계가 예측이 될 수 없는 이유입니다."><meta property="og:url" content="https://luckyball645.com/guide/stats-howto/"><meta property="og:type" content="website"><meta property="og:site_name" content="럭키볼"><meta property="og:image" content="https://luckyball645.com/og.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"럭키볼","item":"https://luckyball645.com/"},{"@type":"ListItem","position":2,"name":"로또 통계 보는 법, 숫자가 말해 주지 않는 것","item":"https://luckyball645.com/guide/stats-howto/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1072332630095582" crossorigin="anonymous"></script>
+
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#101218);--panel:light-dark(#fff,#181c26);--ink:light-dark(#141824,#f3f5fa);--mute:light-dark(#5c6375,#9fa8bd);--line:light-dark(#e4e2dc,#2a3040);--chip:light-dark(#f1efe9,#232838);--navy:#111b48;--acc:#d8232a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -16,12 +18,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-u
 a{color:inherit}
 header{position:sticky;top:0;z-index:40;background:rgba(17,27,72,.94);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
 .in{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
-.nav{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding-block:14px}
-.nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:999px;transition:background .15s,color .15s}.nav a:hover{background:rgba(255,255,255,.14)}
+.nav{display:flex;gap:6px 10px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:14px}.nav::-webkit-scrollbar{display:none}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:6px 9px;border-radius:999px;white-space:nowrap;flex:none;transition:background .15s,color .15s}.nav a:hover{background:rgba(255,255,255,.14)}
 .nav a.on{background:rgba(255,210,63,.2);color:#ffd23f}
-.theme-btn{cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:13px;font-weight:700}
+.theme-btn{cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;flex:none}
 .theme-btn:hover{background:rgba(255,255,255,.18)}
-.brand{font-family:"Black Han Sans",sans-serif;font-size:26px;font-weight:400!important;margin-right:auto;display:flex;align-items:center;gap:8px;padding-left:0!important}
+.brand{font-family:"Black Han Sans",sans-serif;font-size:26px;font-weight:400!important;margin-right:auto;display:flex;align-items:center;gap:8px;padding-left:0!important;white-space:nowrap;flex:none}
 .brand i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fbc400 19%)}
 .crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin:18px 0 4px}
 .crumb a{text-decoration:none}.crumb a:hover{color:var(--acc);text-decoration:underline}
@@ -34,7 +36,9 @@ main{padding-bottom:56px}.mute{color:var(--mute)}.small{font-size:14px}
 .b.s{width:30px;height:30px;font-size:13px}
 /* 동행복권 로또 6/45 공식 공 색상 */
 .y{--c:#fbc400}.bl{--c:#69c8f2}.r{--c:#ff7272}.g{--c:#aaaaaa}.gr{--c:#b0d840}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#playResult{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){.scroll table,#playResult table{min-width:640px}}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{color:var(--mute);font-weight:500;font-size:14px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -70,21 +74,30 @@ tbody tr:hover{background:light-dark(rgba(17,27,72,.025),rgba(255,255,255,.03))}
 .sp-meter .bar{flex:1;height:10px}
 .sp-kv{display:flex;justify-content:space-between;font-size:14.5px;border-top:1px solid var(--line);padding-top:7px}
 .sp-kv span{color:var(--mute)}.sp-kv b{font-variant-numeric:tabular-nums}
-.ad-slot{margin:24px 0;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:center}
-.ad-slot:empty{display:none!important}
 .warn{background:#111b48;color:#e9e2d7;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
-@media(max-width:600px){.nav{gap:4px 8px;padding-block:10px}.nav a:not(.brand){font-size:13.5px;padding:5px 9px;white-space:nowrap}.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
+@media(max-width:600px){.nav{gap:4px 6px;padding-block:10px}.nav a:not(.brand){font-size:13.5px;padding:5px 8px;white-space:nowrap}.brand{font-size:22px}.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
 </style></head><body>
 <header><div class="in nav"><a class="brand" href="../../"><i></i>럭키볼</a><a href="../../">번호 뽑기</a><a href="../../draw/">회차별 당첨번호</a><a href="../../stats/">통계</a><a href="../../store/">로또 명당</a><a href="../../speetto/">스피또 현황</a><a href="../../play/">돌림판</a><a href="../../guide/" class="on">안내 글</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></div></header>
 <main class="in">
 <nav class="crumb" aria-label="현재 위치"><a href="https://luckyball645.com/">럭키볼</a> › <span>로또 통계 보는 법, 숫자가 말해 주지 않는 것</span></nav>
 <h1>로또 통계 보는 법, 숫자가 말해 주지 않는 것</h1>
-<p>럭키볼 통계 페이지에서는 번호별 출현 횟수, 홀짝 비율, 번호 합계 분포 같은 과거 기록을 볼 수 있어요. 1회부터 최신 회차까지 실제로 나온 번호를 센 기록이라, 역대 추첨이 어땠는지 살펴보는 재미가 있어요.</p><p>다만 과거에 많이 나온 번호가 다음에도 잘 나오는 건 아니에요. 로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같고, 매회 추첨은 서로 영향을 주지 않아요. 오랫동안 안 나온 번호도 다음 회차에 나올 확률이 더 높아지지 않아요.</p><p>그래서 통계는 예측 도구가 아니라 기록을 구경하는 용도로 보는 게 맞아요. 번호를 고를 때는 통계와 상관없이 좋아하는 숫자를 고르든 무작위로 뽑든 확률은 같아요. <a href='../../stats/'>통계 페이지</a>에서 기록을 직접 확인해 보세요.</p><p><a href='../'>안내 글 목록</a> · <a href='../../play/'>돌림판·사다리·제비뽑기</a></p>
-<div class="ad-slot" data-slot="lb-sub-mid" aria-label="광고 영역"></div>
+
+<p>럭키볼 통계 페이지는 1회부터 최신 회차까지 실제로 나온 당첨번호를 센 기록입니다. 번호별 출현 횟수, 홀수와 짝수의 비율, 번호 합계의 분포, 연속번호와 이월수, 역대 1등 당첨금 순위를 볼 수 있습니다. 이런 통계는 역대 추첨이 어땠는지 살펴보는 재미가 있고, 숫자가 무작위로 뽑힐 때 어떤 모습이 되는지 이해하는 데도 도움이 됩니다. 다만 통계를 읽을 때 꼭 기억해야 할 점이 있습니다. 과거 기록은 다음 추첨에 아무런 영향을 주지 않는다는 것입니다.</p>
+<h2>출현 횟수는 평균 근처에 몰리는 게 정상입니다</h2>
+<p>1회부터 1,256회까지 당첨번호는 회차마다 여섯 개씩, 모두 7,536개의 공이 뽑혔습니다. 번호 45개가 똑같은 확률로 뽑힌다면 번호마다 평균 약 167회씩 나오는 것이 정상입니다. 실제로 가장 많이 나온 번호와 가장 적게 나온 번호 사이에는 차이가 있지만, 이는 동전을 여러 번 던지면 앞면과 뒷면 횟수가 정확히 반반으로 맞지 않는 것과 같은 우연의 차이입니다. 많이 나온 번호가 다음에도 잘 나온다는 뜻도, 적게 나온 번호가 이제 나올 때가 됐다는 뜻도 아닙니다.</p>
+<h2>홀짝과 합계도 이론값과 비교해서 보세요</h2>
+<p>1부터 45까지 홀수는 23개, 짝수는 22개입니다. 그래서 여섯 개를 무작위로 뽑으면 홀수 세 개와 짝수 세 개, 또는 네 개와 두 개 조합이 가장 자주 나오는 것이 수학적으로 자연스럽습니다. 번호 합계도 마찬가지입니다. 여섯 번호의 합은 이론상 21부터 255까지 가능하지만, 가운데 값인 138 근처를 만드는 조합의 수가 원래 많아서 실제 기록도 그 근처에 몰립니다. 럭키볼 통계 페이지에서는 실제 기록과 이론값을 막대로 나란히 보여 주므로, 두 막대가 비슷하다는 것 자체가 추첨이 고르게 무작위로 이루어지고 있다는 증거로 읽을 수 있습니다.</p>
+<h2>연속번호와 이월수는 생각보다 흔합니다</h2>
+<p>12와 13처럼 붙은 번호가 함께 나오는 연속번호는 드문 일이 아닙니다. 무작위로 여섯 개를 뽑으면 절반가량의 회차에서 연속번호가 하나 이상 나옵니다. 지난 회차 번호가 다음 회차에 다시 나오는 이월수도 마찬가지입니다. 직전 회차의 여섯 번호 중 하나 이상이 다시 나올 확률은 60퍼센트에 가깝습니다. 그래서 연속번호나 이월수가 나왔다고 해서 특별한 회차인 것은 아니며, 그런 패턴을 골라 산다고 확률이 달라지지도 않습니다.</p>
+<h2>통계는 구경하는 용도로</h2>
+<p>로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 통계로 번호를 고르든, 생일 숫자를 고르든, 무작위로 뽑든 확률은 같습니다. 다만 많은 사람이 고르는 조합, 예를 들어 1부터 31 사이의 날짜 숫자만으로 만든 조합은 당첨됐을 때 상금을 나눌 사람이 많을 수 있습니다. 확률이 아니라 나눌 가능성을 줄이고 싶다면 그런 조합을 피하는 정도의 참고는 됩니다. <a href="../../stats/">통계 페이지</a>에서 기록을 직접 확인해 보세요.</p>
+<p class="small mute">자료: 동행복권 공식 추첨 결과 1회부터 최신 회차까지의 집계</p>
+<h2>통계를 볼 때의 질문법</h2><p>통계 페이지를 볼 때는 '이 숫자가 이론값과 얼마나 다른가'를 묻는 것이 좋습니다. 실제 기록이 이론값 근처에 있다면 추첨이 무작위로 잘 이루어지고 있다는 뜻입니다. 반대로 특정 번호의 출현 횟수가 평균보다 많거나 적은 것은, 표본이 쌓이는 과정에서 생기는 자연스러운 흔들림입니다. 회차가 더 쌓일수록 비율은 이론값에 가까워지는 경향이 있지만, 그 경향이 다음 한 번의 결과를 보장하지는 않습니다. 통계는 기록을 이해하는 도구이지, 미래를 맞히는 도구가 아닙니다.</p><h2>합계와 구간 통계 읽는 법</h2><p>번호 합계가 가운데에 몰리는 것은 조합의 수 때문입니다. 합이 138 근처인 조합은 만드는 방법이 많고, 합이 21이나 255에 가까운 조합은 만드는 방법이 적습니다. 그래서 합계 분포가 종 모양으로 나타나는 것은 당연합니다. 구간별 출현도 마찬가지입니다. 41부터 45까지의 구간은 번호가 다섯 개뿐이라 다른 구간의 절반 정도만 나오는 것이 정상입니다. 이런 구조를 알고 보면, 통계표의 숫자가 이상해 보일 때 이유를 스스로 설명할 수 있습니다.</p><p><a href='../'>안내 글 목록</a> · <a href='../../play/'>돌림판·사다리·제비뽑기</a></p>
+
 
 <div class="warn">로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 똑같습니다. 과거 기록과 통계는 다음 추첨을 예측하지 못합니다. 복권은 만 19세 이상, 여윳돈으로 즐기세요. 도박 문제 상담: 한국도박문제예방치유원 1336 (24시간, 무료)</div>
 </main>
-<footer><div class="in"><p><a href="../../about.html">소개</a> · <a href="../../privacy.html">개인정보처리방침</a> · <a href="../../terms.html">이용약관</a> · <a href="../../contact.html">문의</a> · <a href="../../draw/">회차별 당첨번호</a> · <a href="../../stats/">통계</a> · <a href="../../store/">로또 명당</a> · <a href="../../speetto/">스피또 현황</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~1256회, 2026.12.26 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
+<footer><div class="in"><p><a href="../../about.html">소개</a> · <a href="../../privacy.html">개인정보처리방침</a> · <a href="../../terms.html">이용약관</a> · <a href="../../contact.html">문의</a> · <a href="../../draw/">회차별 당첨번호</a> · <a href="../../stats/">통계</a> · <a href="../../store/">로또 명당</a> · <a href="../../speetto/">스피또 현황</a> · <a href="../../play/">돌림판</a> · <a href="../../guide/">안내 글</a></p><p>당첨번호 출처: 동행복권 공식 추첨 결과 (1회~1256회, 2026.12.26 추첨까지). 럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다.</p></div></footer>
 <script>{const r=document.documentElement,b=document.getElementById('themeBtn'),a=t=>{if(t)r.dataset.theme=t;else delete r.dataset.theme;const d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(b)b.textContent=d?'☀ 밝게':'☾ 어둡게'};try{a(localStorage.getItem('lb-theme'))}catch(e){a(null)}if(b)b.onclick=()=>{const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),n=d?'light':'dark';try{localStorage.setItem('lb-theme',n)}catch(e){}a(n)}}</script>
 </body></html>

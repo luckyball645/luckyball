@@ -5,9 +5,9 @@
 <meta name="naver-site-verification" content="0d904a69c90e1ae6cebe5a46494e1b781f6d8ecc" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>럭키볼 로또 번호 뽑기</title>
-<meta name="claude:search" content="재미로 로또 6/45 번호를 무작위로 뽑고, 1회부터 최신 회차까지의 역대 당첨번호 통계를 보는 한국어 웹페이지. 번호 생성기, 토요일 추첨 카운트다운, 번호별 출현 빈도 차트, 내 번호 과거 성적 확인, 회차 조회가 있다. 빨간 띠와 컬러 로또 공으로 꾸민 모바일 친화 디자인.">
 <meta name="description" content="로또 6/45 번호를 재미로 무작위 추첨하고, 1회부터 최신 회차까지 역대 당첨번호 통계(번호별 출현 횟수, 홀짝, 합계)를 무료로 확인하세요.">
 <link rel="canonical" href="https://luckyball645.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"럭키볼","url":"https://luckyball645.com/","description":"로또 6/45 번호를 재미로 무작위 추첨하고, 1회부터 최신 회차까지 역대 당첨번호 통계와 전국 1등 판매점을 무료로 확인하는 정보 사이트","inLanguage":"ko"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"로또 6/45 당첨금 세금은 얼마를 떼나요?","acceptedAnswer":{"@type":"Answer","text":"소득세법에 따라 당첨금 200만 원 이하는 비과세(세금 없음)입니다. 200만 원 초과~3억 원 이하 구간은 22%(소득세 20% + 지방소득세 2%), 3억 원 초과분에는 33%(소득세 30% + 지방소득세 3%)가 원천징수됩니다."}},{"@type":"Question","name":"당첨금은 언제까지, 어디서 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"지급 개시일로부터 1년 이내에 수령해야 합니다. 1등은 NH농협은행 본점, 2·3등은 NH농협은행 각 지점, 4·5등은 일반 로또 판매점이나 농협은행에서 받을 수 있습니다."}},{"@type":"Question","name":"추첨은 매주 언제 하며, 판매 마감 시간은 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"로또 6/45 추첨은 매주 토요일 오후 8시 35분경에 진행되며, 해당 회차 판매는 토요일 오후 8시에 마감됩니다."}},{"@type":"Question","name":"럭키볼 번호 생성기나 통계를 보면 당첨 확률이 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 로또 6/45의 모든 번호 조합은 1등 확률이 8,145,060분의 1로 완전히 동일합니다. 럭키볼의 번호 뽑기와 과거 통계는 오직 재미와 참고용이며 다음 추첨 결과를 예측하지 않습니다."}}]}</script>
 <meta property="og:title" content="럭키볼 로또 번호 뽑기">
@@ -15,6 +15,8 @@
 <meta property="og:url" content="https://luckyball645.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="럭키볼">
+<meta property="og:image" content="https://luckyball645.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1072332630095582" crossorigin="anonymous"></script>
@@ -36,16 +38,17 @@ a{color:inherit}
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700;transition:transform .12s ease,filter .15s ease,background .15s ease}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){.scroll table{min-width:640px}}
 /* top */
 header{position:sticky;top:0;z-index:40;background:rgba(15,23,60,.92);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
-.nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:13px}
-.brand{font-family:"Black Han Sans",sans-serif;font-size:26px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;padding-block:13px}
+.brand{font-family:"Black Han Sans",sans-serif;font-size:26px;display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;flex:none}
 .brand i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fbc400 20%,#e09b00 100%);display:inline-block;box-shadow:0 0 14px rgba(255,210,63,.55)}
-.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.nav nav a{text-decoration:none;font-weight:700;font-size:14.5px;padding:7px 13px;border-radius:999px;color:rgba(255,255,255,.88);transition:background .15s,color .15s}
+.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center}.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{text-decoration:none;font-weight:700;font-size:14.5px;padding:7px 11px;border-radius:999px;color:rgba(255,255,255,.88);white-space:nowrap;flex:none;transition:background .15s,color .15s}
 .nav nav a:hover{background:rgba(255,255,255,.15);color:#fff}
-.theme-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:700}
+.theme-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;flex:none}
 .theme-btn:hover{background:rgba(255,255,255,.18)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
@@ -225,7 +228,7 @@ footer p{margin:.3em 0}
 <header>
  <div class="band wrap nav" style="padding-block:14px">
   <a class="brand" href="./"><i></i>럭키볼</a>
-  <nav aria-label="바로가기"><a href="#mybox">내 번호함</a><a href="stats/">통계</a><a href="draw/">회차별 당첨번호</a><a href="store/">로또 명당</a><a href="speetto/">스피또 현황</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></nav>
+  <nav aria-label="바로가기"><a href="#mybox">내 번호함</a><a href="stats/">통계</a><a href="draw/">회차별 당첨번호</a><a href="store/">로또 명당</a><a href="speetto/">스피또 현황</a><a href="play/">돌림판</a><a href="guide/">안내 글</a><button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button></nav>
  </div>
 </header>
 <div class="ticker">
@@ -265,6 +268,16 @@ footer p{margin:.3em 0}
   <div class="strip one">
    <div><span id="dTitle">오늘의 럭키볼</span><div class="balls" id="daily"></div><span class="tiny">하루 한 번 바뀌는 오늘의 번호. 모두에게 같아요.</span></div>
   </div>
+ </div>
+</section>
+
+<section class="band" style="padding-block:clamp(22px,3vw,34px)">
+ <div class="wrap">
+  <h2>럭키볼은 어떤 사이트인가요</h2>
+  <p>럭키볼은 로또 6/45 번호를 재미로 무작위 추첨해 보고, 1회부터 최신 회차까지의 실제 당첨 기록을 살펴보는 무료 정보 사이트입니다. 회차별 당첨번호와 등수별 당첨금, 번호별 출현 횟수와 홀짝·합계 같은 역대 통계, 동행복권 공개 자료로 만든 전국 1등 배출 판매점 순위, 스피또 출고율과 남은 당첨 현황을 한곳에서 볼 수 있습니다. 모든 자료는 동행복권 공식 발표를 바탕으로 정리합니다.</p>
+  <p>럭키볼은 당첨 번호를 예측하지 않으며, 어떤 번호를 골라도 1등 확률은 8,145,060분의 1로 똑같습니다. 과거 통계와 명당 순위는 기록을 구경하는 재미로만 봐 주세요. 번호 확인법, 보너스 번호의 뜻, 당첨금 세금과 받는 방법처럼 자주 궁금한 점은 <a href="guide/">안내 글</a>에 쉬운 말로 정리해 두었고, 점심 메뉴나 발표 순서를 정할 때는 <a href="play/">돌림판·사다리타기·제비뽑기</a>를 바로 쓸 수 있습니다.</p>
+  <p>복권은 만 19세 이상만 구매할 수 있고, 여윳돈으로 가볍게 즐기는 것이 원칙입니다. 정확한 당첨 확인은 동행복권 공식 사이트에서 한 번 더 해 주세요.</p>
+  <p><a href="guide/">안내 글 보러 가기 →</a> · <a href="play/">돌림판 바로 쓰기 →</a></p>
  </div>
 </section>
 
@@ -382,7 +395,7 @@ footer p{margin:.3em 0}
 
 <footer class="band">
  <div class="wrap">
-  <p><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="contact.html">문의</a> · <a href="draw/">회차별 당첨번호</a> · <a href="stats/">통계</a> · <a href="store/">로또 명당</a> · <a href="speetto/">스피또 현황</a></p>
+  <p><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="contact.html">문의</a> · <a href="draw/">회차별 당첨번호</a> · <a href="stats/">통계</a> · <a href="store/">로또 명당</a> · <a href="speetto/">스피또 현황</a> · <a href="play/">돌림판</a> · <a href="guide/">안내 글</a></p>
   <p id="src">당첨번호 출처: 동행복권 공식 추첨 결과</p>
   <p>럭키볼은 동행복권과 관련 없는 개인 운영 정보 사이트입니다. 정확한 당첨 확인은 <a href="https://www.dhlottery.co.kr">동행복권 공식 사이트</a>에서 하세요.</p>
  </div>
