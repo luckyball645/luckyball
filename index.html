@@ -288,7 +288,7 @@ footer p{margin:.3em 0}
    </details>
   </div>
   <div class="strip one">
-   <div><span id="dTitle">오늘의 재미 번호</span><div class="balls" id="daily"></div><span class="tiny">하루 한 번 바뀌는 오늘의 번호. 모두에게 같아요.</span></div>
+   <div><span id="dTitle">오늘의 럭키볼</span><div class="balls" id="daily"></div><span class="tiny">하루 한 번 바뀌는 오늘의 번호. 모두에게 같아요.</span></div>
   </div>
  </div>
 </section>
@@ -551,7 +551,7 @@ renderSaved();
 /* daily */
 {const k=kstDate(Date.now());let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;const rr=()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
  const p=[...Array(45)].map((_,i)=>i+1),w=[];while(w.length<6)w.push(p.splice(Math.floor(rr()*p.length),1)[0]);w.sort((a,b)=>a-b);
- $('dTitle').textContent=`오늘의 재미 번호 (${k})`;$('daily').innerHTML=w.map(n=>ball(n)).join('')}
+ $('dTitle').textContent=`오늘의 럭키볼 (${k})`;$('daily').innerHTML=w.map(n=>ball(n)).join('')}
 
 /* countdown */
 const nextN=()=>{let n=LAST.n+1;while(drawTime(n)<=Date.now())n++;return n};
