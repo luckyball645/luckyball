@@ -8,6 +8,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import struct
 import zlib
 from math import comb
@@ -33,6 +34,22 @@ LAST = D[-1]
 N = len(D)
 urls = []
 GENERATED = set()
+CHANGED_URLS = set()
+OLD_LASTMOD = {}
+_sm_path = os.path.join(ROOT, "sitemap.xml")
+if os.path.exists(_sm_path):
+    for _u, _d in re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", open(_sm_path, encoding="utf-8").read()):
+        OLD_LASTMOD[_u] = _d
+
+
+def write_if_changed(full, out, url=None):
+    old = None
+    if os.path.exists(full):
+        old = open(full, encoding="utf-8", newline="").read().replace("\r\n", "\n")
+    if url and old != out:
+        CHANGED_URLS.add(url)
+    open(full, "w", encoding="utf-8", newline="\n").write(out)
+
 AD_CSS = '.ad-slot{margin:24px 0;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:center}.ad-slot:empty{display:none!important}'
 # 광고는 홈·돌림판·통계·스피또에만 둔다. 회차·명당·안내 글·소개/약관/문의·404에는 광고 코드를 넣지 않는다.
 def has_ads(path):
@@ -243,7 +260,7 @@ def page(path, title, desc, body, h1=None, prio="0.5", faq=None):
 """
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
-    open(full, "w", encoding="utf-8").write(out)
+    write_if_changed(full, out, None if is404 else url)
 
 
 # ---------- 공통 계산 ----------
@@ -920,14 +937,14 @@ for name, title, desc in [
 # ---------- 첫 페이지 ----------
 enc = "".join(A[x] for d in D for x in d["w"] + [d["b"]])
 prize = [[d["n"], d["r"][0][0], d["r"][0][1]] for d in D[-20:]]
-open(os.path.join(SRC, "enc.txt"), "w", encoding="utf-8").write(enc)
-open(os.path.join(SRC, "prize.json"), "w", encoding="utf-8").write(json.dumps(prize, separators=(",", ":")))
+open(os.path.join(SRC, "enc.txt"), "w", encoding="utf-8", newline="\n").write(enc)
+open(os.path.join(SRC, "prize.json"), "w", encoding="utf-8", newline="\n").write(json.dumps(prize, separators=(",", ":")))
 tpl = open(os.path.join(SRC, "template.html"), encoding="utf-8").read()
-open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
+write_if_changed(os.path.join(ROOT, "index.html"),
     tpl.replace("__ENC__", enc)
     .replace("__PRIZE__", json.dumps(prize, separators=(",", ":")))
-    .replace("__SG_COUNT__", str(SG_COUNT))
-)
+    .replace("__SG_COUNT__", str(SG_COUNT)),
+    SITE + "/")
 urls.insert(0, (SITE + "/", "1.0"))
 
 # ---------- 브랜드 404 ----------
@@ -938,7 +955,7 @@ page("404.html", "페이지를 찾을 수 없어요 | 럭키볼", "주소가 바
 
 
 # ---------- 파비콘 · og 이미지 (빌드로 생성) ----------
-open(os.path.join(ROOT, "favicon.svg"), "w", encoding="utf-8").write(
+open(os.path.join(ROOT, "favicon.svg"), "w", encoding="utf-8", newline="\n").write(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
     '<rect width="64" height="64" rx="14" fill="#111b48"/>'
     '<circle cx="32" cy="32" r="21" fill="#fbc400"/>'
@@ -1002,8 +1019,8 @@ for _dir in ("draw", "store", "guide", "stats", "speetto", "play"):
 # ---------- 사이트맵 ----------
 today = dt.date.today().isoformat()
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-sm += [f"<url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>" for u, p in urls]
+sm += [f"<url><loc>{u}</loc><lastmod>{today if u in CHANGED_URLS or u not in OLD_LASTMOD else OLD_LASTMOD[u]}</lastmod><priority>{p}</priority></url>" for u, p in urls]
 sm.append("</urlset>")
-open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
-open(os.path.join(ROOT, "ads.txt"), "w", encoding="utf-8").write("google.com, pub-1072332630095582, DIRECT, f08c47fec0942fa0\n")
+open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write("\n".join(sm) + "\n")
+open(os.path.join(ROOT, "ads.txt"), "w", encoding="utf-8", newline="\n").write("google.com, pub-1072332630095582, DIRECT, f08c47fec0942fa0\n")
 print(f"페이지 {len(urls)}개 생성 (최신 {N}회)")
