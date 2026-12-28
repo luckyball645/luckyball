@@ -28,4 +28,4 @@ foot='''</main>
 </body></html>
 '''
 title,search,body,out=sys.argv[1],sys.argv[2],open(sys.argv[3]).read(),sys.argv[4]
-open(out,'w').write(head.format(title=title,search=search)+body+foot)
+open(out, 'w', newline='\n').write(head.format(title=title,search=search)+body+foot)

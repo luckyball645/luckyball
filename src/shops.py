@@ -46,7 +46,7 @@ def main():
             db["wins"].append([n, sid, x.get("atmtPsvYnTxt") or ""])
         db["done"] = n
         time.sleep(0.3)
-    json.dump(db, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(db, open(OUT, "w", newline="\n"), ensure_ascii=False, separators=(",", ":"))
     print(f"{db['done']}회까지, 판매점 {len(db['shops'])}곳, 1등 기록 {len(db['wins'])}건")
 
 

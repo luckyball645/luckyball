@@ -71,7 +71,7 @@ def fetch_all():
         "items": items,
         "rnkDates": rnk_dates,
     }
-    json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(out, open(OUT, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, separators=(",", ":"))
     print(f"저장 완료: {OUT} (총 {total_got}건)")
 
 

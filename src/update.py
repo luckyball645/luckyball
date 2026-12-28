@@ -78,10 +78,10 @@ def main():
         print(f"새 회차 없음 (현재 {have}회까지)")
         return
     draws += new
-    json.dump(draws, open(DRAWS, "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(draws, open(DRAWS, "w", newline="\n"), ensure_ascii=False, separators=(",", ":"))
     print(f"{have + 1}~{latest}회 추가 완료")
     if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+        with open(os.environ["GITHUB_OUTPUT"], "a", newline="\n") as f:
             f.write(f"latest={latest}\nchanged=1\n")
 
 
