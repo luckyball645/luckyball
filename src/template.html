@@ -27,7 +27,7 @@
 --top:#111b48;--mid:#162463;--bot:#0b1230;--gold:#ffd23f;--sh:light-dark(0 2px 10px rgba(17,27,72,.06),0 2px 12px rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0;overflow-anchor:none}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .band{padding-block:clamp(32px,4.5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1160px;margin:0 auto}
@@ -232,9 +232,10 @@ footer p{margin:.3em 0}
 .gm summary::-webkit-details-marker{display:none}
 .gm summary:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
 .gm .top{display:flex;align-items:center;gap:10px}
-.gm .sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--mute)}
-.gm .sum u{text-decoration:none;font-weight:700;color:var(--redk);white-space:nowrap}
-.gm .sum u::after{content:"상세 보기"}.gm[open] .sum u::after{content:"접기"}
+.gm .sum{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.gm .sum>span{min-width:0}
+.gm .sum u{text-decoration:none;font-weight:700;color:var(--redk);white-space:nowrap;flex:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;background:var(--panel)}
+.gm .sum u::after{content:"상세 보기 ▼"}.gm[open] .sum u::after{content:"접기 ▲"}
 .gm .det{padding:2px 12px 14px;font-size:14px}
 .gm .det .kv{font-size:14px;padding:7px 0}.gm .det .kv b{width:auto;font-family:inherit;font-weight:700;color:var(--ink);text-align:right}
 .gm .det h4{margin:12px 0 0;font-size:14px}
@@ -287,7 +288,7 @@ footer p{margin:.3em 0}
    </details>
   </div>
   <div class="strip one">
-   <div><span id="dTitle">오늘의 럭키볼</span><div class="balls" id="daily"></div><span class="tiny">하루 한 번 바뀌는 오늘의 번호. 모두에게 같아요.</span></div>
+   <div><span id="dTitle">오늘의 재미 번호</span><div class="balls" id="daily"></div><span class="tiny">하루 한 번 바뀌는 오늘의 번호. 모두에게 같아요.</span></div>
   </div>
  </div>
 </section>
@@ -296,7 +297,7 @@ footer p{margin:.3em 0}
  <div class="wrap">
   <div class="intro-card">
    <h2>럭키볼은 어떤 사이트인가요</h2>
-   <p>럭키볼은 로또 6/45 번호를 재미로 무작위 추첨해 보고, 1회부터 최신 회차까지의 실제 당첨 기록을 살펴보는 무료 정보 사이트입니다. 회차별 당첨번호와 등수별 당첨금, 번호별 출현 횟수와 홀짝·합계 같은 역대 통계, 동행복권 공개 자료로 만든 전국 1등 배출 판매점 순위, 스피또 출고율과 남은 당첨 현황을 한곳에서 볼 수 있습니다. 모든 자료는 동행복권 공식 발표를 바탕으로 정리합니다.</p>
+   <p>럭키볼은 로또 6/45 번호를 재미로 무작위 추첨해 보고, 1회부터 최신 회차까지의 실제 당첨 기록을 살펴보는 무료 정보 사이트입니다. 회차별 당첨번호와 등수별 당첨금, 번호별 출현 횟수와 홀짝·합계 같은 역대 통계, 동행복권 공개 자료로 만든 전국 1등 배출 판매점 순위, 스피또 출고율(판매점으로 공급된 비율)과 남은 당첨 현황을 한곳에서 볼 수 있습니다. 모든 자료는 동행복권 공식 발표를 바탕으로 정리합니다.</p>
    <p>럭키볼은 당첨 번호를 예측하지 않으며, 어떤 번호를 골라도 1등 확률은 8,145,060분의 1로 똑같습니다. 과거 통계와 명당 순위는 기록을 구경하는 재미로만 봐 주세요. 번호 확인법, 보너스 번호의 뜻, 당첨금 세금과 받는 방법처럼 자주 궁금한 점은 <a href="guide/">안내 글</a>에 쉬운 말로 정리해 두었고, 점심 메뉴나 발표 순서를 정할 때는 <a href="play/">돌림판·사다리타기·제비뽑기</a>를 바로 쓸 수 있습니다.</p>
    <p>복권은 만 19세 이상만 구매할 수 있고, 여윳돈으로 가볍게 즐기는 것이 원칙입니다. 정확한 당첨 확인은 동행복권 공식 사이트에서 한 번 더 해 주세요.</p>
    <p class="intro-links"><a href="guide/">안내 글 보러 가기 →</a> · <a href="play/">돌림판 바로 쓰기 →</a></p>
@@ -310,7 +311,7 @@ footer p{margin:.3em 0}
    <a href="draw/"><em>1회 ~ 최신 회차</em><b>회차별 당첨번호 · 당첨금</b><span>등수별 당첨자 수와 1등 배출 판매점까지 한 번에</span><i>회차 보러 가기 →</i></a>
    <a href="stats/"><em>역대 전체 데이터</em><b>로또 통계 모음 6종</b><span>최다 출현 번호, 홀짝·연속번호, 구간·합계 분포, 1등 당첨금 순위</span><i>통계 보러 가기 →</i></a>
    <a href="store/"><em>전국 17개 시·도 · __SG_COUNT__개 시·군·구</em><b>전국 로또 명당 순위</b><span>시·도 및 시·군·구별 1등 배출 판매점과 자동·수동 기록</span><i>우리 동네 명당 →</i></a>
-   <a href="speetto/"><em>동행복권 공식 발행내역</em><b>스피또 출고율 현황</b><span>스피또 2000·1000·500 입고율과 남은 1·2등 매수</span><i>현황 보러 가기 →</i></a>
+   <a href="speetto/"><em>동행복권 공식 발행내역</em><b>스피또 출고율 현황</b><span>출고율은 판매점으로 공급된 비율이에요. 스피또 2000·1000·500 입고율과 남은 1·2등 매수</span><i>현황 보러 가기 →</i></a>
   </div>
  </div>
 </section>
@@ -353,7 +354,7 @@ footer p{margin:.3em 0}
    <div class="card flat"><h3>적게 나온 번호</h3><div class="nbs" id="cold"></div></div>
    <div class="card flat"><h3>오래 안 나온 번호</h3><div class="nbs" id="gap"></div><p class="note" style="margin:10px 0 0">마지막으로 나온 뒤 지나간 추첨 횟수예요. 보너스 번호는 빼고 세요.</p></div>
   </div>
-  <p class="note" style="margin-top:14px">많이 나온 번호도, 오래 안 나온 번호도 다음에 더 잘 나오지는 않아요. 통계는 재미로만 봐 주세요. <a href="stats/">통계 더 보기</a> · <a href="stats/most-drawn.html">많이 나온 번호 순위</a> · <a href="stats/consecutive.html">연속번호·이월수</a> · <a href="stats/first-prize.html">역대 1등 당첨금</a></p>
+  <p class="note" style="margin-top:14px">많이 나온 번호도, 오래 안 나온 번호도 다음에 더 잘 나오지는 않아요. 통계는 재미로만 봐 주세요. <a href="stats/">통계 더 보기</a> · <a href="stats/most-drawn.html">많이 나온 번호 순위</a> · <a href="stats/consecutive.html">연속번호·이월수(지난 회차에서 또 나온 번호)</a> · <a href="stats/first-prize.html">역대 1등 당첨금</a></p>
  </div>
 </section>
 
@@ -543,14 +544,14 @@ const forDraw=t=>{let n=1+Math.max(0,Math.floor((t-BASE)/(7*DAY)));while(drawTim
 const rank=(w,d)=>{const m=w.filter(n=>d.w.includes(n)).length,bo=w.includes(d.b);return m===6?'1등':m===5&&bo?'2등':m===5?'3등':m===4?'4등 (5만 원)':m===3?'5등 (5천 원)':m+'개 일치, 낙첨'};
 let saved=store.get('lb-saved',[]);
 const renderSaved=()=>{$('savedEmpty').hidden=!!saved.length;$('saved').innerHTML=saved.map((s,i)=>{const n=forDraw(s.t),d=D[n-1];const st=d?`<span class="badge${/등/.test(rank(s.w,d))?' win':''}">제${n}회 ${rank(s.w,d)}</span>`:`<span class="badge">제${n}회 추첨 대기</span>`;return `<div class="game"><div class="balls">${s.w.map(x=>ball(x,30,0,0,d&&d.w.includes(x))).join('')}</div>${st}<button data-i="${i}" aria-label="삭제">삭제</button></div>`}).join('')};
-$('save').addEventListener('click',()=>{if(!cur.length){$('msg').textContent='먼저 추첨기를 돌려 주세요.';return}cur.forEach(w=>saved.unshift({w,t:Date.now()}));saved=saved.slice(0,30);store.set('lb-saved',saved);renderSaved();$('msg').textContent='내 번호함에 저장했어요. 토요일 추첨 뒤 결과를 확인해 보세요.'});
+$('save').addEventListener('click',()=>{if(!cur.length){$('msg').textContent='먼저 추첨기를 돌려 주세요.';return}saved=cur.map(w=>({w,t:Date.now()})).concat(saved).slice(0,30);store.set('lb-saved',saved);renderSaved();$('msg').textContent='내 번호함에 저장했어요. 토요일 추첨 뒤 결과를 확인해 보세요.'});
 $('saved').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;saved.splice(+b.dataset.i,1);store.set('lb-saved',saved);renderSaved()});
 const o=store.get('lb-opts',null);if(o){$('n').value=o.n;$('inc').value=o.inc;$('exc').value=o.exc;$('avoid').checked=o.avoid}
 renderSaved();
 /* daily */
 {const k=kstDate(Date.now());let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;const rr=()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
  const p=[...Array(45)].map((_,i)=>i+1),w=[];while(w.length<6)w.push(p.splice(Math.floor(rr()*p.length),1)[0]);w.sort((a,b)=>a-b);
- $('dTitle').textContent=`오늘의 럭키볼 (${k})`;$('daily').innerHTML=w.map(n=>ball(n)).join('')}
+ $('dTitle').textContent=`오늘의 재미 번호 (${k})`;$('daily').innerHTML=w.map(n=>ball(n)).join('')}
 
 /* countdown */
 const nextN=()=>{let n=LAST.n+1;while(drawTime(n)<=Date.now())n++;return n};
