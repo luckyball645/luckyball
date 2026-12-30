@@ -52,8 +52,16 @@ def write_if_changed(full, out, url=None):
 
 AD_CSS = '.ad-slot{margin:24px 0;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:center}.ad-slot:empty{display:none!important}'
 # 광고는 홈·돌림판·통계·스피또에만 둔다. 회차·명당·안내 글·소개/약관/문의·404에는 광고 코드를 넣지 않는다.
+# 글이 짧은 아래 5쪽도 광고 코드를 넣지 않는다 (2026-12-30 클로드 점검).
+NO_ADS = {
+    'stats/odd-even.html',
+    'stats/number-range.html',
+    'stats/sum.html',
+    'stats/consecutive.html',
+    'speetto/500.html',
+}
 def has_ads(path):
-    return path.startswith(('play/', 'stats/', 'speetto/'))
+    return path not in NO_ADS and path.startswith(('play/', 'stats/', 'speetto/'))
 
 
 def esc(s):
