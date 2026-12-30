@@ -168,7 +168,7 @@ button.btn:active{transform:translateY(1px)}
 .sp-kv span{color:var(--mute)}.sp-kv b{font-variant-numeric:tabular-nums}
 .warn{background:#111b48;color:#e9e2d7;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 20px;margin-top:32px;font-size:15px}
 footer{background:#0f0d0b;color:#a79e92;font-size:14px;padding:24px 0}footer a{color:#a79e92}
-@media(max-width:600px){.nav{gap:4px 6px;padding-block:10px}.nav a:not(.brand){font-size:13.5px;padding:5px 8px;white-space:nowrap}.brand{font-size:22px}.box{padding:15px 14px}.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
+@media(max-width:600px){header{position:static}.nav{gap:4px 6px;padding-block:10px;flex-wrap:wrap;overflow:visible}.nav a:not(.brand){font-size:13.5px;padding:5px 8px;white-space:nowrap}.brand{font-size:22px}.box{padding:15px 14px}.b{width:40px;height:40px;font-size:16px}.b.s{width:26px;height:26px;font-size:11px}table{font-size:14px}}
 """
 
 
