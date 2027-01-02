@@ -155,7 +155,7 @@ $('playNames').addEventListener('input',()=>drawWheel(items(),angle));
 $('btnWheel').onclick=()=>{showWheel(true);setMode('btnWheel','돌림판: 항목을 한 줄에 하나씩 넣고 돌림판 돌리기를 누르면 판이 돌다가 멈춘 칸이 결과예요.');
  const list=items();if(!need(list,2)||spinning)return;spinning=true;
  const win=Math.floor(Math.random()*list.length),step=Math.PI*2/list.length;
- const target=-Math.PI/2-(win+0.5)*step+Math.PI*2*6;
+ const TAU=Math.PI*2,desired=(((-Math.PI/2-(win+0.5)*step)%TAU)+TAU)%TAU,current=((angle%TAU)+TAU)%TAU,delta=((desired-current)%TAU+TAU)%TAU;const target=angle+delta+TAU*6;
  const start=angle,t0=performance.now(),dur=3200;
  const tick=t=>{const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
   angle=start+(target-start)*e;drawWheel(list,angle);
