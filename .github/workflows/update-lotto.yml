@@ -3,6 +3,8 @@ name: 로또 당첨번호 자동 업데이트
 on:
   schedule:
     # 한국 시간 토요일 21:40, 23:30, 일요일 09:00 (UTC 기준으로 적음)
+    - cron: "50 11 * * 6"
+    - cron: "5 12 * * 6"
     - cron: "40 12 * * 6"
     - cron: "30 14 * * 6"
     - cron: "0 0 * * 0"
@@ -23,6 +25,9 @@ jobs:
       - name: 새 회차 받기
         id: up
         run: python3 src/update.py
+      - name: 1등 판매점 받기
+        continue-on-error: true
+        run: python3 src/shops.py
       - name: 사이트 페이지 다시 만들기
         run: |
           if [ -f src/build.py ]; then python3 src/build.py; fi
